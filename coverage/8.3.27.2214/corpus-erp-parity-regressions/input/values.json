@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "collection": "Catalogs",
+  "corpus": "clean-room-erp-parity-regressions",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovErpParityHelpNoExt",
+      "set": {},
+      "template": "metadata/help_no_ext.xml",
+      "files": {
+        "Ext/Help.xml": "help/Help.xml",
+        "Ext/Help/ru.html": "help/ru.html",
+        "Ext/Help/_files/Pic1": {
+          "path": "help/Pic1",
+          "binary": true
+        }
+      }
+    },
+    {
+      "name": "CovErpParityZeroCode",
+      "set": {},
+      "template": "metadata/zero_code.xml",
+      "files": {
+        "Forms/ListForm.xml": "forms/ZeroCodeListForm.xml",
+        "Forms/ListForm/Ext/Form.xml": "forms/ZeroCodeListForm/Form.xml",
+        "Forms/ListForm/Ext/Form/Module.bsl": "forms/ZeroCodeListForm/Module.bsl"
+      }
+    },
+    {
+      "name": "CovErpParityZeroDesc",
+      "set": {},
+      "template": "metadata/zero_desc.xml",
+      "files": {
+        "Forms/ListForm.xml": "forms/ZeroDescListForm.xml",
+        "Forms/ListForm/Ext/Form.xml": "forms/ZeroDescListForm/Form.xml",
+        "Forms/ListForm/Ext/Form/Module.bsl": "forms/ZeroDescListForm/Module.bsl"
+      }
+    },
+    {
+      "name": "CovErpParityCustomQuery",
+      "set": {},
+      "template": "metadata/custom_query.xml",
+      "files": {
+        "Forms/ListForm.xml": "forms/CustomQueryListForm.xml",
+        "Forms/ListForm/Ext/Form.xml": "forms/CustomQueryListForm/Form.xml",
+        "Forms/ListForm/Ext/Form/Module.bsl": "forms/CustomQueryListForm/Module.bsl"
+      }
+    },
+    {
+      "name": "CovErpParityUseAlways",
+      "set": {},
+      "template": "metadata/use_always.xml",
+      "files": {
+        "Forms/ListForm.xml": "forms/UseAlwaysListForm.xml",
+        "Forms/ListForm/Ext/Form.xml": "forms/UseAlwaysListForm/Form.xml",
+        "Forms/ListForm/Ext/Form/Module.bsl": "forms/UseAlwaysListForm/Module.bsl"
+      }
+    }
+  ]
+}
