@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "set": "8.5.1.1150-xml-2.21-items-only",
+  "collection": "Catalogs",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.5.1.1150",
+    "source_version": "2.21",
+    "ibcmd_sha256": "8c8a5a0dc4230126d30d2ad992a4b161334d33b6c9ad6cbea79f92d91b161818",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "9172b6bbafa5cd10da9401f89f09f0eff1beda7e4dca237f8ca029b57761d741",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 76923,
+    "decoded_sha256": "e30b54a103957a7742fbd536a5da1f68dc4134b3d203eeee6dee9e8a3a129eea",
+    "encoded_sha256": "561c97bc76f4b55873557a603a6eb5308fe49e224ebd90714fede6d5f0e656c3"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 11104,
+          "sha256": "99870d4a20be3760e1933639549a675e7ba89caa1d79eccf197ddd62d7f36dd2"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1306,
+          "sha256": "b68f52aa273e40687376424154d065ff625e6ae96f510171cf939bc6f8b7ccf6"
+        }
+      ]
+    },
+    {
+      "name": "CovIndexedCatalog",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovIndexedCatalog/Ext/AdditionalIndexes.xml",
+          "size": 604,
+          "sha256": "f9702345cf9dc301ea4a2c6b45c8a140038da9b63ec9aa1dc60bd74f48e241c7"
+        },
+        {
+          "path": "Catalogs/CovIndexedCatalog.xml",
+          "size": 4584,
+          "sha256": "7c675764bb58105ac153ef44b50aa9099c668470c0585b154781811a0ae8e566"
+        }
+      ]
+    }
+  ]
+}
