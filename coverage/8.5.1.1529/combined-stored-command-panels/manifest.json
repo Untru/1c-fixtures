@@ -13,24 +13,24 @@
     "origin": "synthetic stored profile, not a native XML writer fixture",
     "xml_normalization": "native XML export/import/export is identical; all three stored generated command bars disappear on native XML reconstruction",
     "storage_assembler": {
-      "sha256": "f300009433c03bbb9a007b26e6f7c4864db4ef40a53eb109ed74208ab38748ce",
-      "source_commit": "f11e947d0b2f47abad7aab4fcc8075cfa51956b8",
+      "sha256": "71f514693821e6e6ecd966eb965f5b9588f140b61dc5ce92bf7584493ddb5585",
+      "source_commit": "f89e708713d946c9aab56a1ecbddf999f70548fb",
       "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
     }
   },
-  "inputs_sha256": "68e519c6772ee21fb612e7797f66bc8b8b42748e2f53ecaed594d168913604b7",
+  "inputs_sha256": "755dfd035060cabfe9998df8455181391a0a45ec35c7b8ea1962c0051a22c491",
   "sources": [
     {
       "set": "8.5.1.1529-xml-2.21-combined",
       "path": "combined",
-      "manifest_sha256": "8395fa6a34def53addb51c1d6fb257a60c171c9f48f34a6a0ce47e98d91e0463"
+      "manifest_sha256": "cbb6fb63d321aa8f9c906e0949fcfd73bb800558e9c69313262c6a27aba74a78"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4415068,
-    "decoded_sha256": "44333b34b909bbd420bb7040a93b9d756879898941d496f566a07edb3e09ca99",
-    "encoded_sha256": "c0ac8ac14138a1c843b5669178e9048cbfb34aa0db3925a6a4cfd3b997d31e90"
+    "decoded_size": 4418419,
+    "decoded_sha256": "b0270e5e5bfe9cbecd973a4d07d29cf58198426d7e060c572b7cd1c16f360e49",
+    "encoded_sha256": "a5add6893df926d576a42f0b660575c5098c39d8ad1fe7e408819a809b8072ea"
   },
   "variants": [
     {
@@ -24066,6 +24066,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovTableClearMarksWithMainTable",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable/Ext/Form.xml",
+          "size": 3889,
+          "sha256": "7567228d6fdd54d13990dd40aefee543da6d167c40e8fdeaf6a66fbcf9763de0"
+        },
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable.xml",
+          "size": 1645,
+          "sha256": "faaf804b2f5550795eed320d057f5aa141c4ce86cf499af72c3f43f9a1854437"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovTableCommandBarLocation_None",
       "status": "platform_proven",
       "files": [
@@ -30167,8 +30183,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 100924,
-          "sha256": "0b30d9a45b783eb2d9d4ac65e91b0d69fe90aae81688bf30b37d309c4667893a"
+          "size": 100985,
+          "sha256": "280c28ce2274c3c9d4a68c904ed1597427432eae7eafdb713114274c60a15746"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

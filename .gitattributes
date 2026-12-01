@@ -8,3 +8,6 @@ coverage-records/** -text whitespace=cr-at-eol
 # Keep verified native EOF bytes and generated XML indentation unchanged.
 coverage/*/corpus-legacy-object-bindings46/native/**/*.bsl -text whitespace=cr-at-eol,-blank-at-eof
 coverage/*/corpus-mxl-font-merge-values/input/bodies/CovMxlMerge*Cell.xml -text whitespace=cr-at-eol,-blank-at-eol
+
+# Physical form witnesses contain native CR bytes inside wrapped Base64.
+coverage-records/table-marks-appearance/input-*.record -text -diff
