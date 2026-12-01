@@ -279,6 +279,7 @@
 			<Interface>CovSwitchable_false</Interface>
 			<SessionParameter>CovTemplate</SessionParameter>
 			<Role>CovNetworkRights</Role>
+			<Role>CovNativeRightsOrder</Role>
 			<Role>CovNestedSubsystemRights</Role>
 			<Role>CovObjectRights</Role>
 			<Role>CovTemplate</Role>
@@ -1023,6 +1024,7 @@
 			<Catalog>CovBindingGoods</Catalog>
 			<Catalog>CovBindingProducts</Catalog>
 			<Catalog>CovBindingUnits</Catalog>
+			<Catalog>CovNativeRightsCatalog</Catalog>
 			<Catalog>CovNetworkAlpha</Catalog>
 			<Catalog>CovNetworkBeta</Catalog>
 			<Catalog>CovNetworkConsumer</Catalog>
@@ -1152,6 +1154,7 @@
 			<DataProcessor>CovIncludeHelpInContents_true</DataProcessor>
 			<DataProcessor>CovExtendedPresentation_Cov</DataProcessor>
 			<DataProcessor>CovExplanation_Cov</DataProcessor>
+			<InformationRegister>CovNativeRightsRegister</InformationRegister>
 			<InformationRegister>CovRsAlpha</InformationRegister>
 			<InformationRegister>CovRsBeta</InformationRegister>
 			<InformationRegister>CovRsDelta</InformationRegister>

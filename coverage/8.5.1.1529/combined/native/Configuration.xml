@@ -296,6 +296,7 @@
 			<Interface>CovSwitchable_false</Interface>
 			<SessionParameter>CovTemplate</SessionParameter>
 			<Role>CovNetworkRights</Role>
+			<Role>CovNativeRightsOrder</Role>
 			<Role>CovNestedSubsystemRights</Role>
 			<Role>CovObjectRights</Role>
 			<Role>CovTemplate</Role>
@@ -1454,6 +1455,7 @@
 			<CommonForm>CovVisualLabelFieldFont_e0bd259606ab</CommonForm>
 			<CommonForm>CovVisualUsualGroupBackColor_ee07b2501001</CommonForm>
 			<CommonForm>CovVisualLabelDecorationTextColor_fd147c35c1cc</CommonForm>
+			<Catalog>CovNativeRightsCatalog</Catalog>
 			<Catalog>CovNavigationCatalog</Catalog>
 			<Catalog>CovHelpCatalog</Catalog>
 			<Catalog>CovHelpTarget</Catalog>
@@ -1597,6 +1599,7 @@
 			<DataProcessor>CovIncludeHelpInContents_true</DataProcessor>
 			<DataProcessor>CovExtendedPresentation_Cov</DataProcessor>
 			<DataProcessor>CovExplanation_Cov</DataProcessor>
+			<InformationRegister>CovNativeRightsRegister</InformationRegister>
 			<InformationRegister>CovRsAlpha</InformationRegister>
 			<InformationRegister>CovRsBeta</InformationRegister>
 			<InformationRegister>CovRsDelta</InformationRegister>

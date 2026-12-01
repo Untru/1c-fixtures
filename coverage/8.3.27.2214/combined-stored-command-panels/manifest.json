@@ -13,24 +13,34 @@
     "origin": "synthetic stored profile, not a native XML writer fixture",
     "xml_normalization": "native XML export/import/export is identical; all three stored generated command bars disappear on native XML reconstruction",
     "storage_assembler": {
-      "sha256": "f300009433c03bbb9a007b26e6f7c4864db4ef40a53eb109ed74208ab38748ce",
-      "source_commit": "f11e947d0b2f47abad7aab4fcc8075cfa51956b8",
-      "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
+      "sha256": "5828b2bc54bc7d60bd281701d39890eb355921cff1937e38f5cdebe0e4b2f206",
+      "source_commit": "8aac99687e610b32e84250baab159f80560d5b4e",
+      "scope": "CF container assembly only; native ibcmd provides all expected XML"
+    },
+    "storage_extractor": {
+      "sha256": "8bafa06ba27bfde2bd08279577c88656736f528e97bcce42e750bf6913760211",
+      "source_sha256": "f554ff63df23343ac0ba940bd2298443eb5fc69250c737a1008371e0cdb3c589",
+      "runner_source_sha256": "27e15bfb5c54139317ddabdd828ad2d97cae1011d2ad50126acaf2f407b1ad8b",
+      "linked_public_api_commit": "8aac99687e610b32e84250baab159f80560d5b4e",
+      "apis": "ibcmd_v8::reader::StreamingReader and ibcmd_cf::payload::PayloadDecoder; exact raw-deflate mode and input-size-derived ResourceLimits as cf extract",
+      "old_cli_parity": "all8145 source/native/normalized bodies for929+1786 forms matched exact bytes, length and SHA256 before any new proof used this extractor",
+      "old_cli_parity_receipt_sha256": "09d50943ef21e4a4a3c9ef6e3c9d1ebc85bcddd94c5b1e7e4d5a74ea8e475ebf",
+      "scope": "byte extraction and validation only; complete native XML trees and all body-retention/normalization guards are unchanged"
     }
   },
-  "inputs_sha256": "55d1074191eedb29662adbd19b52b09a809ddec30e79fb0f4021e95b9bdd2b9a",
+  "inputs_sha256": "132aa9f0f73ebe5bc06c66f0baeee4812dd439c60f9b674c637aba3e77107a17",
   "sources": [
     {
       "set": "8.3.27.2214-xml-2.20-combined-native85-storage",
       "path": "combined-native85-storage",
-      "manifest_sha256": "bd2743efcfe575e443017212784399a8ed7b43a541d4d614324c50ee982c5303"
+      "manifest_sha256": "14e734108e1d11c8c6f7e641a7318d8cb9c0e9002417cea847b0b81426d9c10f"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2539787,
-    "decoded_sha256": "24cd3982ca99c581d952c2394f55ab00c39e1142bf71952871a9c9fe7948dc54",
-    "encoded_sha256": "16eba3b091119bb1bb085bb365ef4406752289b67770b61205fe228c789cce66"
+    "decoded_size": 2542881,
+    "decoded_sha256": "cae4d4266a557c04a9ddb838b3f74dbcfd18e601632116deebc466f3be7739e1",
+    "encoded_sha256": "9562072bcee6d17205ee9d0f9f734157bb09bac0921bf962865fe3140fd5a817"
   },
   "variants": [
     {
@@ -1005,6 +1015,17 @@
           "path": "Catalogs/CovListPresentation_Cov.xml",
           "size": 4703,
           "sha256": "45ed6be04a3599ee41871fe2cab784bf296942d3d535cf017f169140d1033424"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovNativeRightsCatalog",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovNativeRightsCatalog.xml",
+          "size": 4578,
+          "sha256": "3898774ac3e108fdf271b8d64da35d142b7268fc2b3a355f86569d0ca456ff04"
         }
       ]
     },
@@ -17749,6 +17770,17 @@
       ]
     },
     {
+      "name": "InformationRegisters/CovNativeRightsRegister",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "InformationRegisters/CovNativeRightsRegister.xml",
+          "size": 5427,
+          "sha256": "97d6db7d8b0a440fae93ef22b9e67d3a3aaf5397556ab44b3a85f73d1940d6b8"
+        }
+      ]
+    },
+    {
       "name": "InformationRegisters/CovNetworkOptions",
       "status": "platform_proven",
       "files": [
@@ -17991,6 +18023,22 @@
           "path": "Reports/CovUseStandardCommands_false.xml",
           "size": 2014,
           "sha256": "f244e3b8ae175dfa0c24694c7b10b272566d30389f0121993e97e00a3ad91f18"
+        }
+      ]
+    },
+    {
+      "name": "Roles/CovNativeRightsOrder",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Roles/CovNativeRightsOrder/Ext/Rights.xml",
+          "size": 1332,
+          "sha256": "b946cb445dc7d7d8922a7b676e72b348045a46ed7df72aab7a70e63b5f9ad587"
+        },
+        {
+          "path": "Roles/CovNativeRightsOrder.xml",
+          "size": 1219,
+          "sha256": "558c6693c93e48b3ce3db33dce034a7675712fb528957e0e9c8f95eb8a2bb62b"
         }
       ]
     },
@@ -18665,8 +18713,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 72385,
-          "sha256": "b81afdf24a1765dbb77475cf17b8819722b6b99cabf3611a2cc0d7454c04b05f"
+          "size": 72540,
+          "sha256": "9a267eb51cda50fd76e327f064c3b7a300ca196b79c51517f041b828dd4cbbd8"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

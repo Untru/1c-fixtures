@@ -13,19 +13,19 @@
     "storage_producer_ibcmd_sha256": "61abac6d105bdcf7b3f5ffbdb9f83eaf7decc9dc457203d7a90c105c1ee57e1a",
     "rounds": "native producer imports original generated recipes; target native load/export/save/load/export; identical outside ConfigDumpInfo.xml"
   },
-  "inputs_sha256": "f4b5fdbd242cca88cf71324c11b99a3221e88c94732cc3ff76ea2e7674b63881",
+  "inputs_sha256": "a17b07f866abac79049313987ed9fdd6d67240152151ccb3fda495bc8db81535",
   "sources": [
     {
       "set": "8.3.27.2214-xml-2.20-combined",
       "path": "combined",
-      "manifest_sha256": "ae1d6dfab07da128fda1f7fa7d3d69e5267c9f8f419af2f7bc633a96d61677b7"
+      "manifest_sha256": "492ee631a94bc509b556d2dd48cb3724ab5c3faf4d74f0da16526ecb2f279082"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2481812,
-    "decoded_sha256": "5c187e7c7bbbfe9939fa6b4404389878479e36a71787d472ea076cae21039584",
-    "encoded_sha256": "134c3b1b0476bce5e6dfa64b5b241a4da2a74ef545e35c5958c5446cd15d4cb4"
+    "decoded_size": 2484895,
+    "decoded_sha256": "302e3f4e35d791dec998638a5cda9f9321a9dbe5a9ad0fd34b037187d7cd09d6",
+    "encoded_sha256": "e21dde0dea7e74f89947116bd5eca947a8018a92db5d3179f9ef1eadbfaa139a"
   },
   "variants": [
     {
@@ -1000,6 +1000,17 @@
           "path": "Catalogs/CovListPresentation_Cov.xml",
           "size": 4703,
           "sha256": "45ed6be04a3599ee41871fe2cab784bf296942d3d535cf017f169140d1033424"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovNativeRightsCatalog",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovNativeRightsCatalog.xml",
+          "size": 4578,
+          "sha256": "3898774ac3e108fdf271b8d64da35d142b7268fc2b3a355f86569d0ca456ff04"
         }
       ]
     },
@@ -17744,6 +17755,17 @@
       ]
     },
     {
+      "name": "InformationRegisters/CovNativeRightsRegister",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "InformationRegisters/CovNativeRightsRegister.xml",
+          "size": 5427,
+          "sha256": "97d6db7d8b0a440fae93ef22b9e67d3a3aaf5397556ab44b3a85f73d1940d6b8"
+        }
+      ]
+    },
+    {
       "name": "InformationRegisters/CovNetworkOptions",
       "status": "platform_proven",
       "files": [
@@ -17986,6 +18008,22 @@
           "path": "Reports/CovUseStandardCommands_false.xml",
           "size": 2014,
           "sha256": "f244e3b8ae175dfa0c24694c7b10b272566d30389f0121993e97e00a3ad91f18"
+        }
+      ]
+    },
+    {
+      "name": "Roles/CovNativeRightsOrder",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Roles/CovNativeRightsOrder/Ext/Rights.xml",
+          "size": 1332,
+          "sha256": "b946cb445dc7d7d8922a7b676e72b348045a46ed7df72aab7a70e63b5f9ad587"
+        },
+        {
+          "path": "Roles/CovNativeRightsOrder.xml",
+          "size": 1219,
+          "sha256": "558c6693c93e48b3ce3db33dce034a7675712fb528957e0e9c8f95eb8a2bb62b"
         }
       ]
     },
@@ -18660,8 +18698,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 72385,
-          "sha256": "b81afdf24a1765dbb77475cf17b8819722b6b99cabf3611a2cc0d7454c04b05f"
+          "size": 72540,
+          "sha256": "9a267eb51cda50fd76e327f064c3b7a300ca196b79c51517f041b828dd4cbbd8"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",
