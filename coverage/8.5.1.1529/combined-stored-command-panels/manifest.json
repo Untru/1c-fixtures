@@ -28,19 +28,19 @@
       "scope": "byte extraction and validation only; complete native XML trees and all body-retention/normalization guards are unchanged"
     }
   },
-  "inputs_sha256": "38462f50933ccad199298ee854fb856d5ab388cbb8eb1805e6d049540466d4a3",
+  "inputs_sha256": "890a356c9b56066c76e540724623fce656def2ca90d1ef868ca9dba39ba49fe0",
   "sources": [
     {
       "set": "8.5.1.1529-xml-2.21-combined",
       "path": "combined",
-      "manifest_sha256": "1e6b79d803cc82e59da5a262b297bd74fc90b0d805b3e6bb0047e7df5803398b"
+      "manifest_sha256": "9d4f3cdd8a239270fd6fc95039220007181b08d951220c4465d5cbd948682546"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4417853,
-    "decoded_sha256": "e7c477a78d793681657214ffcb957ad91a424fe955fcc2582505cecaacc34e1e",
-    "encoded_sha256": "f939bef507d9d79667149ad31849c0e1e1074fc54f6f99f8307326bdef1fc176"
+    "decoded_size": 4422138,
+    "decoded_sha256": "99ccb2ab7893050c3e301f2097b59539821bd58a5126b67eef0ab04931d14a74",
+    "encoded_sha256": "ede70971c821a2d3d60d83f2a4f6a7f44f1749ed24a4e72fc36f4fa5bde0be44"
   },
   "variants": [
     {
@@ -24087,6 +24087,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovTableClearMarksWithMainTable",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable/Ext/Form.xml",
+          "size": 3889,
+          "sha256": "7567228d6fdd54d13990dd40aefee543da6d167c40e8fdeaf6a66fbcf9763de0"
+        },
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable.xml",
+          "size": 1645,
+          "sha256": "faaf804b2f5550795eed320d057f5aa141c4ce86cf499af72c3f43f9a1854437"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovTableCommandBarLocation_None",
       "status": "platform_proven",
       "files": [
@@ -30215,8 +30231,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 101079,
-          "sha256": "8d9be6b58e8e22a01bc20daef395dd0a2a10fc53dee995b27b9048afcc50793f"
+          "size": 101140,
+          "sha256": "c70b114152ca967af58a974eca0eb66b9afacf9581edbf67e4ae33bf2da1952d"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

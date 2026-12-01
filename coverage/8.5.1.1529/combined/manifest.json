@@ -76,7 +76,7 @@
     {
       "set": "8.5.1.1529-xml-2.21-corpus-navigation-commands",
       "path": "corpus-navigation-commands",
-      "manifest_sha256": "69db631fa4a8dfdb62f410ab0c1302b8ee7079aa6e063113918cf7c243454f3b"
+      "manifest_sha256": "79b5ee7969d94611583d23374821721044b5f834b393f82fc0f69c861d44f561"
     },
     {
       "set": "8.5.1.1529-xml-2.21-corpus-owned-observed-scalars",
@@ -580,9 +580,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4306081,
-    "decoded_sha256": "2633c5abe3852577bcdd66dcb6f3df17d426c1731c105cb78eacaf66220a4dec",
-    "encoded_sha256": "d6b20122d9176b1086ad1da944154bf3686ccde055a9c2a080238774fdf9d4cd"
+    "decoded_size": 4310184,
+    "decoded_sha256": "b0339ba1f5318e7a6544e325ce59f51b8c29b9fe84187c7b5c91b097ce4cff61",
+    "encoded_sha256": "9e5fcaaa597ffd040b02e7a6dece757a747bf2587265f2225ca2cd4cf995ad92"
   },
   "variants": [
     {
@@ -24629,6 +24629,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovTableClearMarksWithMainTable",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable/Ext/Form.xml",
+          "size": 3889,
+          "sha256": "7567228d6fdd54d13990dd40aefee543da6d167c40e8fdeaf6a66fbcf9763de0"
+        },
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable.xml",
+          "size": 1645,
+          "sha256": "faaf804b2f5550795eed320d057f5aa141c4ce86cf499af72c3f43f9a1854437"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovTableCommandBarLocation_None",
       "status": "platform_proven",
       "files": [
@@ -30757,8 +30773,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 101079,
-          "sha256": "8d9be6b58e8e22a01bc20daef395dd0a2a10fc53dee995b27b9048afcc50793f"
+          "size": 101140,
+          "sha256": "c70b114152ca967af58a974eca0eb66b9afacf9581edbf67e4ae33bf2da1952d"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

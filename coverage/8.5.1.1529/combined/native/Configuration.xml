@@ -1119,6 +1119,7 @@
 			<CommonForm>CovExchangePlanHistory</CommonForm>
 			<CommonForm>CovTableOnlySelectAll</CommonForm>
 			<CommonForm>CovTableOnlyDeselectAll</CommonForm>
+			<CommonForm>CovTableClearMarksWithMainTable</CommonForm>
 			<CommonForm>CovRecordSetRowPicture</CommonForm>
 			<CommonForm>CovReportExcludePreview</CommonForm>
 			<CommonForm>CovGeneratedUserSettingsGroup</CommonForm>
