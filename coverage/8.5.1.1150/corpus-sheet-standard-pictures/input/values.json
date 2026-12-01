@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "collection": "CommonTemplates",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovSheetPictureAppearanceBoxesOneFilled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceBoxesOneFilled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceBoxesThreeFilled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceBoxesThreeFilled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceBoxesTwoFilled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceBoxesTwoFilled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceCircleThreeFourthFilled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceCircleThreeFourthFilled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceCircleTwoFourthFilled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceCircleTwoFourthFilled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceDashYellow",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceDashYellow.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceDownArrowRed",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceDownArrowRed.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceDownInclineArrowRed",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceDownInclineArrowRed.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceDownInclineArrowYellow",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceDownInclineArrowYellow.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceFlagYellow",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceFlagYellow.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceRightArrowYellow",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceRightArrowYellow.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceStarEmpty",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceStarEmpty.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceUpArrowGray",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceUpArrowGray.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceUpInclineArrowGreen",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceUpInclineArrowGreen.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureAppearanceUpInclineArrowYellow",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureAppearanceUpInclineArrowYellow.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureCalculationType",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureCalculationType.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureCatalogObject",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureCatalogObject.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureChar",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureChar.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureChartOfAccountsObject",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureChartOfAccountsObject.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureChartOfCalculationTypes",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureChartOfCalculationTypes.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureChartOfCalculationTypesObject",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureChartOfCalculationTypesObject.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureChartOfCharacteristicTypes",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureChartOfCharacteristicTypes.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureChartOfCharacteristicTypesObject",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureChartOfCharacteristicTypesObject.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureChooseTopLevel",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureChooseTopLevel.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureCollaborationSystemExternalUser",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureCollaborationSystemExternalUser.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureCollaborationSystemIntegrationUser",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureCollaborationSystemIntegrationUser.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDataCompositionConditionalAppearanceDisabled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDataCompositionConditionalAppearanceDisabled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDataCompositionGroupFieldsDisabled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDataCompositionGroupFieldsDisabled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDataCompositionOrderDisabled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDataCompositionOrderDisabled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDataCompositionOutputParametersDisabled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDataCompositionOutputParametersDisabled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDataCompositionSelectionDisabled",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDataCompositionSelectionDisabled.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDocumentObject",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDocumentObject.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDontDisturb",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDontDisturb.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureDontNotify",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureDontNotify.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureEnum",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureEnum.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureExchangePlanObject",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureExchangePlanObject.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureExternalDataSourceCubeDimensionTable",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureExternalDataSourceCubeDimensionTable.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureFindByNumber",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureFindByNumber.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureInformationRegisterRecord",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureInformationRegisterRecord.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureMessageHistory",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureMessageHistory.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureNewFolder",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureNewFolder.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureOpenFromMainServer",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureOpenFromMainServer.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureOpenFromStandaloneServer",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureOpenFromStandaloneServer.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPicturePivotChart",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPicturePivotChart.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureQueryWizardNestedQuery",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureQueryWizardNestedQuery.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureQueryWizardTempTablesGroup",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureQueryWizardTempTablesGroup.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureSpreadsheetShowComments",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureSpreadsheetShowComments.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureStartVideoconference",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureStartVideoconference.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureTaskObject",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureTaskObject.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureViewByOwner",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureViewByOwner.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    },
+    {
+      "name": "CovSheetPictureZoom",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureZoom.xml"
+      },
+      "source": "generated:sheet-standard-pictures"
+    }
+  ]
+}

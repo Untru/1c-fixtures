@@ -1,0 +1,1275 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-sheet-standard-pictures",
+  "collection": "CommonTemplates",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "66671c782464f38779fad8c529c4be380ea403ef233e68885e28b66042f74f69",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 153938,
+    "decoded_sha256": "1efc095b06346ed2930052f665d0754894c3ed809ac3d09850c6af7baeddef9e",
+    "encoded_sha256": "47dd9dba006835e62b3d4f21d269b6c36dd6bbdb1666e107d84f5b007afc210d"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 14184,
+          "sha256": "fe624c881eb3af041d76f3c1eae9af5897a4f5b2536dcb6ae617e0847ad186fb"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "607f25ce14569916c7f4487670fba3052988abf130eec7ecb717c325f7550705"
+        }
+      ]
+    },
+    {
+      "name": "CovTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovTemplate.xml",
+          "size": 1158,
+          "sha256": "15e3fa5e23361476bc60cfd3bab14092d68da9c8116ab31f7ba79a268e8c6b3c"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceBoxesOneFilled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesOneFilled/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "f6307826aa29fafc672bbd252b14357a3930e7c57c12f833c9b3450b43f69baa"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesOneFilled.xml",
+          "size": 1186,
+          "sha256": "0b469cce16c534195011a72f8939f83b466e60fbd79094218e43d1c0f067f4f7"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceBoxesThreeFilled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesThreeFilled/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "07d9859d6f759869c6bb8b9fda169ef8f9e00fedb809c5164dbb85307283356a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesThreeFilled.xml",
+          "size": 1188,
+          "sha256": "227b6be1661cbc37a5609c4ab983dbcb28f7051257a95b0d6bd06924e97b2689"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceBoxesTwoFilled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesTwoFilled/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "49f508bbca2a37799f310c19d33ec23c4bf4e26a2e4de062f6a6823fa0f911ac"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesTwoFilled.xml",
+          "size": 1186,
+          "sha256": "0a3e4185f5f08d558636a68cd6802c34abe4f1489e77a603ec932182800e3862"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceCircleThreeFourthFilled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleThreeFourthFilled/Ext/Template.xml",
+          "size": 1031,
+          "sha256": "c81b9fa8fe024c9c43246208abc3af1f6dd7f77bb423848b8eaf958f51762dc5"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleThreeFourthFilled.xml",
+          "size": 1195,
+          "sha256": "c081b73743ed150e68b8dcbd20861228aea81777451007dfc399a05ccb2c4e1c"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceCircleTwoFourthFilled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleTwoFourthFilled/Ext/Template.xml",
+          "size": 1029,
+          "sha256": "cdf2bf71644064a2631e08d9a4806ebe8164a4e99617a91991add3b80fb5d94b"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleTwoFourthFilled.xml",
+          "size": 1193,
+          "sha256": "8d10d24ba5e994c4a47733cf16bfd01ddf4d390f87e43055c3d5f0c66688c5c6"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceDashYellow",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDashYellow/Ext/Template.xml",
+          "size": 1018,
+          "sha256": "0b9360567b4167cdc845b96437e163bb0cf251db3162a423dc8d3dfb80f471f8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDashYellow.xml",
+          "size": 1182,
+          "sha256": "5c0dba420afd47d52f979be5e117b12d86d4dfb703f74f63b472cc6a26d3f5ae"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceDownArrowRed",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownArrowRed/Ext/Template.xml",
+          "size": 1020,
+          "sha256": "102b1d6198bef25e2fbb3345a31201eb3edbdf8bdd426c53cc2ce95c6870ad30"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownArrowRed.xml",
+          "size": 1184,
+          "sha256": "582bdf44f387de9be87c402c08361c42e6f90ea3241f6f78bcd98affd79ebe9e"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceDownInclineArrowRed",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowRed/Ext/Template.xml",
+          "size": 1027,
+          "sha256": "27326607c8f8b32b50cedf47ab921041b1c791b31112696c22d10a9be3d152e4"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowRed.xml",
+          "size": 1191,
+          "sha256": "0ce1c26222c78280c39f73e5990e46de02814a82322e015a4d36f212a6d8e7d5"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceDownInclineArrowYellow",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowYellow/Ext/Template.xml",
+          "size": 1030,
+          "sha256": "fcbe8dc161dbd3d9a0520dfde76bbabcf0a26f0d0fa0fc1ab5d443ce5fc44486"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowYellow.xml",
+          "size": 1194,
+          "sha256": "c417fadfa849d5ce7d4fd6889b1fc1e1c2baab6201b6b343922572fc5c1ab862"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceFlagYellow",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceFlagYellow/Ext/Template.xml",
+          "size": 1018,
+          "sha256": "52373bd5864e847e552026e7d7b06b0d664f08b427aa4bf5bcfbdef628bc4239"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceFlagYellow.xml",
+          "size": 1182,
+          "sha256": "775cfac4b4524e70ff3011725cffa566d576efd2e8f013041c53a4a37bfcc88f"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceRightArrowYellow",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceRightArrowYellow/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "067307b419cb8d92c75592244a6ec5b56a5bec95409c7a61518c241f459017de"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceRightArrowYellow.xml",
+          "size": 1188,
+          "sha256": "3dc67e5d519159c7d9e30ef274d6e17150111e17c53587e1279091dbeb09f7cd"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceStarEmpty",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceStarEmpty/Ext/Template.xml",
+          "size": 1017,
+          "sha256": "5814af9d9e25aaa46b894cdbf5e2cdd9bcf7d9e50248e778ed89b5e8a2ce8a57"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceStarEmpty.xml",
+          "size": 1181,
+          "sha256": "0ea4d9a9030a848a4c1c858cd05b8466ab798ac26ba102dc75a17f6997625f55"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceUpArrowGray",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpArrowGray/Ext/Template.xml",
+          "size": 1019,
+          "sha256": "86b0b49fe58ce5cfbeec46c7550531c534c80bf6f638dd6643079bc9dc4eed55"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpArrowGray.xml",
+          "size": 1183,
+          "sha256": "3e5f4c4e03a4d0bf4a606cf21b7d35cfc13b0b30e78a6820b795c9967187615b"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceUpInclineArrowGreen",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowGreen/Ext/Template.xml",
+          "size": 1027,
+          "sha256": "a4fa64bc45380618612f09cc8863a2e41db43822adb01cfa595f70c8034908f0"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowGreen.xml",
+          "size": 1191,
+          "sha256": "a0b43ddaf53b98edc7c22a9d9cd43404cafe1651b147c1c45ddd17ee962e0073"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureAppearanceUpInclineArrowYellow",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowYellow/Ext/Template.xml",
+          "size": 1028,
+          "sha256": "d27028cbef134f2b4571f8b22574ba2b39aed537abd2b431c395b8173f3ae4c8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowYellow.xml",
+          "size": 1192,
+          "sha256": "ee66cd66d999452c998e74cd32e5251348807126365af98df03f65183f39dd9d"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureCalculationType",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCalculationType/Ext/Template.xml",
+          "size": 1013,
+          "sha256": "49778ae7e7c6b0600e59e450438319da33505f50607ebd009f2dc3c495829df4"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCalculationType.xml",
+          "size": 1177,
+          "sha256": "c16e8dedd2ceb1412cb7f7deaa73ec9ae1380fb6c82992dd9e4522e70ef45d8f"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureCatalogObject",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCatalogObject/Ext/Template.xml",
+          "size": 1011,
+          "sha256": "0f6b75c9249af3f5f818e12fdd653f715e2ee29f7c311fa36e16054e5d6d78be"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCatalogObject.xml",
+          "size": 1175,
+          "sha256": "89f5370eae08e6a6cd9198f8618a758292c6fc6422444ad555f070e1dd272e3c"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureChar",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChar/Ext/Template.xml",
+          "size": 1002,
+          "sha256": "6a517c8882e29df7583007a658922d5eb85ffe88caa319fff23447e2c810fb5a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChar.xml",
+          "size": 1166,
+          "sha256": "10e99f46ec4956fffbfb5f3c1c0de8bfb26f96a4ed6d82017298e716ab19ae59"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureChartOfAccountsObject",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfAccountsObject/Ext/Template.xml",
+          "size": 1019,
+          "sha256": "18265c0bc06d46b0d927e86d4fe9cc33b3babde48956a8cd468124dc0e1c43fe"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfAccountsObject.xml",
+          "size": 1183,
+          "sha256": "614f14eaa0d5be4a7289fc92bf4f718d31e11276e4c63e17f7a0a47074db2eef"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureChartOfCalculationTypes",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypes/Ext/Template.xml",
+          "size": 1021,
+          "sha256": "b25faa8f2188ed301fa003b8fe715553bc5a383954eb493c3f0d32158d8205b3"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypes.xml",
+          "size": 1185,
+          "sha256": "1767abed8dfb237c0e8b1e4b17373ab31d6698ce275d5fb10637b69ebdd25537"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureChartOfCalculationTypesObject",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypesObject/Ext/Template.xml",
+          "size": 1027,
+          "sha256": "87c0032dfe8a1dbda4f3c606793f50c8a73f65e4a4bb9eadf104e885c328e752"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypesObject.xml",
+          "size": 1191,
+          "sha256": "01d5ff96fad3a1bff230c5d5af959a69b9857d585fa9a69b8d2aac88ec54d7d5"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureChartOfCharacteristicTypes",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypes/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "cb9402f833336ef36c5724fc8973d228d6f446d24767fb281e8146d23653d2e8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypes.xml",
+          "size": 1188,
+          "sha256": "7061585309b04da421df5ffaf3d12861886b03b911f88469ed2da157e9013b1c"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureChartOfCharacteristicTypesObject",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypesObject/Ext/Template.xml",
+          "size": 1030,
+          "sha256": "e57e0a0b23d2146d03fb7954b6d90c02876b27529852a729d77832c5ece1c4e0"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypesObject.xml",
+          "size": 1194,
+          "sha256": "8d30e900380709450929b087e5f6ce7e9b77f337561f51e13222308ee7fc0200"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureChooseTopLevel",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChooseTopLevel/Ext/Template.xml",
+          "size": 1012,
+          "sha256": "38d20ee2d90c0528804ecd0f583a5bb5fa58a257e95b62ceedb9625759431be3"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChooseTopLevel.xml",
+          "size": 1176,
+          "sha256": "44d5adbb6965430ec51b595a998c9c74d3c9f454c211f6ff75e65573061f114b"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureCollaborationSystemExternalUser",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemExternalUser/Ext/Template.xml",
+          "size": 1029,
+          "sha256": "8be0c3a693c044f75265a45c49bb2e3ebfad1ea738af7392f328f74f51b849c9"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemExternalUser.xml",
+          "size": 1193,
+          "sha256": "616003f8f05c70bde19566a124280d7e461f3d289f339fbecce3aa72961462c6"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureCollaborationSystemIntegrationUser",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemIntegrationUser/Ext/Template.xml",
+          "size": 1032,
+          "sha256": "02454c899da4fe53a476327ea6bf107b9975515bb1d757c9a16eb56b6184cae9"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemIntegrationUser.xml",
+          "size": 1196,
+          "sha256": "51f90c0c8420c735e45df596b5eaf8e281617dc3cd0487572db0f7a20be0e0ce"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDataCompositionConditionalAppearanceDisabled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionConditionalAppearanceDisabled/Ext/Template.xml",
+          "size": 1042,
+          "sha256": "ecccf45ae99b550b2d6b4a1bddf2d18f10da9f177ab5e67061647c4226ae89d2"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionConditionalAppearanceDisabled.xml",
+          "size": 1206,
+          "sha256": "7d964851701adf63da1b5305bf1c9709cd042dee0114d2072a8ca00e7404088e"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDataCompositionGroupFieldsDisabled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionGroupFieldsDisabled/Ext/Template.xml",
+          "size": 1032,
+          "sha256": "3ce27a589d6e2d822fe4f8efb8e8ab0a78b50b11b4b388f61105329f1863b066"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionGroupFieldsDisabled.xml",
+          "size": 1196,
+          "sha256": "735a08ed65d6a1d45492b4591ecfc5b8c23cf7e1ceb42efff1a3b4531709d177"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDataCompositionOrderDisabled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOrderDisabled/Ext/Template.xml",
+          "size": 1026,
+          "sha256": "c7f8ba930015db1501c086b6301496eb4cba7c46d4f6590c82db565ab57fc67a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOrderDisabled.xml",
+          "size": 1190,
+          "sha256": "e7a7955d39ff48056be896a10136ee4d630b36d6b9c3d8f7ff4a41a99f7ec131"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDataCompositionOutputParametersDisabled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOutputParametersDisabled/Ext/Template.xml",
+          "size": 1037,
+          "sha256": "e1de9c4d3eac468187d5c869d66daa464dec032019870d26b71fa30fefc8340f"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOutputParametersDisabled.xml",
+          "size": 1201,
+          "sha256": "4bc72aa799ae1330aae6df2d9eee9741a2effa1852edf29ad4dd942c0be16d91"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDataCompositionSelectionDisabled",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionSelectionDisabled/Ext/Template.xml",
+          "size": 1030,
+          "sha256": "eff97a4d2e6395f7f76d5750fb1c7331c3ae5d265c6feeb06c6068f18ff5b382"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionSelectionDisabled.xml",
+          "size": 1194,
+          "sha256": "0d1c1de23fb29ad9703f644adfe1b515955104622bde8190e2c05ab1b0856287"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDocumentObject",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDocumentObject/Ext/Template.xml",
+          "size": 1012,
+          "sha256": "4d8d8efcf9d687884f76c93e3e1503dcde673c03212aef1400fd320ed483c74a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDocumentObject.xml",
+          "size": 1176,
+          "sha256": "172efb233253fd4d89faafb88d022a2a388547a1661fe8813cb7638eedac05d5"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDontDisturb",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDontDisturb/Ext/Template.xml",
+          "size": 1009,
+          "sha256": "c6d86d8844dbad7d4840f30036f9af34915dfce7503c432b565dce8354dd2b60"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDontDisturb.xml",
+          "size": 1173,
+          "sha256": "6aa0a2270f6f01eac0b8775324f97b6a1506936072338bbe1f0d2cc1e25fd629"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureDontNotify",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDontNotify/Ext/Template.xml",
+          "size": 1008,
+          "sha256": "1860e6423aad2b14fe8359228f2319e9edc6a2733a3b4f15ba0242b085036cdc"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDontNotify.xml",
+          "size": 1172,
+          "sha256": "befab7a90ccab4812939931bb728199abb69782717d9fae0af1b470ae6ae160d"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureEnum",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureEnum/Ext/Template.xml",
+          "size": 1002,
+          "sha256": "a845748402feaa515d83509dd4956e436becee1c71ed985cea86633aa28f537b"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureEnum.xml",
+          "size": 1166,
+          "sha256": "a63ba40fa2ec69fee0913097792e3f60b48c94c095b0f1511611fd5155bae38a"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureExchangePlanObject",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureExchangePlanObject/Ext/Template.xml",
+          "size": 1016,
+          "sha256": "d690094f2b653f8110b3cd925af942b8270f9b141f1135fa22a5db0537dbc78e"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureExchangePlanObject.xml",
+          "size": 1180,
+          "sha256": "c1a3bc3743ce4de122163a38a83739b0d72269e9c2e8ee9fed306ea72c33db6c"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureExternalDataSourceCubeDimensionTable",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureExternalDataSourceCubeDimensionTable/Ext/Template.xml",
+          "size": 1034,
+          "sha256": "522cc2d90bbb2d79342d147813a29f83a4ce40f6f6f9a032a835ca56174eff22"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureExternalDataSourceCubeDimensionTable.xml",
+          "size": 1198,
+          "sha256": "11930cc7b2ef2ed632956ddbba0d1ded50909a445635f295edf1e5148768f817"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureFindByNumber",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureFindByNumber/Ext/Template.xml",
+          "size": 1010,
+          "sha256": "4dd483c2f48308ba8071a733c78441ba0efea9021e95f9a9dc6d2c52092f93ec"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureFindByNumber.xml",
+          "size": 1174,
+          "sha256": "bb34e9024204543e2a49d826471df97dac548753149fdd28ef778148e2186ab4"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureInformationRegisterRecord",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureInformationRegisterRecord/Ext/Template.xml",
+          "size": 1023,
+          "sha256": "35894181c0f26d4285b1e2dac7460ff8c2a6df805691dfac7a83f0859db414d7"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureInformationRegisterRecord.xml",
+          "size": 1187,
+          "sha256": "03e297e9abfb9743a7420616fc0d9264b283bd0d9654cb4687462dfddc45f6d6"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureMessageHistory",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureMessageHistory/Ext/Template.xml",
+          "size": 1012,
+          "sha256": "9bb71293f86491abecf2cd09a3250c5354884e45f877a413e549a2b123491293"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureMessageHistory.xml",
+          "size": 1176,
+          "sha256": "3ee1af21375e77841f3fd004425a1488a758d739eed9c03f29cc11563f2ae03a"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureNewFolder",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureNewFolder/Ext/Template.xml",
+          "size": 1007,
+          "sha256": "2a5174d0e02d5a9782c6e65f7d75cc7cc0299343a3ff452a504415946b5840d6"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureNewFolder.xml",
+          "size": 1171,
+          "sha256": "e2a6379fca5df19b85fdbba0367f48e900484e545937668e4807d7649dae8747"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureOpenFromMainServer",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromMainServer/Ext/Template.xml",
+          "size": 1016,
+          "sha256": "c59c6c155bac03e0b541beed098af05cebfb44e8e3fa24fa65e2a79989749351"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromMainServer.xml",
+          "size": 1180,
+          "sha256": "10a12b146907057fb94389c0de768cda96fd03aad21bfcb85783b18782e78d8f"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureOpenFromStandaloneServer",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromStandaloneServer/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "baa684a352ef0f23cf714ae7fde841e4294b982bb3f83aa8ee468c5f519a8dd7"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromStandaloneServer.xml",
+          "size": 1186,
+          "sha256": "6069e64f51b10cf154c6e024d567603e3a3cea8eb85e00af20d50acdf7aba414"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPicturePivotChart",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPicturePivotChart/Ext/Template.xml",
+          "size": 1008,
+          "sha256": "66378ac236d506ea3e94937ae73144c1b72440b40ef185261d88ee67e27e90a5"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPicturePivotChart.xml",
+          "size": 1172,
+          "sha256": "2ca13e06ee83f9df2d3c82df5f03b4539b506eab0f3e09eab756a24381acb77c"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureQueryWizardNestedQuery",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardNestedQuery/Ext/Template.xml",
+          "size": 1020,
+          "sha256": "2cde791ea288e1a4c8282dfb180c020b95745590a768527ad5daf062b8846019"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardNestedQuery.xml",
+          "size": 1184,
+          "sha256": "c7534f3e1e23925a7844296718c71327ba356386f9b3b1c4f3b0e757acf2688f"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureQueryWizardTempTablesGroup",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardTempTablesGroup/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "59875f34229800849caa68b245febbc531d4dccd04f9dca1546d9f4d744c4d7b"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardTempTablesGroup.xml",
+          "size": 1188,
+          "sha256": "06b55986f76948976e1de0800b5c7e42c34632f465d0fa9bad4dc690684a6c1d"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureSpreadsheetShowComments",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureSpreadsheetShowComments/Ext/Template.xml",
+          "size": 1021,
+          "sha256": "a2a4ce73bf75265a53a54683dcc543f717e4a908f2455b1003fbe8ef4c2ebb07"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureSpreadsheetShowComments.xml",
+          "size": 1185,
+          "sha256": "f3422f8225aeea304399bd2d2594ba645bacf1d1f1eae70ec2c6d7d5ecde9c1d"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureStartVideoconference",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureStartVideoconference/Ext/Template.xml",
+          "size": 1018,
+          "sha256": "0eb20ccfd58e468a61a97d39696ce77b2c26b4f8d296d135ed8e5ae3c8877598"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureStartVideoconference.xml",
+          "size": 1182,
+          "sha256": "55209df60eab2833ab0f11cb5daf202343b9ddd32af479c281fdd5e2b51b23df"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureTaskObject",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureTaskObject/Ext/Template.xml",
+          "size": 1008,
+          "sha256": "f9d9b3931afeaafae53b463bf86029f70d0212e45331195bb6e24abc13c5cdf8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureTaskObject.xml",
+          "size": 1172,
+          "sha256": "fb26d263892f571dedaf6ce570ec123ee5e95707b7faa85be14c23e1e04e4f45"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureViewByOwner",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureViewByOwner/Ext/Template.xml",
+          "size": 1009,
+          "sha256": "0fc18e8a0cfb2d951ceca06c1abdf50908baf51e35ea469d4818554ec36426b5"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureViewByOwner.xml",
+          "size": 1173,
+          "sha256": "84ab1a8d642fba4fe81aa7f55e25f22d4257762ccf7e1f51a047456b9ff77c03"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureZoom",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-standard-pictures",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureZoom/Ext/Template.xml",
+          "size": 1002,
+          "sha256": "d88a99552bcd2d7752728b821f46534cf87532f81e57bf3c2a7f934d03b3851e"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureZoom.xml",
+          "size": 1166,
+          "sha256": "62c423827ac3ead33e07d4de6528a2c39d98c618cc796ee18844a1a0cd9c923a"
+        }
+      ]
+    }
+  ]
+}

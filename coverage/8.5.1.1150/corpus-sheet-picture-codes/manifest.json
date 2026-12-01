@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "set": "8.5.1.1150-xml-2.21-corpus-sheet-picture-codes",
+  "collection": "CommonTemplates",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-02",
+    "platform_version": "8.5.1.1150",
+    "source_version": "2.21",
+    "ibcmd_sha256": "61abac6d105bdcf7b3f5ffbdb9f83eaf7decc9dc457203d7a90c105c1ee57e1a",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "9f7db2e78908b9e6576186c1b5d2078b2183c3d2328f277be9e566b9a4c49c1a",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 80563,
+    "decoded_sha256": "cacca5ebac81d344a465718ba5562a170c2a2da818f3268b71713131b498e71e",
+    "encoded_sha256": "5cf6a272a6b38dc1eb8bc56c506c149fe2100db113149211b438522e597c234d"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 11311,
+          "sha256": "63534e701b47c98c5db5ac248d779fa31e6564a54881c379d885ca3e3defcf62"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1306,
+          "sha256": "42d8fe89b8e92e4f4b27380e6a6664dffc0c7b9ce1dfb05ceb6fb6c431cc620b"
+        }
+      ]
+    },
+    {
+      "name": "CovTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovTemplate.xml",
+          "size": 1213,
+          "sha256": "238e8d9142db4a8be94c50e0e9abfb472b32725c4b343fd4f07c76c5eb5b6903"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureCodeChooseType",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-picture-codes",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeChooseType/Ext/Template.xml",
+          "size": 1063,
+          "sha256": "4a7698e9224278278df7e611bc13fce55a39339b2db0a28d7152667c255a9b3d"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeChooseType.xml",
+          "size": 1231,
+          "sha256": "c0ddd0adcf944c9a76059aa591e817c3fa303adcb5646f30e61e0db9db47b7cd"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureCodeGrayedAll",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-picture-codes",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeGrayedAll/Ext/Template.xml",
+          "size": 1062,
+          "sha256": "36ce1f74d1fb993025b9343835dde5ca1cef6ff4482d4ba10a3d2d4953e1af36"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeGrayedAll.xml",
+          "size": 1230,
+          "sha256": "8c49e5be370dbdf89cb1ae1c85427c718c18755a65ed3470e9bd5d9fec5565ae"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetPictureCodeMagnifier",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-picture-codes",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeMagnifier/Ext/Template.xml",
+          "size": 1062,
+          "sha256": "ba02421f4311644f026e39f40a994b99ef75e7a23a320919d8db8bbd5c8ed3b2"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeMagnifier.xml",
+          "size": 1230,
+          "sha256": "bcb2c3b3ac8ffaa6172971b900a687850546f4fafb2e0e9e8c2751f78f261b20"
+        }
+      ]
+    }
+  ]
+}

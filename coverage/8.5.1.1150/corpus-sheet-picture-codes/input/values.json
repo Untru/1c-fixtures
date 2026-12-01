@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "collection": "CommonTemplates",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovSheetPictureCodeChooseType",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureCodeChooseType.xml"
+      },
+      "source": "generated:sheet-picture-codes"
+    },
+    {
+      "name": "CovSheetPictureCodeGrayedAll",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureCodeGrayedAll.xml"
+      },
+      "source": "generated:sheet-picture-codes"
+    },
+    {
+      "name": "CovSheetPictureCodeMagnifier",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetPictureCodeMagnifier.xml"
+      },
+      "source": "generated:sheet-picture-codes"
+    }
+  ]
+}
