@@ -10101,6 +10101,12 @@
       "native_xml": "CommonForms/CovTableChoiceFoldersAndItems_Folders/Ext/Form.xml"
     },
     {
+      "entry": "70fc2903-fba5-510b-8199-b6fec7e064bb.0",
+      "source_sha256": "407d8e6d1b75907b5e1295d7404d6b2e2a12b69d54927f7446814b9724096f6a",
+      "stored_sha256": "72361d26dc1fff709b0b5f886eb225c6e7bb9d8871fb314a4ad79e2b9fe7765e",
+      "native_xml": "CommonForms/CovTableClearMarksWithMainTable/Ext/Form.xml"
+    },
+    {
       "entry": "91ada930-2e7e-58d1-a42b-b6aedc44f953.0",
       "source_sha256": "b115adb8b48eb8b0829375a5810bc2faedd725829a3efe178b1f8c00673a1c28",
       "stored_sha256": "fa2ef03da2b8f504f850e089e9fa2dd747e6d011ff62428cd6952e077ace6e9b",

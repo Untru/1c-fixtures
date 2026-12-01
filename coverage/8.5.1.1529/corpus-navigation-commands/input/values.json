@@ -60,6 +60,13 @@
       }
     },
     {
+      "name": "CovTableClearMarksWithMainTable",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovTableClearMarksWithMainTable.xml"
+      }
+    },
+    {
       "name": "CovRecordSetRowPicture",
       "set": {},
       "files": {
