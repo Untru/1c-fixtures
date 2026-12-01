@@ -21,6 +21,30 @@
   ],
   "records": [
     {
+      "entry": "f70c01ab-1dfc-5087-b9e5-6b9f64bff284.0",
+      "source_sha256": "8867ed68dde2442ce9731a019cdd6eca627ce7f2453ef50330fa77a1e65f2e6b",
+      "stored_sha256": "a9be88d87e332ea5c0f7bd7f17d2572741045ac85bf43db1f4c397726a80d644",
+      "native_xml": "Catalogs/CovErpParityCustomQuery/Forms/ListForm/Ext/Form.xml"
+    },
+    {
+      "entry": "cb4b3b5c-78a3-52c0-bb1c-431e1ff020f5.0",
+      "source_sha256": "98b771e7555d360c1be158dad5e85f492ea99b850deabe33538db209ffdd5402",
+      "stored_sha256": "2fe2fd895172ae8e0020c3995947bf36b82aa19db7f6149d091504e4a8d7a082",
+      "native_xml": "Catalogs/CovErpParityUseAlways/Forms/ListForm/Ext/Form.xml"
+    },
+    {
+      "entry": "6db4cd73-06ef-5839-afae-2f9b3a103112.0",
+      "source_sha256": "5116ce53471289ad7169b7e26d69bdee667940a4859af8d56921cb76bd49eec3",
+      "stored_sha256": "e4d56454e952f29dcd2c744c3f52dafe851869a880df1222e2831c171fda98f7",
+      "native_xml": "Catalogs/CovErpParityZeroCode/Forms/ListForm/Ext/Form.xml"
+    },
+    {
+      "entry": "08b16f7d-da70-5ac3-becc-02cf4ef0fec7.0",
+      "source_sha256": "8a7b020dd5ee10a4ecdc6dec488add8fee0e4f7431a5d6f6e2c31af513105cf5",
+      "stored_sha256": "e0a208b1ec71da0fa66186b603e7c98238a5d90b2f61d6133e7aee3efe9a9d18",
+      "native_xml": "Catalogs/CovErpParityZeroDesc/Forms/ListForm/Ext/Form.xml"
+    },
+    {
       "entry": "05def75c-3bee-5b04-bddf-cb40b714237e.0",
       "source_sha256": "9cd17012536846c2e15afe0a9dae1ea4be8dae150496603ba6006a913144c700",
       "stored_sha256": "b61f6ccbda0d76583fc0c7c7e5645e82752d0af93121ceab78c302e3f021a434",
@@ -9999,6 +10023,18 @@
       "native_xml": "CommonForms/CovRecordSetRowPicture/Ext/Form.xml"
     },
     {
+      "entry": "74710ddb-52fc-568a-8082-bacc40aa1c21.0",
+      "source_sha256": "2f85a7ee537dac5c3e42717ff00d1f0073a594b4f2cf3575865db39bb4b6a155",
+      "stored_sha256": "b4a37c1b039ac3e59168b26e8ec2173dd4f6f82d19a004a4bae7e9a8937bf496",
+      "native_xml": "CommonForms/CovReleaseDeselect/Ext/Form.xml"
+    },
+    {
+      "entry": "c40acd62-3e45-5ac8-b397-00fc245a702a.0",
+      "source_sha256": "8270e5151fbe57e7ec37b927726edf5b56df1d6cf77fe66492148b845cd61312",
+      "stored_sha256": "f87c829a743c1f74ddb9ac1430d7f839d9db027e4c19737c84e0c2b6f254d87d",
+      "native_xml": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml"
+    },
+    {
       "entry": "bc1ef769-37b1-5d83-b2f7-70825e4c547c.0",
       "source_sha256": "89d6a49f8d6983f3bc258a67f4eb2b8e641089080fb5f2219a0e2058fccdbdcd",
       "stored_sha256": "4baaaf60d6c239282a1182cecdbb65cf5f8d1359a59f9c37531efc58e1418f16",
@@ -10729,6 +10765,12 @@
       "source_sha256": "353cbcbe966e923891be148af490abbb60bf9a22b7c61d9515f5fd94490e7dff",
       "stored_sha256": "2f2dca655639e2074bac10173b956bc5b4d5fe6f36a836b344e8d5f140d35776",
       "native_xml": "DocumentJournals/CovNavigationJournal/Forms/ListForm/Ext/Form.xml"
+    },
+    {
+      "entry": "2cae2a4f-1d1d-541a-97b0-1fd613e5fbe6.0",
+      "source_sha256": "1ee6280c2c8538aebdebc1c442e1ae110e1bcdef574c9c329e9abf97a7df0c39",
+      "stored_sha256": "798b369fc159d4779512765847b72e2be72b86f1fe2f086d1e1ac9d09e9124a5",
+      "native_xml": "Reports/CovErpParityLegacyReport/Forms/ReportForm/Ext/Form.xml"
     },
     {
       "entry": "9aa168e4-e1b6-5ebb-8b72-5b9f51ebff4e.0",

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "set": "8.5.1.1529-xml-2.21-corpus-release-sheet-colors",
+  "collection": "CommonTemplates",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.5.1.1529",
+    "source_version": "2.21",
+    "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "ec5b0cd37c71a0ceb851f8268a2b1e8bd4c0da7dd3ecd3c91328bee685f1c879",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 79105,
+    "decoded_sha256": "30389f187642723f0c5fade5d6d266aa0aeec16ae6f31e4598b8fbb39ffef0c6",
+    "encoded_sha256": "8aaaeebe26e72d61a3c4a70bd6dc176944ab1c26b75d81232c281b7a7d2d56de"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 11233,
+          "sha256": "d2f2e2761407be675aa6fd0f35554af5f781bb07403972d07db9872c0910d256"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1306,
+          "sha256": "360bc02505becb921463299bef36a4b1c53a336f815ae1517a56e96287cb5013"
+        }
+      ]
+    },
+    {
+      "name": "CovModernSpreadsheetTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovModernSpreadsheetTemplate.xml",
+          "size": 1230,
+          "sha256": "c61405f2ee66172493825fea22fe1b94024118b9b94dc67a87e2c610586090a3"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseGray",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseGray/Ext/Template.xml",
+          "size": 1356,
+          "sha256": "9adc1099a5387df72de3d5f988b3b0a6cb97064192ba318d13e104388497b255"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseGray.xml",
+          "size": 1216,
+          "sha256": "6a821373a99b2325b3b66f9a2cc7f14749f14a95d65608455f5f015e6514fd05"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseRed",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseRed/Ext/Template.xml",
+          "size": 1408,
+          "sha256": "076bad0b02fa463e17065d16870e5ccf3875af6945fe4346cef331e158ec1752"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseRed.xml",
+          "size": 1215,
+          "sha256": "729f8d9653e4c328a6e7739b69c3f1f65e0eee5afb3b1c33b1a678595fe48fc4"
+        }
+      ]
+    }
+  ]
+}

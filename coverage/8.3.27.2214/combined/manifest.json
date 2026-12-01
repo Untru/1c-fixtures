@@ -174,6 +174,16 @@
       "manifest_sha256": "d35c80be20fc9e8cf1056e79fa518e732dfdfcfdf1c1a606e03488a099ce604d"
     },
     {
+      "set": "8.3.27.2214-xml-2.20-corpus-release-list-rules",
+      "path": "corpus-release-list-rules",
+      "manifest_sha256": "241ff7751114e316b41e321d0d3544bfd3cdccc3166811ba906802f4c03e0226"
+    },
+    {
+      "set": "8.3.27.2214-xml-2.20-corpus-release-sheet-colors",
+      "path": "corpus-release-sheet-colors",
+      "manifest_sha256": "f536e41a7803394578d7aff593b20b33d4312ba57586bf09dd9a8640c4641b72"
+    },
+    {
       "set": "8.3.27.2214-xml-2.20-corpus-resource-storage",
       "path": "corpus-resource-storage",
       "manifest_sha256": "1a3a1fa0cecad6edecd41f205abd47dd3886d44f97a5ea07c1e69aeb81555598"
@@ -485,9 +495,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2402647,
-    "decoded_sha256": "a04b312d570f4938cefbf1d90519773331ea08efcbc97c8fc4071817275ae465",
-    "encoded_sha256": "9b4452783cd643d912334b143aed5c671d058913bbb745c71b14cbc8d009dc15"
+    "decoded_size": 2408502,
+    "decoded_sha256": "2d933c9563afc15b64bcf7f9b9438b16c0212d827ddb4a55b29e41c0485d94b6",
+    "encoded_sha256": "8322c33d3f6f9c45efa727c3a377b094f25e221a4e11508b63fa856cc7f7ad72"
   },
   "variants": [
     {
@@ -13828,6 +13838,33 @@
       ]
     },
     {
+      "name": "CommonForms/CovReleaseListTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseListTemplate.xml",
+          "size": 1506,
+          "sha256": "83f1128b81b1de1235e2928acf7d928c2a1b4ec01d2619bbfbc51517894dab02"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovReleaseRestrictedList",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml",
+          "size": 4007,
+          "sha256": "499a942b70c648e6abd47077211d73aee01755009de3ce0b91c0984659d147b2"
+        },
+        {
+          "path": "CommonForms/CovReleaseRestrictedList.xml",
+          "size": 1508,
+          "sha256": "ba97f0bf61bdff569bc98b6fc584ddb7427e71ca4be976e1f345741b56f2f930"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovRootCollapseImportance",
       "status": "platform_proven",
       "files": [
@@ -15683,6 +15720,17 @@
       ]
     },
     {
+      "name": "CommonTemplates/CovModernSpreadsheetTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovModernSpreadsheetTemplate.xml",
+          "size": 1175,
+          "sha256": "88b63a751a3201773ef7ca66ade3576ccdb2230b62d2989f3770173b098ea2c1"
+        }
+      ]
+    },
+    {
       "name": "CommonTemplates/CovMxlFontValue00",
       "status": "platform_proven",
       "files": [
@@ -16319,6 +16367,22 @@
           "path": "CommonTemplates/CovObservedSheetTemplate.xml",
           "size": 1171,
           "sha256": "1ece68fc622dcd5b9d9ff9ca4174aa60ecb8cbbef181d389f6c6986842869a36"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovReleaseRed",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseRed/Ext/Template.xml",
+          "size": 1353,
+          "sha256": "268d98c3a411bf1ce0457ff7a3104f00dc8ca384fcdad7cb1c3a4cc46be82119"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseRed.xml",
+          "size": 1160,
+          "sha256": "3795a7bab7ed547c4574f011ea90e2fb9995fb00ad36083922f95ffb35d652df"
         }
       ]
     },
@@ -19106,8 +19170,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 72317,
-          "sha256": "2e5b6f14508bb2b42e2dd2f589c6df2f8108b3c4a640a562041192cb3e2eb543"
+          "size": 72540,
+          "sha256": "9a267eb51cda50fd76e327f064c3b7a300ca196b79c51517f041b828dd4cbbd8"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

@@ -5145,6 +5145,12 @@
       "native_xml": "CommonForms/CovRadioButtonFieldVisible_false/Ext/Form.xml"
     },
     {
+      "entry": "c40acd62-3e45-5ac8-b397-00fc245a702a.0",
+      "source_sha256": "9bafc4de52d447501eb6256134a7976f93c46c438671bb70a9e5c7963dc62bc5",
+      "stored_sha256": "49bc0082eb611f6ae55008dd7c037ff02dffea5c98446b7cbdc7aa13787d4e93",
+      "native_xml": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml"
+    },
+    {
       "entry": "ed0a8e01-e48a-546b-bf20-f36b0862254b.0",
       "source_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a",
       "stored_sha256": "badf84b43b988dcff8ee6af5a736cee07c2df12f0d7778904acc97f1fc0237d7",

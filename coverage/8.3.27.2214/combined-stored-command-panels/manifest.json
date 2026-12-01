@@ -15,22 +15,32 @@
     "storage_assembler": {
       "sha256": "5828b2bc54bc7d60bd281701d39890eb355921cff1937e38f5cdebe0e4b2f206",
       "source_commit": "8aac99687e610b32e84250baab159f80560d5b4e",
-      "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
+      "scope": "CF container assembly only; native ibcmd provides all expected XML"
+    },
+    "storage_extractor": {
+      "sha256": "8bafa06ba27bfde2bd08279577c88656736f528e97bcce42e750bf6913760211",
+      "source_sha256": "f554ff63df23343ac0ba940bd2298443eb5fc69250c737a1008371e0cdb3c589",
+      "runner_source_sha256": "27e15bfb5c54139317ddabdd828ad2d97cae1011d2ad50126acaf2f407b1ad8b",
+      "linked_public_api_commit": "8aac99687e610b32e84250baab159f80560d5b4e",
+      "apis": "ibcmd_v8::reader::StreamingReader and ibcmd_cf::payload::PayloadDecoder; exact raw-deflate mode and input-size-derived ResourceLimits as cf extract",
+      "old_cli_parity": "all8145 source/native/normalized bodies for929+1786 forms matched exact bytes, length and SHA256 before any new proof used this extractor",
+      "old_cli_parity_receipt_sha256": "09d50943ef21e4a4a3c9ef6e3c9d1ebc85bcddd94c5b1e7e4d5a74ea8e475ebf",
+      "scope": "byte extraction and validation only; complete native XML trees and all body-retention/normalization guards are unchanged"
     }
   },
-  "inputs_sha256": "31f072ccc39166f9b9f9251123d811c88be08048fd9a56843e67b7553a2278a6",
+  "inputs_sha256": "132aa9f0f73ebe5bc06c66f0baeee4812dd439c60f9b674c637aba3e77107a17",
   "sources": [
     {
       "set": "8.3.27.2214-xml-2.20-combined-native85-storage",
       "path": "combined-native85-storage",
-      "manifest_sha256": "6a9a8d1ac20d2efcdf4ada8c7ff8cb09f61dc327d29b502d070b53d250d5a032"
+      "manifest_sha256": "14e734108e1d11c8c6f7e641a7318d8cb9c0e9002417cea847b0b81426d9c10f"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2536786,
-    "decoded_sha256": "d3dd81120c2882e2bd5b81bdec236e056c6c09d69fd7e5f3b4ca5873cc6afce8",
-    "encoded_sha256": "c4150b105eaa418986eb9b3d2d4132c7f22496197784fc3edcce97d68f6292d1"
+    "decoded_size": 2542881,
+    "decoded_sha256": "cae4d4266a557c04a9ddb838b3f74dbcfd18e601632116deebc466f3be7739e1",
+    "encoded_sha256": "9562072bcee6d17205ee9d0f9f734157bb09bac0921bf962865fe3140fd5a817"
   },
   "variants": [
     {
@@ -13371,6 +13381,33 @@
       ]
     },
     {
+      "name": "CommonForms/CovReleaseListTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseListTemplate.xml",
+          "size": 1506,
+          "sha256": "83f1128b81b1de1235e2928acf7d928c2a1b4ec01d2619bbfbc51517894dab02"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovReleaseRestrictedList",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml",
+          "size": 4093,
+          "sha256": "6b0830c7b486e7a05c866da9a79c11f1e9a1e62fbae06bd06b7b9191dc946b02"
+        },
+        {
+          "path": "CommonForms/CovReleaseRestrictedList.xml",
+          "size": 1508,
+          "sha256": "ba97f0bf61bdff569bc98b6fc584ddb7427e71ca4be976e1f345741b56f2f930"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovRootCollapseImportance",
       "status": "platform_proven",
       "files": [
@@ -15226,6 +15263,17 @@
       ]
     },
     {
+      "name": "CommonTemplates/CovModernSpreadsheetTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovModernSpreadsheetTemplate.xml",
+          "size": 1175,
+          "sha256": "88b63a751a3201773ef7ca66ade3576ccdb2230b62d2989f3770173b098ea2c1"
+        }
+      ]
+    },
+    {
       "name": "CommonTemplates/CovMxlFontValue00",
       "status": "platform_proven",
       "files": [
@@ -15862,6 +15910,22 @@
           "path": "CommonTemplates/CovObservedSheetTemplate.xml",
           "size": 1171,
           "sha256": "1ece68fc622dcd5b9d9ff9ca4174aa60ecb8cbbef181d389f6c6986842869a36"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovReleaseRed",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseRed/Ext/Template.xml",
+          "size": 1353,
+          "sha256": "268d98c3a411bf1ce0457ff7a3104f00dc8ca384fcdad7cb1c3a4cc46be82119"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseRed.xml",
+          "size": 1160,
+          "sha256": "3795a7bab7ed547c4574f011ea90e2fb9995fb00ad36083922f95ffb35d652df"
         }
       ]
     },
@@ -18649,8 +18713,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 72317,
-          "sha256": "2e5b6f14508bb2b42e2dd2f589c6df2f8108b3c4a640a562041192cb3e2eb543"
+          "size": 72540,
+          "sha256": "9a267eb51cda50fd76e327f064c3b7a300ca196b79c51517f041b828dd4cbbd8"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

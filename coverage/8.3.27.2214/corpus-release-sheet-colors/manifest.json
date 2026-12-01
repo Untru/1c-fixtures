@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-release-sheet-colors",
+  "collection": "CommonTemplates",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "60937f4d89b40a9a396e4733b822b29af9e3060fe27522be397f12e5616d7059",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 77603,
+    "decoded_sha256": "2823831b7a8a872cc2f96ae63becbc22f8e43ddcc824183400972dff28694c00",
+    "encoded_sha256": "d5ad20237c333de9ba3913b22843c2270d31a8d8910d06d96930734d56e71716"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 10423,
+          "sha256": "771158e3c5c6c3793acaf892363c9b357efef60a51863e11f202679ec8dcc41e"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "1905f736a9c86d693b30785385d5b2c4cb49a9095f7830a885eee20814fc01e1"
+        }
+      ]
+    },
+    {
+      "name": "CovModernSpreadsheetTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovModernSpreadsheetTemplate.xml",
+          "size": 1175,
+          "sha256": "5530c5acd915d458ed0ba991c6c4e7912df18febb9502fa62971d203021514c5"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseGray",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_refused",
+      "message": "[ERROR] Импорт конфигурации из XML завершен с ошибкой Исключение XDTO произошло при чтении файла- <work>\\alone\\CommonTemplates\\CovReleaseGray\\Ext\\Template.xml. Ошибка преобразования данных XDTO: Значение: {http://v8.1c.ru/8.1/data/ui/colors/palette}Gray\tТип: {http://v8.1c.ru/8.1/data/ui}Color Ошибка",
+      "files": []
+    },
+    {
+      "name": "CovReleaseRed",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseRed/Ext/Template.xml",
+          "size": 1353,
+          "sha256": "268d98c3a411bf1ce0457ff7a3104f00dc8ca384fcdad7cb1c3a4cc46be82119"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseRed.xml",
+          "size": 1160,
+          "sha256": "65088c32a8b708a4fe1ba715aa360e55cc4048ef21c0d2ff1405306693dedd36"
+        }
+      ]
+    }
+  ]
+}

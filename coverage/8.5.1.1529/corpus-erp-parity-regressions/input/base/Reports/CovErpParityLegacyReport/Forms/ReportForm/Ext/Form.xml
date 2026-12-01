@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<ReportResult>ReportResult</ReportResult>
+	<DetailsData>DetailsData</DetailsData>
+	<ReportFormType>Main</ReportFormType>
+	<AutoShowState>Auto</AutoShowState>
+	<ReportResultViewMode>Auto</ReportResultViewMode>
+	<ViewModeApplicationOnSetReportResult>Auto</ViewModeApplicationOnSetReportResult>
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<ChildItems>
+		<InputField name="ProbeInput" id="1">
+			<DataPath>ProbeText</DataPath>
+			<ContextMenu name="ProbeInputКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ProbeInputРасширеннаяПодсказка" id="5"/>
+			<Events>
+				<Event name="OnChange">FirstHandler</Event>
+				<Event name="OnChange">SecondHandler</Event>
+			</Events>
+		</InputField>
+		<Button name="ProbeButton" id="2">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.RunProbe</CommandName>
+			<BackColor>auto</BackColor>
+			<ExtendedTooltip name="ProbeButtonРасширеннаяПодсказка" id="6"/>
+		</Button>
+		<Button name="ExplicitColorButton" id="9">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.RunProbe</CommandName>
+			<BackColor>web:Red</BackColor>
+			<ExtendedTooltip name="ExplicitColorTooltip" id="10"/>
+		</Button>
+		<SpreadSheetDocumentField name="ResultField" id="3">
+			<DataPath>ReportResult</DataPath>
+			<ContextMenu name="ResultFieldКонтекстноеМеню" id="7"/>
+			<ExtendedTooltip name="ResultFieldРасширеннаяПодсказка" id="8"/>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Report" id="1">
+			<Type>
+				<v8:Type>cfg:ReportObject.CovErpParityLegacyReport</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ProbeText" id="2">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>20</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ReportResult" id="3">
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="DetailsData" id="4">
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="RunProbe" id="1">
+			<Action>RunProbe</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -350,6 +350,8 @@
 			<CommonTemplate>CovObservedSheetAutomaticColours</CommonTemplate>
 			<CommonTemplate>CovObservedSheetAbsoluteColours</CommonTemplate>
 			<CommonTemplate>CovObservedSheetDrawingBorder</CommonTemplate>
+			<CommonTemplate>CovModernSpreadsheetTemplate</CommonTemplate>
+			<CommonTemplate>CovReleaseRed</CommonTemplate>
 			<CommonTemplate>CovSpreadsheetFacetTemplate</CommonTemplate>
 			<CommonTemplate>CovSheetVerticalPageBreak</CommonTemplate>
 			<CommonTemplate>CovSheetPageSizeA4</CommonTemplate>
@@ -1012,6 +1014,8 @@
 			<CommonForm>CovChartField</CommonForm>
 			<CommonForm>CovPlannerField</CommonForm>
 			<CommonForm>CovMobilePermissionMessages</CommonForm>
+			<CommonForm>CovReleaseListTemplate</CommonForm>
+			<CommonForm>CovReleaseRestrictedList</CommonForm>
 			<CommonForm>CovTemplate</CommonForm>
 			<CommonForm>CovFormType_Managed</CommonForm>
 			<CommonForm>CovIncludeHelpInContents_true</CommonForm>
