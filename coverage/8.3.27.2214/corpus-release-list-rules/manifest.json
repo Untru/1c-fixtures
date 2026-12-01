@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-release-list-rules",
+  "collection": "CommonForms",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "f8aff718a4540f70db3c6277f5d4e351dea5072387dff4d2ae7f189a28b2ec3c",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 79632,
+    "decoded_sha256": "f0dd2b443341b703d9f86ef6e3256e232fdfaf4e48598f06c0b3288e3c43b718",
+    "encoded_sha256": "7590cb14f1d14808d1b81b78d985135223fe692bed789cddbf311dfd24717727"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 10412,
+          "sha256": "da7dad1618fc9c865dbb4da8248b0ae5ca8e11b31e701867bf00e9f0d4f0910d"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "4307b3294744a891ded3a94cce374fc4b0757d45fde1b0ffe68998285dc33d87"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseListTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseListTemplate.xml",
+          "size": 1506,
+          "sha256": "f116f01fd2e16978f5cc8f92127338220a0940d5e35429547ada5ca168b28add"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseRestrictedList",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml",
+          "size": 4380,
+          "sha256": "94752c638a0273d65264c6a35c4ffca96745391ed3c72933db5ca679b3fdaed1"
+        },
+        {
+          "path": "CommonForms/CovReleaseRestrictedList.xml",
+          "size": 1508,
+          "sha256": "180a272edd75d7c701909e2d495f4d6fb3e75e7914918ba6805dacd77fcb91ba"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseDeselect",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_refused",
+      "message": "[ERROR] Импорт конфигурации из XML завершен с ошибкой",
+      "files": []
+    },
+    {
+      "name": "CovReleaseClearMarks",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_refused",
+      "message": "[ERROR] Импорт конфигурации из XML завершен с ошибкой",
+      "files": []
+    }
+  ]
+}

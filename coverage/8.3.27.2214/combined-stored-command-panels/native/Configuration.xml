@@ -255,6 +255,7 @@
 		<ChildObjects>
 			<Language>Русский</Language>
 			<Language>English</Language>
+			<Subsystem>CovErpParityNilGroupSub</Subsystem>
 			<Subsystem>CovRightsTree</Subsystem>
 			<Subsystem>CovNetworkSubsystem</Subsystem>
 			<Subsystem>CovSubsystemContentTemplate</Subsystem>
@@ -269,6 +270,7 @@
 			<StyleItem>CovStyleColorLinen</StyleItem>
 			<StyleItem>CovTemplate</StyleItem>
 			<StyleItem>CovType_Font</StyleItem>
+			<Style>CovErpParityStyle</Style>
 			<Style>CovTemplate</Style>
 			<CommonPicture>CovTemplate</CommonPicture>
 			<CommonPicture>CovAvailabilityForChoice_true</CommonPicture>
@@ -347,6 +349,8 @@
 			<CommonTemplate>CovObservedSheetAutomaticColours</CommonTemplate>
 			<CommonTemplate>CovObservedSheetAbsoluteColours</CommonTemplate>
 			<CommonTemplate>CovObservedSheetDrawingBorder</CommonTemplate>
+			<CommonTemplate>CovModernSpreadsheetTemplate</CommonTemplate>
+			<CommonTemplate>CovReleaseRed</CommonTemplate>
 			<CommonTemplate>CovSpreadsheetFacetTemplate</CommonTemplate>
 			<CommonTemplate>CovSheetVerticalPageBreak</CommonTemplate>
 			<CommonTemplate>CovSheetPageSizeA4</CommonTemplate>
@@ -1009,6 +1013,8 @@
 			<CommonForm>CovChartField</CommonForm>
 			<CommonForm>CovPlannerField</CommonForm>
 			<CommonForm>CovMobilePermissionMessages</CommonForm>
+			<CommonForm>CovReleaseListTemplate</CommonForm>
+			<CommonForm>CovReleaseRestrictedList</CommonForm>
 			<CommonForm>CovTemplate</CommonForm>
 			<CommonForm>CovFormType_Managed</CommonForm>
 			<CommonForm>CovIncludeHelpInContents_true</CommonForm>
@@ -1025,6 +1031,12 @@
 			<Catalog>CovReferencedCatalog</Catalog>
 			<Catalog>CovIndexedCatalog</Catalog>
 			<Catalog>CovCatalogPictureTemplate</Catalog>
+			<Catalog>CovErpParityTemplate</Catalog>
+			<Catalog>CovErpParityHelpNoExt</Catalog>
+			<Catalog>CovErpParityZeroCode</Catalog>
+			<Catalog>CovErpParityZeroDesc</Catalog>
+			<Catalog>CovErpParityCustomQuery</Catalog>
+			<Catalog>CovErpParityUseAlways</Catalog>
 			<Catalog>CovOrphanCatalogTemplate</Catalog>
 			<Catalog>CovOrphanCharacteristics</Catalog>
 			<Catalog>CovOwnedCatalogTemplate</Catalog>
@@ -1128,6 +1140,7 @@
 			<Enum>CovChoiceMode_QuickChoice</Enum>
 			<Enum>CovExplanation_Cov</Enum>
 			<Enum>CovChoiceHistoryOnInput_DontUse</Enum>
+			<Report>CovErpParityLegacyReport</Report>
 			<Report>CovBindingReport</Report>
 			<Report>CovTemplate</Report>
 			<Report>CovUseStandardCommands_false</Report>
@@ -1187,6 +1200,7 @@
 			<ChartOfCharacteristicTypes>CovObjectPresentation_Cov</ChartOfCharacteristicTypes>
 			<ChartOfCharacteristicTypes>CovUpdateDataHistoryImmediatelyAfterWrite_true</ChartOfCharacteristicTypes>
 			<ChartOfCharacteristicTypes>CovExecuteAfterWriteDataHistoryVersionProcessing_true</ChartOfCharacteristicTypes>
+			<ChartOfAccounts>CovErpParityCoaEmptyLang</ChartOfAccounts>
 			<ChartOfAccounts>CovAccounts</ChartOfAccounts>
 			<ChartOfAccounts>CovTemplate</ChartOfAccounts>
 			<ChartOfAccounts>CovUseStandardCommands_false</ChartOfAccounts>

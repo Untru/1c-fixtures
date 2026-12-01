@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Style xmlns="http://v8.1c.ru/8.3/xcf/extrnprops" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Item name="FormBackColor">
+		<Color>#F5F5F5</Color>
+	</Item>
+	<Item name="FormTextColor">
+		<Color>#111111</Color>
+	</Item>
+	<Item name="ButtonBackColor">
+		<Color>#E0E0E0</Color>
+	</Item>
+	<Item name="ButtonTextColor">
+		<Color>#222222</Color>
+	</Item>
+	<Item name="FieldBackColor">
+		<Color>#FFFFFF</Color>
+	</Item>
+	<Item name="FieldTextColor">
+		<Color>#333333</Color>
+	</Item>
+	<Item name="FieldSelectionBackColor">
+		<Color>#CCE5FF</Color>
+	</Item>
+	<Item name="FieldSelectedTextColor">
+		<Color>#000000</Color>
+	</Item>
+	<Item name="FieldAlternativeBackColor">
+		<Color>#FAFAFA</Color>
+	</Item>
+	<Item name="ToolTipBackColor">
+		<Color>#FFFFE0</Color>
+	</Item>
+</Style>

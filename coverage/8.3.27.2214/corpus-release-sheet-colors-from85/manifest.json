@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "kind": "cross_version",
+  "set": "8.3.27.2214-xml-2.20-corpus-release-sheet-colors-from85",
+  "collection": "CommonTemplates",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "unchanged source native CF -> load/apply/export twice; identical outside ConfigDumpInfo.xml",
+    "source_platform": "8.5.1.1529"
+  },
+  "sources": [
+    {
+      "set": "8.5.1.1529-xml-2.21-corpus-release-sheet-colors",
+      "path": "../8.5.1.1529/corpus-release-sheet-colors",
+      "manifest_sha256": "ec53259228f74155c047b2d8c5332714e4162185092d6711e4abace1b68ba8dc"
+    }
+  ],
+  "inputs_sha256": "33f2468f1885fde033c750a87a1e2a3f49b946cf3c2861edd4fbe5ad429c9fea",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 79105,
+    "decoded_sha256": "30389f187642723f0c5fade5d6d266aa0aeec16ae6f31e4598b8fbb39ffef0c6",
+    "encoded_sha256": "8aaaeebe26e72d61a3c4a70bd6dc176944ab1c26b75d81232c281b7a7d2d56de"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 10475,
+          "sha256": "6c2a62fb7841df8aad93794282ef03f02513102c4b21f20bb08f9591633451ec"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "1905f736a9c86d693b30785385d5b2c4cb49a9095f7830a885eee20814fc01e1"
+        }
+      ]
+    },
+    {
+      "name": "CovModernSpreadsheetTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovModernSpreadsheetTemplate.xml",
+          "size": 1175,
+          "sha256": "5530c5acd915d458ed0ba991c6c4e7912df18febb9502fa62971d203021514c5"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseGray",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseGray/Ext/Template.xml",
+          "size": 1297,
+          "sha256": "32dbe4b11e85e512710e6da5cefb410a007f7d7969000265accf1bc84724c86b"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseGray.xml",
+          "size": 1161,
+          "sha256": "9b78826e5f87c8990cc95f4d66f5d5ed14e925cf4f0ca3225524eef88b4aed34"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseRed",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseRed/Ext/Template.xml",
+          "size": 1353,
+          "sha256": "268d98c3a411bf1ce0457ff7a3104f00dc8ca384fcdad7cb1c3a4cc46be82119"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseRed.xml",
+          "size": 1160,
+          "sha256": "65088c32a8b708a4fe1ba715aa360e55cc4048ef21c0d2ff1405306693dedd36"
+        }
+      ]
+    }
+  ]
+}
