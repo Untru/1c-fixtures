@@ -4,7 +4,7 @@
   "set": "8.3.27.2214-xml-2.20-combined-stored-command-panels",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-10-26",
+    "created_on": "2026-12-01",
     "platform_version": "8.3.27.2214",
     "source_version": "2.20",
     "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
@@ -13,52 +13,24 @@
     "origin": "synthetic stored profile, not a native XML writer fixture",
     "xml_normalization": "native XML export/import/export is identical; all three stored generated command bars disappear on native XML reconstruction",
     "storage_assembler": {
-      "sha256": "1b161cea2f6afd75d139e6e7edb9316b913bdaa261bb8925f976c7325374e1ca",
-      "source_commit": "c3de80b00b69c864b07ab62d54eff71a7ed70aab",
+      "sha256": "f300009433c03bbb9a007b26e6f7c4864db4ef40a53eb109ed74208ab38748ce",
+      "source_commit": "f11e947d0b2f47abad7aab4fcc8075cfa51956b8",
       "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
-    },
-    "cache_validation": "all current source hashes verified against prior native form bytes, including prior public object-binding forms and two newly extracted dynamic-list forms; all patches recomputed and compared; every native-saved body verified; every normalized body equals prior native zero-panel bytes",
-    "new_form_validation": [
-      {
-        "entry": "771410a8-67cc-55b9-bc13-b2483d76cf9c.0",
-        "source_sha256": "75a88ec05fa9dc45dc67f8513b1d50f1c47ef103d7d104133e89b686dcefdfa2",
-        "stored_sha256": "2eba20bc9ce2e27a8b14899f6e3788cf6caae6882fbd9245354a7a73976fabc1",
-        "normalized_sha256": "fad03f087bc085c4686b2dac1cb051ca86f9f76a21837bd2f4573233f76da50e"
-      },
-      {
-        "entry": "a1dd6ab8-7324-59f3-8628-06a1174d2fd5.0",
-        "source_sha256": "72e9f409d3c07b782679a6eec143b1ba6925522f0cd3b6c75d06e28527542001",
-        "stored_sha256": "72c1b572ddd7d6f782f331d75e547942b9890f30a1f853da222a9410dd1cbec3",
-        "normalized_sha256": "8c81e343fe3e8aa2bd892adafd22beb969471b4ca332498d898a97a11ff6f0b1"
-      },
-      {
-        "entry": "d8126841-4429-5831-9536-3c74f68de40a.0",
-        "source_sha256": "5ff8babafaea65a9dc7bdeaa9035124043290cc6fe59c2f3874d81c436e8b141",
-        "stored_sha256": "015baafbbef3e8dbb8fcc40c36b0a1c9c2720e40bd261887e9735eb5f6dbdf18",
-        "normalized_sha256": "cfb3d9137c87a348a8d63669c2b1b5c0d11208e4099e9ca0a6fed2c20479acc9"
-      },
-      {
-        "entry": "e2cb8c01-5f77-535b-9f48-72470b32c3f6.0",
-        "source_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a",
-        "stored_sha256": "badf84b43b988dcff8ee6af5a736cee07c2df12f0d7778904acc97f1fc0237d7",
-        "normalized_sha256": "78d2e0d83aee64bf2d901a2ded2dde77f11243a9354057554893a71bfb46ced1"
-      }
-    ],
-    "verified_form_count": 924
+    }
   },
-  "inputs_sha256": "9088a395573f9bf948b683def1b8edfd4694cf944303a2c6a180713bc867584e",
+  "inputs_sha256": "55d1074191eedb29662adbd19b52b09a809ddec30e79fb0f4021e95b9bdd2b9a",
   "sources": [
     {
       "set": "8.3.27.2214-xml-2.20-combined-native85-storage",
       "path": "combined-native85-storage",
-      "manifest_sha256": "5e0ab1e24612d0b6b417bcbb7dc2ab26de47cfae19a621f2f92d897780dc4f39"
+      "manifest_sha256": "bd2743efcfe575e443017212784399a8ed7b43a541d4d614324c50ee982c5303"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2503418,
-    "decoded_sha256": "18c2ef4867b56b9241612cf9a9ff0ff05400f1b57d4e62f2f4047bab852b3275",
-    "encoded_sha256": "0f3e4d523c0151e0543722df91081d9da44c35b955cff3db433263e9da3c4ba2"
+    "decoded_size": 2539787,
+    "decoded_sha256": "24cd3982ca99c581d952c2394f55ab00c39e1142bf71952871a9c9fe7948dc54",
+    "encoded_sha256": "16eba3b091119bb1bb085bb365ef4406752289b67770b61205fe228c789cce66"
   },
   "variants": [
     {
@@ -753,6 +725,127 @@
           "path": "Catalogs/CovEditType_InList.xml",
           "size": 4544,
           "sha256": "2fd687363afcb466167eea1545e38a633bfd616286edefa9362764afc48599a0"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovErpParityCustomQuery",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovErpParityCustomQuery/Forms/ListForm/Ext/Form.xml",
+          "size": 4215,
+          "sha256": "16206381b4500a4971a7b569b9ce56d75bd27906aeca394348210b5e7a347138"
+        },
+        {
+          "path": "Catalogs/CovErpParityCustomQuery/Forms/ListForm.xml",
+          "size": 1381,
+          "sha256": "a2c5173ee695bf801bbeeffe708bfb88d79d2b9f6e9f55763a351d0f318f226e"
+        },
+        {
+          "path": "Catalogs/CovErpParityCustomQuery.xml",
+          "size": 4631,
+          "sha256": "72d5060ed2bbe5fc97819823977aecae88f040bc0b037f316381a70f5d8d2066"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovErpParityHelpNoExt",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovErpParityHelpNoExt/Ext/Help/_files/Pic1",
+          "size": 70,
+          "sha256": "6b7fa434f92a8b80aab02d9bf1a12e49ffcae424e4013a1c4f68b67e3d2bbcd0"
+        },
+        {
+          "path": "Catalogs/CovErpParityHelpNoExt/Ext/Help/ru.html",
+          "size": 218,
+          "sha256": "023d76badce2808a4484389c138299d42b42392d731dae49e9f2e1e6f9cea31a"
+        },
+        {
+          "path": "Catalogs/CovErpParityHelpNoExt/Ext/Help.xml",
+          "size": 232,
+          "sha256": "76aa9ea3f89de48211fc07ae7713bf627d61be458b41c955a87b05c3eb2bcd23"
+        },
+        {
+          "path": "Catalogs/CovErpParityHelpNoExt.xml",
+          "size": 4571,
+          "sha256": "2e16bd84b0d5091f1f9fe5ecfcb2dc4e83dc2edcd9539341e777608e0e4496e1"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovErpParityTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovErpParityTemplate.xml",
+          "size": 4563,
+          "sha256": "42e266a2eed8ffa2b985b4166f335472713adc349c571c774b968e451fe09749"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovErpParityUseAlways",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovErpParityUseAlways/Forms/ListForm/Ext/Form.xml",
+          "size": 4393,
+          "sha256": "bbb2b5945f7b20b65b184570654af97ef387c1c07d37b50522035ea3c8c595f0"
+        },
+        {
+          "path": "Catalogs/CovErpParityUseAlways/Forms/ListForm.xml",
+          "size": 1381,
+          "sha256": "f38c7dcd391dcc71c6803b451a037ddbd938ca2e5caba43b42b964c52a6dc25f"
+        },
+        {
+          "path": "Catalogs/CovErpParityUseAlways.xml",
+          "size": 4615,
+          "sha256": "6ba93549a56b4c658d4cffc168a118315d8366b97076338f0d437923341b5943"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovErpParityZeroCode",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovErpParityZeroCode/Forms/ListForm/Ext/Form.xml",
+          "size": 4528,
+          "sha256": "7d6c2da93870bc30e30d697a8cfd8d59e5d14ce93cfcb54a86a08a51f3a9b2f6"
+        },
+        {
+          "path": "Catalogs/CovErpParityZeroCode/Forms/ListForm.xml",
+          "size": 1381,
+          "sha256": "04b6504ebf535eefe81cd8323a8da917aefcd52994559e52aa46fb5f50b7cfe8"
+        },
+        {
+          "path": "Catalogs/CovErpParityZeroCode.xml",
+          "size": 4530,
+          "sha256": "862f9d80241f09ef6c2ac0d88803f904cb6e4ad674ef20458494df89a6b7d714"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovErpParityZeroDesc",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovErpParityZeroDesc/Forms/ListForm/Ext/Form.xml",
+          "size": 4546,
+          "sha256": "7807cdda2670878e19c820f3655191d28f012c9e61c7136e84117011a6faad93"
+        },
+        {
+          "path": "Catalogs/CovErpParityZeroDesc/Forms/ListForm.xml",
+          "size": 1381,
+          "sha256": "26d8cbf44bc8d2fb5a1031df77dd41d191a848b93a1209658b42b6a393179ef7"
+        },
+        {
+          "path": "Catalogs/CovErpParityZeroDesc.xml",
+          "size": 4514,
+          "sha256": "e83e27ef342f3e18d9abfd426aea6be291a1d99a4a295187f7aa2829c52dfdd0"
         }
       ]
     },
@@ -5535,6 +5628,17 @@
           "path": "ChartsOfAccounts/CovDescriptionLength_120.xml",
           "size": 4878,
           "sha256": "c3a8c91ff8387372d9fdcbeba1559ea61bb454618ec5391a553d6758d64ba13b"
+        }
+      ]
+    },
+    {
+      "name": "ChartsOfAccounts/CovErpParityCoaEmptyLang",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ChartsOfAccounts/CovErpParityCoaEmptyLang.xml",
+          "size": 9515,
+          "sha256": "f4fb1ea81c2d63a051e9e01c16b386238be39a35de34df0d24d047de47327d7f"
         }
       ]
     },
@@ -13256,6 +13360,33 @@
       ]
     },
     {
+      "name": "CommonForms/CovReleaseListTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseListTemplate.xml",
+          "size": 1506,
+          "sha256": "83f1128b81b1de1235e2928acf7d928c2a1b4ec01d2619bbfbc51517894dab02"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovReleaseRestrictedList",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml",
+          "size": 4093,
+          "sha256": "6b0830c7b486e7a05c866da9a79c11f1e9a1e62fbae06bd06b7b9191dc946b02"
+        },
+        {
+          "path": "CommonForms/CovReleaseRestrictedList.xml",
+          "size": 1508,
+          "sha256": "ba97f0bf61bdff569bc98b6fc584ddb7427e71ca4be976e1f345741b56f2f930"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovRootCollapseImportance",
       "status": "platform_proven",
       "files": [
@@ -15111,6 +15242,17 @@
       ]
     },
     {
+      "name": "CommonTemplates/CovModernSpreadsheetTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovModernSpreadsheetTemplate.xml",
+          "size": 1175,
+          "sha256": "88b63a751a3201773ef7ca66ade3576ccdb2230b62d2989f3770173b098ea2c1"
+        }
+      ]
+    },
+    {
       "name": "CommonTemplates/CovMxlFontValue00",
       "status": "platform_proven",
       "files": [
@@ -15747,6 +15889,22 @@
           "path": "CommonTemplates/CovObservedSheetTemplate.xml",
           "size": 1171,
           "sha256": "1ece68fc622dcd5b9d9ff9ca4174aa60ecb8cbbef181d389f6c6986842869a36"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovReleaseRed",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovReleaseRed/Ext/Template.xml",
+          "size": 1353,
+          "sha256": "268d98c3a411bf1ce0457ff7a3104f00dc8ca384fcdad7cb1c3a4cc46be82119"
+        },
+        {
+          "path": "CommonTemplates/CovReleaseRed.xml",
+          "size": 1160,
+          "sha256": "3795a7bab7ed547c4574f011ea90e2fb9995fb00ad36083922f95ffb35d652df"
         }
       ]
     },
@@ -17756,6 +17914,32 @@
       ]
     },
     {
+      "name": "Reports/CovErpParityLegacyReport",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Reports/CovErpParityLegacyReport/Forms/ReportForm/Ext/Form/Module.bsl",
+          "size": 115,
+          "sha256": "e860b37df2bf9da5f883011a2aeeb8eada78c87f1a635acca3e33c81164bce33"
+        },
+        {
+          "path": "Reports/CovErpParityLegacyReport/Forms/ReportForm/Ext/Form.xml",
+          "size": 3347,
+          "sha256": "58095a3afbbb32c8eb97ea9ae04080e63a8b617b37782cfeb1b955c8dd985b15"
+        },
+        {
+          "path": "Reports/CovErpParityLegacyReport/Forms/ReportForm.xml",
+          "size": 1411,
+          "sha256": "be67ac7dc806436ffed9521a3449c1a75eba150b83982174bd65f2231b9950f9"
+        },
+        {
+          "path": "Reports/CovErpParityLegacyReport.xml",
+          "size": 2047,
+          "sha256": "ea719495c2175470421680a84c44fb3bf4cdf803eccffc7d9c8bb7eb96b09b79"
+        }
+      ]
+    },
+    {
       "name": "Reports/CovExplanation_Cov",
       "status": "platform_proven",
       "files": [
@@ -18068,6 +18252,22 @@
       ]
     },
     {
+      "name": "Styles/CovErpParityStyle",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Styles/CovErpParityStyle/Ext/Style.xml",
+          "size": 1208,
+          "sha256": "353434e99d0a6d4b1e9e80022e941d777022fda90603646c7266510da78f14ff"
+        },
+        {
+          "path": "Styles/CovErpParityStyle.xml",
+          "size": 1093,
+          "sha256": "b64eeae0e8a68832aa6bef5fb1aee7c26b7a6317eddfc146b1054d9c0a522416"
+        }
+      ]
+    },
+    {
       "name": "Styles/CovTemplate",
       "status": "platform_proven",
       "files": [
@@ -18075,6 +18275,22 @@
           "path": "Styles/CovTemplate.xml",
           "size": 1087,
           "sha256": "32e72a410d9c0cdf68bb4b62ce7ce85749abe9c38abf4ce8d374b74c45f18528"
+        }
+      ]
+    },
+    {
+      "name": "Subsystems/CovErpParityNilGroupSub",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Subsystems/CovErpParityNilGroupSub/Ext/CommandInterface.xml",
+          "size": 357,
+          "sha256": "c8e792b3bed126d20acef0c107fa602f67d962c170b187761158042d6161e1eb"
+        },
+        {
+          "path": "Subsystems/CovErpParityNilGroupSub.xml",
+          "size": 1336,
+          "sha256": "91a6285f52d94f267996a042f2d6495ee1e1e0f62e15d212c3c5d105122b9196"
         }
       ]
     },
@@ -18449,8 +18665,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 71695,
-          "sha256": "94fdb927c96908098c6077a51e4c08921bcb9d76a0183ee5cfed680640a1a225"
+          "size": 72385,
+          "sha256": "b81afdf24a1765dbb77475cf17b8819722b6b99cabf3611a2cc0d7454c04b05f"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

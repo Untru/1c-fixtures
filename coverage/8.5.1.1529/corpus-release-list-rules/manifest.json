@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "set": "8.5.1.1529-xml-2.21-corpus-release-list-rules",
+  "collection": "CommonForms",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.5.1.1529",
+    "source_version": "2.21",
+    "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "26c189ba57eaada25b2fe74598bedccddd539812498a6670521eb9d3a09c1d65",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 83170,
+    "decoded_sha256": "8a48e1ee3b8951e8118a421ab78b0269084407ab563c33b1e147644854ec3841",
+    "encoded_sha256": "c0a74a3cee66723fd0609103aa4fa0c728bf814125165e491fac06b32beb59fc"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 11218,
+          "sha256": "8e439f2c0e44dfd86bdfcd19def772952a2d7e6216bb7eabd35d447bd9cc8540"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1306,
+          "sha256": "fccb5fff6933a6d35cc3fd89adee66e2bb72a8a8ac6ff4c4c849d935198eaaaf"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseListTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseListTemplate.xml",
+          "size": 1636,
+          "sha256": "3e98f7f8be4c6dd4beb46db9369bb5ff268b221f3e3ec29d5bbb914a4f7f3ba6"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseRestrictedList",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml",
+          "size": 4435,
+          "sha256": "8670732a6a922c3e0882953b9cbd335658d272dbb3f25a31ba8d9ca1ca3f463f"
+        },
+        {
+          "path": "CommonForms/CovReleaseRestrictedList.xml",
+          "size": 1638,
+          "sha256": "3f8aff93cad33a867c99f646528a2db44ee01a95f62cbd2ed1d7128964849dd6"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseDeselect",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseDeselect/Ext/Form.xml",
+          "size": 3864,
+          "sha256": "9d84bb4082f1de6d5478bf09b665d2e4b4ee814094d072c411fcf9ac01513bff"
+        },
+        {
+          "path": "CommonForms/CovReleaseDeselect.xml",
+          "size": 1632,
+          "sha256": "c453b8d8bf90cee65d424899645d31557cc398b49f091e2d238d1103cdfcf22b"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseClearMarks",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_refused",
+      "message": "[ERROR] Неверное имя команды элемента формы. - ClearTableMarksAppearance",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "collection": "CommonForms",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovReleaseRestrictedList",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/RestrictedList.xml"
+      }
+    },
+    {
+      "name": "CovReleaseDeselect",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/Deselect.xml"
+      }
+    },
+    {
+      "name": "CovReleaseClearMarks",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/ClearMarks.xml"
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ def sha(data):
 def promote_format_version(data):
     """Change only a platform XML root's XML format attribute."""
     text = data.decode('utf-8-sig')
-    root = re.match(r'\s*(?:<\?xml[^>]*\?>\s*)?(<(?:\w+:)?(?:MetaDataObject|Form|GraphicalSchema|Rights|AdditionalIndexes)\b[^>]*>)', text)
+    root = re.match(r'\s*(?:<\?xml[^>]*\?>\s*)?(<(?:\w+:)?(?:MetaDataObject|Form|GraphicalSchema|Rights|AdditionalIndexes|CommandInterface|Style|Help)\b[^>]*>)', text)
     if root is None:
         return data
     header = root.group(1)

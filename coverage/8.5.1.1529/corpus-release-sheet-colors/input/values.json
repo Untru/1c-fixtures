@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "collection": "CommonTemplates",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovReleaseGray",
+      "set": {},
+      "files": {
+        "Ext/Template.xml": "bodies/Gray.xml"
+      }
+    },
+    {
+      "name": "CovReleaseRed",
+      "set": {},
+      "files": {
+        "Ext/Template.xml": "bodies/Red.xml"
+      }
+    }
+  ]
+}

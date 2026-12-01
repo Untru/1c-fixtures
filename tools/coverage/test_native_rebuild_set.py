@@ -18,7 +18,7 @@ class FormatPromotion(unittest.TestCase):
         self.assertEqual(promote_format_version(original), original)
 
     def test_promotes_other_platform_roots_without_touching_content(self):
-        for root in ['GraphicalSchema', 'Rights', 'AdditionalIndexes']:
+        for root in ['GraphicalSchema', 'Rights', 'AdditionalIndexes', 'CommandInterface', 'Style', 'Help']:
             original = ('<' + root + ' version="2.20"><literal>2.20</literal></' + root + '>').encode()
             self.assertEqual(promote_format_version(original), original.replace(b'version="2.20"', b'version="2.21"'))
 

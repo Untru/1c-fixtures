@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "kind": "cross_version",
+  "set": "8.3.27.2214-xml-2.20-corpus-release-list-rules-from85",
+  "collection": "CommonForms",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "unchanged source native CF -> load/apply/export twice; identical outside ConfigDumpInfo.xml",
+    "source_platform": "8.5.1.1529"
+  },
+  "sources": [
+    {
+      "set": "8.5.1.1529-xml-2.21-corpus-release-list-rules",
+      "path": "../8.5.1.1529/corpus-release-list-rules",
+      "manifest_sha256": "32978b5426db71e42beb63ce8804095251217779aeb83e84f567b2098d37c28b"
+    }
+  ],
+  "inputs_sha256": "88abf319a4c5a359c8436d7acfff1f879c1d8ce0f86f7b1545cc5241925b6e65",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 83170,
+    "decoded_sha256": "8a48e1ee3b8951e8118a421ab78b0269084407ab563c33b1e147644854ec3841",
+    "encoded_sha256": "c0a74a3cee66723fd0609103aa4fa0c728bf814125165e491fac06b32beb59fc"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 10460,
+          "sha256": "13f21fbcb60dd1a67eea11adb78f555d506872466e40eaf30c21bc8ddd14bd90"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "4307b3294744a891ded3a94cce374fc4b0757d45fde1b0ffe68998285dc33d87"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseListTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseListTemplate.xml",
+          "size": 1506,
+          "sha256": "f116f01fd2e16978f5cc8f92127338220a0940d5e35429547ada5ca168b28add"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseRestrictedList",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseRestrictedList/Ext/Form.xml",
+          "size": 4479,
+          "sha256": "0000420cb99a8beab6f7ac1b794d9a85d53821d29b7d8f478e3bee217415d585"
+        },
+        {
+          "path": "CommonForms/CovReleaseRestrictedList.xml",
+          "size": 1508,
+          "sha256": "180a272edd75d7c701909e2d495f4d6fb3e75e7914918ba6805dacd77fcb91ba"
+        }
+      ]
+    },
+    {
+      "name": "CovReleaseDeselect",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovReleaseDeselect/Ext/Form.xml",
+          "size": 3821,
+          "sha256": "a42d2148d318bf918b73b2639212b8a97c4f8de1b7063b1514ee5efed50465db"
+        },
+        {
+          "path": "CommonForms/CovReleaseDeselect.xml",
+          "size": 1502,
+          "sha256": "cc90a2fdad675cb8f102c6b2ee80d57d9d187821dd32ed861254337b0b523686"
+        }
+      ]
+    }
+  ]
+}
