@@ -18,9 +18,14 @@ class FormatPromotion(unittest.TestCase):
         self.assertEqual(promote_format_version(original), original)
 
     def test_promotes_other_platform_roots_without_touching_content(self):
-        for root in ['GraphicalSchema', 'Rights', 'AdditionalIndexes']:
+        for root in ['GraphicalSchema', 'Rights', 'AdditionalIndexes', 'CommandInterface', 'Style', 'Help']:
             original = ('<' + root + ' version="2.20"><literal>2.20</literal></' + root + '>').encode()
             self.assertEqual(promote_format_version(original), original.replace(b'version="2.20"', b'version="2.21"'))
+
+    def test_promotes_namespaced_sidecar_root_without_changing_nested_versions(self):
+        original = b'\xef\xbb\xbf<?xml version="1.0"?>\r\n<x:CommandInterface xmlns:x="http://v8.1c.ru/8.3/xcf/extrnprops" version="2.20"><x:literal version="2.20"/></x:CommandInterface>\r\n'
+        expected = original.replace(b'version="2.20"', b'version="2.21"', 1)
+        self.assertEqual(promote_format_version(original), expected)
 
     def test_leaves_current_format_bytes_untouched(self):
         original = b'<?xml version="1.0"?>\r\n<Form version="2.21"/>\r\n'

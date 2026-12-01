@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "profile": "permuted-top-level-right-pairs",
+  "origin": "synthetic permutation of complete right UUID/value pairs in the native public Role body; no values, flags, references or conditions changed",
+  "entry": "c9e53565-b097-53d0-89b4-e0159684be2e.0",
+  "source_body_sha256": "4a86bacb51cb8ed7cc759a9a0a096ae627d4ef18165dd0667846e41bdb60f25a",
+  "stored_body_sha256": "00a47dc5863874a2cb726c9b97c56314dca745dc9f64b1592e557838e5081b4d",
+  "saved_body_sha256": "00a47dc5863874a2cb726c9b97c56314dca745dc9f64b1592e557838e5081b4d",
+  "native_saved_body_retains_permutation": true,
+  "operation": [
+    "cf",
+    "overlay",
+    "<source.cf>",
+    "<permuted.cf>",
+    "--platform",
+    "8.5.1.1529",
+    "--raw-asset",
+    "c9e53565-b097-53d0-89b4-e0159684be2e.0=input/body.txt"
+  ]
+}

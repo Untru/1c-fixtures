@@ -255,6 +255,7 @@
 		<ChildObjects>
 			<Language>Русский</Language>
 			<Language>English</Language>
+			<Subsystem>CovErpParityNilGroupSub</Subsystem>
 			<Subsystem>CovRightsTree</Subsystem>
 			<Subsystem>CovNetworkSubsystem</Subsystem>
 			<Subsystem>CovSubsystemContentTemplate</Subsystem>
@@ -269,6 +270,7 @@
 			<StyleItem>CovStyleColorLinen</StyleItem>
 			<StyleItem>CovTemplate</StyleItem>
 			<StyleItem>CovType_Font</StyleItem>
+			<Style>CovErpParityStyle</Style>
 			<Style>CovTemplate</Style>
 			<CommonPicture>CovTemplate</CommonPicture>
 			<CommonPicture>CovAvailabilityForChoice_true</CommonPicture>
@@ -277,6 +279,7 @@
 			<Interface>CovSwitchable_false</Interface>
 			<SessionParameter>CovTemplate</SessionParameter>
 			<Role>CovNetworkRights</Role>
+			<Role>CovNativeRightsOrder</Role>
 			<Role>CovNestedSubsystemRights</Role>
 			<Role>CovObjectRights</Role>
 			<Role>CovTemplate</Role>
@@ -1017,6 +1020,7 @@
 			<Catalog>CovBindingGoods</Catalog>
 			<Catalog>CovBindingProducts</Catalog>
 			<Catalog>CovBindingUnits</Catalog>
+			<Catalog>CovNativeRightsCatalog</Catalog>
 			<Catalog>CovNetworkAlpha</Catalog>
 			<Catalog>CovNetworkBeta</Catalog>
 			<Catalog>CovNetworkConsumer</Catalog>
@@ -1025,6 +1029,12 @@
 			<Catalog>CovReferencedCatalog</Catalog>
 			<Catalog>CovIndexedCatalog</Catalog>
 			<Catalog>CovCatalogPictureTemplate</Catalog>
+			<Catalog>CovErpParityTemplate</Catalog>
+			<Catalog>CovErpParityHelpNoExt</Catalog>
+			<Catalog>CovErpParityZeroCode</Catalog>
+			<Catalog>CovErpParityZeroDesc</Catalog>
+			<Catalog>CovErpParityCustomQuery</Catalog>
+			<Catalog>CovErpParityUseAlways</Catalog>
 			<Catalog>CovOrphanCatalogTemplate</Catalog>
 			<Catalog>CovOrphanCharacteristics</Catalog>
 			<Catalog>CovOwnedCatalogTemplate</Catalog>
@@ -1128,6 +1138,7 @@
 			<Enum>CovChoiceMode_QuickChoice</Enum>
 			<Enum>CovExplanation_Cov</Enum>
 			<Enum>CovChoiceHistoryOnInput_DontUse</Enum>
+			<Report>CovErpParityLegacyReport</Report>
 			<Report>CovBindingReport</Report>
 			<Report>CovTemplate</Report>
 			<Report>CovUseStandardCommands_false</Report>
@@ -1139,6 +1150,7 @@
 			<DataProcessor>CovIncludeHelpInContents_true</DataProcessor>
 			<DataProcessor>CovExtendedPresentation_Cov</DataProcessor>
 			<DataProcessor>CovExplanation_Cov</DataProcessor>
+			<InformationRegister>CovNativeRightsRegister</InformationRegister>
 			<InformationRegister>CovRsAlpha</InformationRegister>
 			<InformationRegister>CovRsBeta</InformationRegister>
 			<InformationRegister>CovRsDelta</InformationRegister>
@@ -1187,6 +1199,7 @@
 			<ChartOfCharacteristicTypes>CovObjectPresentation_Cov</ChartOfCharacteristicTypes>
 			<ChartOfCharacteristicTypes>CovUpdateDataHistoryImmediatelyAfterWrite_true</ChartOfCharacteristicTypes>
 			<ChartOfCharacteristicTypes>CovExecuteAfterWriteDataHistoryVersionProcessing_true</ChartOfCharacteristicTypes>
+			<ChartOfAccounts>CovErpParityCoaEmptyLang</ChartOfAccounts>
 			<ChartOfAccounts>CovAccounts</ChartOfAccounts>
 			<ChartOfAccounts>CovTemplate</ChartOfAccounts>
 			<ChartOfAccounts>CovUseStandardCommands_false</ChartOfAccounts>

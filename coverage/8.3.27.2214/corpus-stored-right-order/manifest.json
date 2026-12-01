@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-stored-right-order",
+  "collection": "Roles",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "synthetic pair permutation -> native load/apply/export -> native save -> native load/apply/export; identical complete trees outside ConfigDumpInfo.xml",
+    "origin": "synthetic stored profile; source CF and both complete native XML rounds independently generated from public inputs",
+    "native_saved_body_retains_permutation": true,
+    "storage_assembler": {
+      "sha256": "1fce0c1636dc5aaae58916252afc9fb0778fc1645c134c8a79f6d3287d341deb",
+      "source_commit": "39eb9cc4bb5cc6a1427279e3ed8b6b4dd88f4c54",
+      "scope": "CF extraction and exact raw-body container assembly only; native provides all expected XML"
+    }
+  },
+  "inputs_sha256": "e23543ba30649619eba56560969185c705d97d3eda8ff635e81dbef6af8f1414",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 14663,
+    "decoded_sha256": "2d68897464315cad2e506fb8cc53304a4961d858ff250970a9dccaf1456659c8",
+    "encoded_sha256": "a45577e1a2cfa90d02eb9ea6048be4c4c5958035293f58c66e823aef4e393dc3"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovNativeRightsCatalog.xml",
+          "size": 4578,
+          "sha256": "3898774ac3e108fdf271b8d64da35d142b7268fc2b3a355f86569d0ca456ff04"
+        },
+        {
+          "path": "Configuration.xml",
+          "size": 10461,
+          "sha256": "26bef92aa30db39ca513b9b9d3cd497433932633aee65216dfc7eb505579f854"
+        },
+        {
+          "path": "InformationRegisters/CovNativeRightsRegister.xml",
+          "size": 5427,
+          "sha256": "97d6db7d8b0a440fae93ef22b9e67d3a3aaf5397556ab44b3a85f73d1940d6b8"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "6790e5bd2965e0e02c4afc6b5c834d894ef875651d16aada073cafee01439ab5"
+        }
+      ]
+    },
+    {
+      "name": "CovNativeRightsOrder",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Roles/CovNativeRightsOrder/Ext/Rights.xml",
+          "size": 1332,
+          "sha256": "b946cb445dc7d7d8922a7b676e72b348045a46ed7df72aab7a70e63b5f9ad587"
+        },
+        {
+          "path": "Roles/CovNativeRightsOrder.xml",
+          "size": 1219,
+          "sha256": "223038bb36f155a08eb40cac3c1934ec109cb89f0684d76fc35f9d27e5275a5b"
+        }
+      ]
+    }
+  ],
+  "kind": "stored_layout",
+  "sources": [
+    {
+      "set": "8.3.27.2214-xml-2.20-corpus-native-right-order",
+      "path": "corpus-native-right-order",
+      "manifest_sha256": "8033ae891a657002251100d0dc757d7a199c0fa95592ee6cc1a4cdaad8260db7"
+    }
+  ]
+}

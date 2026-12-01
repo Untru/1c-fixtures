@@ -4,7 +4,7 @@
   "set": "8.5.1.1529-xml-2.21-combined-stored-command-panels",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-10-26",
+    "created_on": "2026-12-01",
     "platform_version": "8.5.1.1529",
     "source_version": "2.21",
     "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
@@ -13,52 +13,24 @@
     "origin": "synthetic stored profile, not a native XML writer fixture",
     "xml_normalization": "native XML export/import/export is identical; all three stored generated command bars disappear on native XML reconstruction",
     "storage_assembler": {
-      "sha256": "1b161cea2f6afd75d139e6e7edb9316b913bdaa261bb8925f976c7325374e1ca",
-      "source_commit": "c3de80b00b69c864b07ab62d54eff71a7ed70aab",
+      "sha256": "5828b2bc54bc7d60bd281701d39890eb355921cff1937e38f5cdebe0e4b2f206",
+      "source_commit": "8aac99687e610b32e84250baab159f80560d5b4e",
       "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
-    },
-    "cache_validation": "all current source hashes verified against prior native form bytes, including prior public object-binding forms and two newly extracted dynamic-list forms; all patches recomputed and compared; every native-saved body verified; every normalized body equals prior native zero-panel bytes",
-    "new_form_validation": [
-      {
-        "entry": "771410a8-67cc-55b9-bc13-b2483d76cf9c.0",
-        "source_sha256": "75a88ec05fa9dc45dc67f8513b1d50f1c47ef103d7d104133e89b686dcefdfa2",
-        "stored_sha256": "2eba20bc9ce2e27a8b14899f6e3788cf6caae6882fbd9245354a7a73976fabc1",
-        "normalized_sha256": "6e4dd47615071c4c953dee8bacddd14baecf47577e0d46ac6c6fe644cc9dcb47"
-      },
-      {
-        "entry": "a1dd6ab8-7324-59f3-8628-06a1174d2fd5.0",
-        "source_sha256": "72e9f409d3c07b782679a6eec143b1ba6925522f0cd3b6c75d06e28527542001",
-        "stored_sha256": "72c1b572ddd7d6f782f331d75e547942b9890f30a1f853da222a9410dd1cbec3",
-        "normalized_sha256": "03934c120abf592c8dc29100f6458fd5f41dbb1e719f4600979bb9c4292c9c75"
-      },
-      {
-        "entry": "d8126841-4429-5831-9536-3c74f68de40a.0",
-        "source_sha256": "5594479f123201783179ffad69ac7e886447ba4d1d980569012956c8cbad2c78",
-        "stored_sha256": "baa6856fc425509917856ee7e086c7c7dfb34c64dca4cd8b0dcfcad8a9fb3472",
-        "normalized_sha256": "cb90919449ac5cf61f68ac9c46f4703b7ace3ae3e3fb535d321d2eb9527fae9f"
-      },
-      {
-        "entry": "e2cb8c01-5f77-535b-9f48-72470b32c3f6.0",
-        "source_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a",
-        "stored_sha256": "badf84b43b988dcff8ee6af5a736cee07c2df12f0d7778904acc97f1fc0237d7",
-        "normalized_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a"
-      }
-    ],
-    "verified_form_count": 1786
+    }
   },
-  "inputs_sha256": "a1816ed39e420d67b55fad2a411c69e960b2548a9dcefd39afa7559a9717ba9a",
+  "inputs_sha256": "4a7ddc45f2d25102a186c872c20da2d817960ec0740fd19d81bce7e2ac33d79c",
   "sources": [
     {
       "set": "8.5.1.1529-xml-2.21-combined",
       "path": "combined",
-      "manifest_sha256": "7fcca7392737cadeef779fbae8471df874dd212bd7cceab4d38ac85fdddc2aa8"
+      "manifest_sha256": "a461070282a0563b98754efbe1834305e9f7a31836a74e1751099aa33a63a9a3"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4374571,
-    "decoded_sha256": "730c0b8b736d69660f4003f874cad3401cf082b43122051ebbcfaebfdabfede9",
-    "encoded_sha256": "6d85747c5785567e4478934efff936b094c76b1973023a93777857280b882147"
+    "decoded_size": 4378430,
+    "decoded_sha256": "296474675665c4045163f7d6a5f8a053109e2055ebb63ebdd80ef968275a06be",
+    "encoded_sha256": "3c75f04e5689779f26b6b4bd49c60f327559c53a352ac1f6cfcd07c53a463b64"
   },
   "variants": [
     {
@@ -976,6 +948,17 @@
           "path": "Catalogs/CovListPresentation_Cov.xml",
           "size": 4758,
           "sha256": "aa77f5d4cc62ceaab3e26b517aa9b8a12de1220a413f496c19d975b9ffb35b74"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovNativeRightsCatalog",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovNativeRightsCatalog.xml",
+          "size": 4633,
+          "sha256": "f596318b608c8a06a640e7f8237bb518ffc567a7c6c24aec3ea79437a1413ee8"
         }
       ]
     },
@@ -29012,6 +28995,17 @@
       ]
     },
     {
+      "name": "InformationRegisters/CovNativeRightsRegister",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "InformationRegisters/CovNativeRightsRegister.xml",
+          "size": 5482,
+          "sha256": "5f02fcb1ed8b6f5255f918ec93a5ba4819ef8cd0b89f96b6023825b205e5ab95"
+        }
+      ]
+    },
+    {
       "name": "InformationRegisters/CovNetworkOptions",
       "status": "platform_proven",
       "files": [
@@ -29250,6 +29244,22 @@
           "path": "Reports/CovUseStandardCommands_false.xml",
           "size": 2097,
           "sha256": "75e56fb59edd0b82ebe9e4d0eb9cb91c21eb8d3221ddd65807ede859948e25f2"
+        }
+      ]
+    },
+    {
+      "name": "Roles/CovNativeRightsOrder",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Roles/CovNativeRightsOrder/Ext/Rights.xml",
+          "size": 1332,
+          "sha256": "41ac908c1f7ec4b72c97ec9408c675fe2b3483fcba489c92fca2315281fa199f"
+        },
+        {
+          "path": "Roles/CovNativeRightsOrder.xml",
+          "size": 1274,
+          "sha256": "0656dc62e5c89a12b3850e552c2a6202ddc53f8ee39c729b75d226e70633c173"
         }
       ]
     },
@@ -29930,8 +29940,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 100200,
-          "sha256": "bd4ed891dc92bfffeda94ba8d50c79a9f0aca425adf3d14fad8725994b8236c2"
+          "size": 100355,
+          "sha256": "6ffb05d23929b6775ce87897e51efab5f78c73bc5d2084f455b57b40ffe734fe"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

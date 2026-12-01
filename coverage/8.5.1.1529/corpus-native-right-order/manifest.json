@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "set": "8.5.1.1529-xml-2.21-corpus-native-right-order",
+  "collection": "Roles",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.5.1.1529",
+    "source_version": "2.21",
+    "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "bfa1cc88d12a2861ae06c377ca804de0dfd7534941c82701e4a7d277c2f91574",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 78554,
+    "decoded_sha256": "c03812d36487c161d5cb61b091834d9ad7e8f4db08ef46e7c58f8b99f2ec4c21",
+    "encoded_sha256": "543fbf4a5e2e963b9d69a892e75c61297ebe8e52764edd4862b68a8385575231"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovNativeRightsCatalog.xml",
+          "size": 4633,
+          "sha256": "f596318b608c8a06a640e7f8237bb518ffc567a7c6c24aec3ea79437a1413ee8"
+        },
+        {
+          "path": "Configuration.xml",
+          "size": 11219,
+          "sha256": "9cfedafd9dfe630f6d82bbc661637c5857aeba71f695d04ab8b91215c8afb924"
+        },
+        {
+          "path": "InformationRegisters/CovNativeRightsRegister.xml",
+          "size": 5482,
+          "sha256": "5f02fcb1ed8b6f5255f918ec93a5ba4819ef8cd0b89f96b6023825b205e5ab95"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1306,
+          "sha256": "27ea690b1c361427746db4ed7177d3976b6a9a019b33b7de30e1d542f3695176"
+        }
+      ]
+    },
+    {
+      "name": "CovNativeRightsOrder",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Roles/CovNativeRightsOrder/Ext/Rights.xml",
+          "size": 1332,
+          "sha256": "41ac908c1f7ec4b72c97ec9408c675fe2b3483fcba489c92fca2315281fa199f"
+        },
+        {
+          "path": "Roles/CovNativeRightsOrder.xml",
+          "size": 1274,
+          "sha256": "1e4333a9d006ec6f3fbce881509c25fb8567b6feeec252229b0ae81040f79a63"
+        }
+      ]
+    }
+  ]
+}

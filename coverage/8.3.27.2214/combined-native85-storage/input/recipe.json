@@ -1,8 +1,9 @@
 {
   "schema_version": 1,
-  "method": "regenerate original input recipes; promote only XML format attributes; native 8.5 import/save; target native load/export/save/load/export",
+  "method": "original generated recipes with XML root versions promoted in preparation; separate producer create/import/apply/save; target create/load/apply/export/save/create/load/apply/export",
   "producer_platform": "8.5.1.1150",
   "producer_sha256": "61abac6d105bdcf7b3f5ffbdb9f83eaf7decc9dc457203d7a90c105c1ee57e1a",
-  "promoted_format_headers": 2371,
-  "generated_input_tree_sha256": "c7fec20a377345c8e0ae54e141c09e08b83a93163e1ffebdecf4582345337847"
+  "preparation": "original generated XML with platform XML root headers uniformly promoted from 2.20 to 2.21, including CommandInterface/Style/Help sidecars; tree hash binds every input byte; no expected XML is supplied by the converter",
+  "generated_input_tree_sha256": "f697c55b1f5c17cef96f37fa23e755e2c39adc98064f1c5b47f4e188343c1357",
+  "producer_import_threads": "native default; --threads is not supported by this exact producer build"
 }
