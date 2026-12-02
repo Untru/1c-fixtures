@@ -4,19 +4,19 @@
   "collection": "CommonForms",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-10-25",
+    "created_on": "2026-12-02",
     "platform_version": "8.3.27.2214",
     "source_version": "2.20",
     "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
     "database_kind": "isolated_file_infobase",
     "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
   },
-  "inputs_sha256": "fe06ccb3fdd8f22df013712ef7be4bb6f9864e80c010798d3b1a7b0cfcba619e",
+  "inputs_sha256": "95858bf77d8dd039edd3f2c181d4c35a3d033108a6ae2d4a247b8b7b7366dc5a",
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 118346,
-    "decoded_sha256": "c1b9f0504f35f999ca61c8a8e4262eeac5c5e225eb3e9c2def0d139322d06c77",
-    "encoded_sha256": "e5c444c006346208ef0177c45350ef01e08bf81d507e641b7d564f6ba5521f7d"
+    "decoded_size": 119879,
+    "decoded_sha256": "86fd6e382ad53b530a1f4239f0dabb69e842804c2732298e6c20775c67b0c4ad",
+    "encoded_sha256": "dd3bcac156b825771cb9a9df74f9dcf3daf54b1afc79012c8e0452db877ea171"
   },
   "variants": [
     {
@@ -25,8 +25,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 11655,
-          "sha256": "4f46e81b9d6ed1bad28cfa2e273483931c1694458a2425d1a9704ab0ebab1c73"
+          "size": 11712,
+          "sha256": "24e97b025c3d159662a0950d990fb26a8fed7b318c0b0f33abe3188d72e6fd6b"
         },
         {
           "path": "Languages/Русский.xml",
@@ -489,6 +489,26 @@
           "path": "CommonForms/CovPlannerField.xml",
           "size": 1499,
           "sha256": "4bbb560054fdb53dd7227127d0dceb30604ce826b6f20649228a43df5e1f405f"
+        }
+      ]
+    },
+    {
+      "name": "CovRootAutoCommandBarAbsent",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:root AutoCommandBar absent; native default identity",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent/Ext/Form.xml",
+          "size": 1021,
+          "sha256": "d0cd0030fece2d63f2bca820f6bd8a5802b7c16e16eac4c78997408d8882f334"
+        },
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent.xml",
+          "size": 1511,
+          "sha256": "5c760310032fc8e98c996e62d6c1405e01262011122287c710c274487fe02421"
         }
       ]
     }

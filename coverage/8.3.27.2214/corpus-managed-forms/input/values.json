@@ -179,6 +179,14 @@
         "Ext/Form.xml": "bodies/CovPlannerField.xml"
       },
       "source": "generated:corpus structural class"
+    },
+    {
+      "name": "CovRootAutoCommandBarAbsent",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovRootAutoCommandBarAbsent.xml"
+      },
+      "source": "generated:root AutoCommandBar absent; native default identity"
     }
   ],
   "template_files": {

@@ -1,0 +1,595 @@
+{
+  "initial_proof_against_b914": {
+    "base": "b9147cbc08fde8d7816f4dcdd7a2511f0d5a8549",
+    "sets": [
+      {
+        "set": "coverage/8.3.27.2214/corpus-managed-forms",
+        "old_variants": 24,
+        "new_variants": 25,
+        "old_files": 48,
+        "new_files": 50,
+        "old_sources": 0,
+        "new_sources": 0,
+        "all_old_names_statuses_files_sources_retained": true,
+        "old_content_changed_only": [
+          "Configuration.xml"
+        ],
+        "configuration_only_adds_one_new_form_roster_line": true,
+        "added_variant": "CovRootAutoCommandBarAbsent",
+        "manifest_sha256": "01a34f08d36be161cf03e5976e9ce50a400ef560eeb397ea0716dcc96d9e231d",
+        "decoded_cf_sha256": "86fd6e382ad53b530a1f4239f0dabb69e842804c2732298e6c20775c67b0c4ad"
+      },
+      {
+        "set": "coverage/8.5.1.1529/corpus-modern-forms",
+        "old_variants": 12,
+        "new_variants": 13,
+        "old_files": 24,
+        "new_files": 26,
+        "old_sources": 0,
+        "new_sources": 0,
+        "all_old_names_statuses_files_sources_retained": true,
+        "old_content_changed_only": [
+          "Configuration.xml"
+        ],
+        "configuration_only_adds_one_new_form_roster_line": true,
+        "added_variant": "CovRootAutoCommandBarAbsent",
+        "manifest_sha256": "4af04022d5c2b70a94b241d8e44d8cf5fb8dfb36c2e937c67323c0f713424ab1",
+        "decoded_cf_sha256": "6f5bf7be409bf0e904ad7bf5378000196f4f293b3a780477e59d618d2ca09f6f"
+      },
+      {
+        "set": "coverage/8.3.27.2214/combined",
+        "old_variants": 1020,
+        "new_variants": 1021,
+        "old_files": 2514,
+        "new_files": 2516,
+        "old_sources": 92,
+        "new_sources": 92,
+        "all_old_names_statuses_files_sources_retained": true,
+        "old_content_changed_only": [
+          "Configuration.xml"
+        ],
+        "configuration_only_adds_one_new_form_roster_line": true,
+        "added_variant": "CommonForms/CovRootAutoCommandBarAbsent",
+        "manifest_sha256": "7b08e3a812f48c074b5dc965bc86c3bd7090e850cf851b7a1b35f6be6b051aa5",
+        "decoded_cf_sha256": "f382584819448ca2646001d20c528eff9f48775076ae77f81553608d6140ff8b"
+      },
+      {
+        "set": "coverage/8.5.1.1529/combined",
+        "old_variants": 1452,
+        "new_variants": 1453,
+        "old_files": 4296,
+        "new_files": 4298,
+        "old_sources": 109,
+        "new_sources": 109,
+        "all_old_names_statuses_files_sources_retained": true,
+        "old_content_changed_only": [
+          "Configuration.xml"
+        ],
+        "configuration_only_adds_one_new_form_roster_line": true,
+        "added_variant": "CommonForms/CovRootAutoCommandBarAbsent",
+        "manifest_sha256": "7a64665b7f8bcb10544484d4c6c5a40638e5f495c765274e1c9d291bab84a321",
+        "decoded_cf_sha256": "e328bcaff3fca29392d202133541f47f0e5059f19497a998d4d2681368ebbb1d"
+      },
+      {
+        "set": "coverage/8.3.27.2214/combined-native85-storage",
+        "old_variants": 1020,
+        "new_variants": 1021,
+        "old_files": 2514,
+        "new_files": 2516,
+        "old_sources": 1,
+        "new_sources": 1,
+        "all_old_names_statuses_files_sources_retained": true,
+        "old_content_changed_only": [
+          "Configuration.xml"
+        ],
+        "configuration_only_adds_one_new_form_roster_line": true,
+        "added_variant": "CommonForms/CovRootAutoCommandBarAbsent",
+        "manifest_sha256": "f5b950f7acefec01949e1890059c789dbafbceb984177e5b5397c26ba9e7d0d8",
+        "decoded_cf_sha256": "d2d19557b5bd250365da2558f3eaf8ff6e2c7995186e28fd3b147c822b4b539f"
+      },
+      {
+        "set": "coverage/8.5.1.1529/combined-stored-command-panels",
+        "old_variants": 1452,
+        "new_variants": 1453,
+        "old_files": 4296,
+        "new_files": 4298,
+        "old_sources": 1,
+        "new_sources": 1,
+        "all_old_names_statuses_files_sources_retained": true,
+        "old_content_changed_only": [
+          "Configuration.xml"
+        ],
+        "configuration_only_adds_one_new_form_roster_line": true,
+        "added_variant": "CommonForms/CovRootAutoCommandBarAbsent",
+        "manifest_sha256": "c2055538b0e58527858b67c32d3a2b73183b6e6abd5c431145fd36625437d5b4",
+        "decoded_cf_sha256": "6bf5df52eab3a63eb41de68f3664ea976bb8ffad051c6f7844b49cf644948f5a"
+      },
+      {
+        "set": "coverage/8.3.27.2214/combined-stored-command-panels",
+        "old_variants": 1020,
+        "new_variants": 1021,
+        "old_files": 2514,
+        "new_files": 2516,
+        "old_sources": 1,
+        "new_sources": 1,
+        "all_old_names_statuses_files_sources_retained": true,
+        "old_content_changed_only": [
+          "Configuration.xml"
+        ],
+        "configuration_only_adds_one_new_form_roster_line": true,
+        "added_variant": "CommonForms/CovRootAutoCommandBarAbsent",
+        "manifest_sha256": "b73b11af34bc3aeda00776c00ff075543e9236e2fc67dac2c475d90c0dc04b10",
+        "decoded_cf_sha256": "b7e3fceebc618d1c8e4082aa4d64cf9471f5ab85f27b5c01204504bb046d0cf4"
+      }
+    ],
+    "native_binaries_sha256": {
+      "8.3.27.2214": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+      "8.5.1.1150": "61abac6d105bdcf7b3f5ffbdb9f83eaf7decc9dc457203d7a90c105c1ee57e1a",
+      "8.5.1.1529": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20"
+    },
+    "assembler": {
+      "source_commit": "3d380eca879e1b60a653390cdb4503a44ad4f9ec",
+      "binary_sha256": "54498d859a8576d62a07d2fefb5264b8dbeac408b0f8b1b33fd0b8d58cc1b826",
+      "dirty": false
+    },
+    "stored_panel_checks": {
+      "8.3.27.2214": {
+        "changed_profiles": 930,
+        "absent_root_unchanged": 1,
+        "native_save_exact": true,
+        "native_xml_normalization_proven": true
+      },
+      "8.5.1.1529": {
+        "changed_profiles": 1793,
+        "absent_root_unchanged": 1,
+        "native_save_exact": true,
+        "native_xml_normalization_proven": true
+      }
+    }
+  },
+  "merge_integration": {
+    "parents": {
+      "data_paths_union": 39899,
+      "current_sets": 256,
+      "parents": [
+        {
+          "parent": "b9147cbc08fde8d7816f4dcdd7a2511f0d5a8549",
+          "all_previous_data_paths_retained": 39848,
+          "all_previous_sets_retained": 254,
+          "all_old_variant_names_statuses_and_dependency_paths_retained": true,
+          "all_old_native_object_bytes_unchanged": true,
+          "configuration_changes_only_exact_new_roster_lines": [
+            {
+              "set": "8.3.27.2214-xml-2.20-combined-native85-storage",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.3.27.2214-xml-2.20-combined-stored-command-panels",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.3.27.2214-xml-2.20-combined",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.3.27.2214-xml-2.20-corpus-managed-forms",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-combined-stored-command-panels",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent",
+                "CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-combined",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent",
+                "CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-corpus-modern-forms",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-corpus-navigation-commands",
+              "added_roster_lines": [
+                "CovTableClearMarksWithMainTable"
+              ]
+            }
+          ],
+          "targets": [
+            {
+              "set": "coverage/8.3.27.2214/combined-native85-storage",
+              "old_variants": 1020,
+              "new_variants": 1021,
+              "old_files": 2514,
+              "new_files": 2516,
+              "source_paths": 1,
+              "manifest_sha256": "f5b950f7acefec01949e1890059c789dbafbceb984177e5b5397c26ba9e7d0d8",
+              "decoded_cf_sha256": "d2d19557b5bd250365da2558f3eaf8ff6e2c7995186e28fd3b147c822b4b539f",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.3.27.2214/combined-stored-command-panels",
+              "old_variants": 1020,
+              "new_variants": 1021,
+              "old_files": 2514,
+              "new_files": 2516,
+              "source_paths": 1,
+              "manifest_sha256": "b73b11af34bc3aeda00776c00ff075543e9236e2fc67dac2c475d90c0dc04b10",
+              "decoded_cf_sha256": "b7e3fceebc618d1c8e4082aa4d64cf9471f5ab85f27b5c01204504bb046d0cf4",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.3.27.2214/combined",
+              "old_variants": 1020,
+              "new_variants": 1021,
+              "old_files": 2514,
+              "new_files": 2516,
+              "source_paths": 92,
+              "manifest_sha256": "7b08e3a812f48c074b5dc965bc86c3bd7090e850cf851b7a1b35f6be6b051aa5",
+              "decoded_cf_sha256": "f382584819448ca2646001d20c528eff9f48775076ae77f81553608d6140ff8b",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.3.27.2214/corpus-managed-forms",
+              "old_variants": 24,
+              "new_variants": 25,
+              "old_files": 48,
+              "new_files": 50,
+              "source_paths": 0,
+              "manifest_sha256": "01a34f08d36be161cf03e5976e9ce50a400ef560eeb397ea0716dcc96d9e231d",
+              "decoded_cf_sha256": "86fd6e382ad53b530a1f4239f0dabb69e842804c2732298e6c20775c67b0c4ad",
+              "added_names": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/combined-stored-command-panels",
+              "old_variants": 1452,
+              "new_variants": 1454,
+              "old_files": 4296,
+              "new_files": 4300,
+              "source_paths": 1,
+              "manifest_sha256": "bbfd9b9842bd9b86e940d1b9c0678941ca6423d9521f2bfb681c99d795cd1b16",
+              "decoded_cf_sha256": "cbb21448f976485dc3ddad12798706952948fe544f68b09b07057335ed0840c8",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent",
+                "CommonForms/CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/combined",
+              "old_variants": 1452,
+              "new_variants": 1454,
+              "old_files": 4296,
+              "new_files": 4300,
+              "source_paths": 109,
+              "manifest_sha256": "13621a94f38b5ea0664a8e769f8f8c9311370596b0b245f4f7809e281570fcc9",
+              "decoded_cf_sha256": "4ff0ff8dd6a98253082bef61f3e2e9fa3be93eadf0d3f9f810fd315ffb1ea7d0",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent",
+                "CommonForms/CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/corpus-modern-forms",
+              "old_variants": 12,
+              "new_variants": 13,
+              "old_files": 24,
+              "new_files": 26,
+              "source_paths": 0,
+              "manifest_sha256": "4af04022d5c2b70a94b241d8e44d8cf5fb8dfb36c2e937c67323c0f713424ab1",
+              "decoded_cf_sha256": "6f5bf7be409bf0e904ad7bf5378000196f4f293b3a780477e59d618d2ca09f6f",
+              "added_names": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "d9d7aa83071aaced35e75973ba2d41e3613de03c",
+          "all_previous_data_paths_retained": 39864,
+          "all_previous_sets_retained": 254,
+          "all_old_variant_names_statuses_and_dependency_paths_retained": true,
+          "all_old_native_object_bytes_unchanged": true,
+          "configuration_changes_only_exact_new_roster_lines": [
+            {
+              "set": "8.5.1.1529-xml-2.21-combined-stored-command-panels",
+              "added_roster_lines": [
+                "CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-combined",
+              "added_roster_lines": [
+                "CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-corpus-navigation-commands",
+              "added_roster_lines": [
+                "CovTableClearMarksWithMainTable"
+              ]
+            }
+          ],
+          "targets": [
+            {
+              "set": "coverage/8.3.27.2214/combined-native85-storage",
+              "old_variants": 1021,
+              "new_variants": 1021,
+              "old_files": 2516,
+              "new_files": 2516,
+              "source_paths": 1,
+              "manifest_sha256": "f5b950f7acefec01949e1890059c789dbafbceb984177e5b5397c26ba9e7d0d8",
+              "decoded_cf_sha256": "d2d19557b5bd250365da2558f3eaf8ff6e2c7995186e28fd3b147c822b4b539f",
+              "added_names": []
+            },
+            {
+              "set": "coverage/8.3.27.2214/combined-stored-command-panels",
+              "old_variants": 1021,
+              "new_variants": 1021,
+              "old_files": 2516,
+              "new_files": 2516,
+              "source_paths": 1,
+              "manifest_sha256": "b73b11af34bc3aeda00776c00ff075543e9236e2fc67dac2c475d90c0dc04b10",
+              "decoded_cf_sha256": "b7e3fceebc618d1c8e4082aa4d64cf9471f5ab85f27b5c01204504bb046d0cf4",
+              "added_names": []
+            },
+            {
+              "set": "coverage/8.3.27.2214/combined",
+              "old_variants": 1021,
+              "new_variants": 1021,
+              "old_files": 2516,
+              "new_files": 2516,
+              "source_paths": 92,
+              "manifest_sha256": "7b08e3a812f48c074b5dc965bc86c3bd7090e850cf851b7a1b35f6be6b051aa5",
+              "decoded_cf_sha256": "f382584819448ca2646001d20c528eff9f48775076ae77f81553608d6140ff8b",
+              "added_names": []
+            },
+            {
+              "set": "coverage/8.3.27.2214/corpus-managed-forms",
+              "old_variants": 25,
+              "new_variants": 25,
+              "old_files": 50,
+              "new_files": 50,
+              "source_paths": 0,
+              "manifest_sha256": "01a34f08d36be161cf03e5976e9ce50a400ef560eeb397ea0716dcc96d9e231d",
+              "decoded_cf_sha256": "86fd6e382ad53b530a1f4239f0dabb69e842804c2732298e6c20775c67b0c4ad",
+              "added_names": []
+            },
+            {
+              "set": "coverage/8.5.1.1529/combined-stored-command-panels",
+              "old_variants": 1453,
+              "new_variants": 1454,
+              "old_files": 4298,
+              "new_files": 4300,
+              "source_paths": 1,
+              "manifest_sha256": "bbfd9b9842bd9b86e940d1b9c0678941ca6423d9521f2bfb681c99d795cd1b16",
+              "decoded_cf_sha256": "cbb21448f976485dc3ddad12798706952948fe544f68b09b07057335ed0840c8",
+              "added_names": [
+                "CommonForms/CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/combined",
+              "old_variants": 1453,
+              "new_variants": 1454,
+              "old_files": 4298,
+              "new_files": 4300,
+              "source_paths": 109,
+              "manifest_sha256": "13621a94f38b5ea0664a8e769f8f8c9311370596b0b245f4f7809e281570fcc9",
+              "decoded_cf_sha256": "4ff0ff8dd6a98253082bef61f3e2e9fa3be93eadf0d3f9f810fd315ffb1ea7d0",
+              "added_names": [
+                "CommonForms/CovTableClearMarksWithMainTable"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/corpus-modern-forms",
+              "old_variants": 13,
+              "new_variants": 13,
+              "old_files": 26,
+              "new_files": 26,
+              "source_paths": 0,
+              "manifest_sha256": "4af04022d5c2b70a94b241d8e44d8cf5fb8dfb36c2e937c67323c0f713424ab1",
+              "decoded_cf_sha256": "6f5bf7be409bf0e904ad7bf5378000196f4f293b3a780477e59d618d2ca09f6f",
+              "added_names": []
+            }
+          ]
+        },
+        {
+          "parent": "fe779c02f4cd3ce312503710ea1d023ba97e8455",
+          "all_previous_data_paths_retained": 39883,
+          "all_previous_sets_retained": 256,
+          "all_old_variant_names_statuses_and_dependency_paths_retained": true,
+          "all_old_native_object_bytes_unchanged": true,
+          "configuration_changes_only_exact_new_roster_lines": [
+            {
+              "set": "8.3.27.2214-xml-2.20-combined-native85-storage",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.3.27.2214-xml-2.20-combined-stored-command-panels",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.3.27.2214-xml-2.20-combined",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.3.27.2214-xml-2.20-corpus-managed-forms",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-combined-stored-command-panels",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-combined",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "8.5.1.1529-xml-2.21-corpus-modern-forms",
+              "added_roster_lines": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            }
+          ],
+          "targets": [
+            {
+              "set": "coverage/8.3.27.2214/combined-native85-storage",
+              "old_variants": 1020,
+              "new_variants": 1021,
+              "old_files": 2514,
+              "new_files": 2516,
+              "source_paths": 1,
+              "manifest_sha256": "f5b950f7acefec01949e1890059c789dbafbceb984177e5b5397c26ba9e7d0d8",
+              "decoded_cf_sha256": "d2d19557b5bd250365da2558f3eaf8ff6e2c7995186e28fd3b147c822b4b539f",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.3.27.2214/combined-stored-command-panels",
+              "old_variants": 1020,
+              "new_variants": 1021,
+              "old_files": 2514,
+              "new_files": 2516,
+              "source_paths": 1,
+              "manifest_sha256": "b73b11af34bc3aeda00776c00ff075543e9236e2fc67dac2c475d90c0dc04b10",
+              "decoded_cf_sha256": "b7e3fceebc618d1c8e4082aa4d64cf9471f5ab85f27b5c01204504bb046d0cf4",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.3.27.2214/combined",
+              "old_variants": 1020,
+              "new_variants": 1021,
+              "old_files": 2514,
+              "new_files": 2516,
+              "source_paths": 92,
+              "manifest_sha256": "7b08e3a812f48c074b5dc965bc86c3bd7090e850cf851b7a1b35f6be6b051aa5",
+              "decoded_cf_sha256": "f382584819448ca2646001d20c528eff9f48775076ae77f81553608d6140ff8b",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.3.27.2214/corpus-managed-forms",
+              "old_variants": 24,
+              "new_variants": 25,
+              "old_files": 48,
+              "new_files": 50,
+              "source_paths": 0,
+              "manifest_sha256": "01a34f08d36be161cf03e5976e9ce50a400ef560eeb397ea0716dcc96d9e231d",
+              "decoded_cf_sha256": "86fd6e382ad53b530a1f4239f0dabb69e842804c2732298e6c20775c67b0c4ad",
+              "added_names": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/combined-stored-command-panels",
+              "old_variants": 1453,
+              "new_variants": 1454,
+              "old_files": 4298,
+              "new_files": 4300,
+              "source_paths": 1,
+              "manifest_sha256": "bbfd9b9842bd9b86e940d1b9c0678941ca6423d9521f2bfb681c99d795cd1b16",
+              "decoded_cf_sha256": "cbb21448f976485dc3ddad12798706952948fe544f68b09b07057335ed0840c8",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/combined",
+              "old_variants": 1453,
+              "new_variants": 1454,
+              "old_files": 4298,
+              "new_files": 4300,
+              "source_paths": 109,
+              "manifest_sha256": "13621a94f38b5ea0664a8e769f8f8c9311370596b0b245f4f7809e281570fcc9",
+              "decoded_cf_sha256": "4ff0ff8dd6a98253082bef61f3e2e9fa3be93eadf0d3f9f810fd315ffb1ea7d0",
+              "added_names": [
+                "CommonForms/CovRootAutoCommandBarAbsent"
+              ]
+            },
+            {
+              "set": "coverage/8.5.1.1529/corpus-modern-forms",
+              "old_variants": 12,
+              "new_variants": 13,
+              "old_files": 24,
+              "new_files": 26,
+              "source_paths": 0,
+              "manifest_sha256": "4af04022d5c2b70a94b241d8e44d8cf5fb8dfb36c2e937c67323c0f713424ab1",
+              "decoded_cf_sha256": "6f5bf7be409bf0e904ad7bf5378000196f4f293b3a780477e59d618d2ca09f6f",
+              "added_names": [
+                "CovRootAutoCommandBarAbsent"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "native_platform": "8.5.1.1529",
+    "reused_completed_runtime_workspace": true,
+    "fresh_bases_and_outputs": true,
+    "stored_profiles_native_save_and_xml_normalization_proven": 1794,
+    "absent_root_native_save_byte_identical": 1,
+    "runtime_source_files": {
+      "tools/coverage/combine.py": {
+        "runtime_raw_sha256": "b412666ed3b258f3b7d78c8541f3bc2e34f9f73e7f618fdbdac2b50407ccb357",
+        "git_lf_source_sha256": "b412666ed3b258f3b7d78c8541f3bc2e34f9f73e7f618fdbdac2b50407ccb357"
+      },
+      "tools/coverage/native_round_trip.py": {
+        "runtime_raw_sha256": "8afff32fbaa26e6850d388f047bc4fef3c31cb35e4605ae69ce27d876654ee53",
+        "git_lf_source_sha256": "8afff32fbaa26e6850d388f047bc4fef3c31cb35e4605ae69ce27d876654ee53"
+      },
+      "tools/coverage/stored_panels_set.py": {
+        "runtime_raw_sha256": "a966756d418da177da355f80de0725cc93b1d1f31a7201e8224cde7c9fd0896a",
+        "git_lf_source_sha256": "3c7473bdbfa14c011b6f067a443adbdc45ed0585c025f861d7c0ec79e89566c1"
+      },
+      "tools/coverage/generate.py": {
+        "runtime_raw_sha256": "b77c2d7f931bfd72f6d5a350dd9a674ca1439647666783d2aa49f8f24a60a409",
+        "git_lf_source_sha256": "b77c2d7f931bfd72f6d5a350dd9a674ca1439647666783d2aa49f8f24a60a409"
+      }
+    },
+    "run_log_sha256": {
+      "remote-combined85": "cd81b595ceee3a5ba8d8ace821f17d69e1010225b6ccc907a5b85a3a3ab9c478",
+      "remote-panels85": "79ab48446ea13c2f56f6e92d45e2441cb58a9a443b7565ba9e4374ada7a36331"
+    },
+    "minimum_observed_free_f_bytes": 38156275712,
+    "python_tests_passed": 48
+  }
+}

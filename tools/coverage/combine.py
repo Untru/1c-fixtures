@@ -220,6 +220,8 @@ def main():
     parser.add_argument("--include-root", action="append", default=[], type=pathlib.Path,
                         help="Also combine proven class sets of a sibling platform build with the same XML version")
     parser.add_argument("--work", required=True, type=pathlib.Path)
+    parser.add_argument("--ibcmd-data", type=pathlib.Path,
+                        help="Explicit native runtime workspace; default: <work>/ibcmd-data")
     parser.add_argument("--locale", default="ru_RU")
     args = parser.parse_args()
 
