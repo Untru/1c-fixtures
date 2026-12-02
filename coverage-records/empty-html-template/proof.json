@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "base_cf_sha256": "48d63310ceeacbc91017086639240c5ebc1a3f22d423562b4e7effabad4e57dc",
+  "empty_overlay_cf_sha256": "7b0146ecdbbd97ef3f5a7236ab6785d0304143a118331a669520b7431a5e6032",
+  "empty_body_sha256": "132f1493d8c57d9b866aeff4d7f6fd92349e02f02de404a5387deeb7536642f5",
+  "body_key": "e450175d-1295-5a58-ac3b-5e724ff413d2.0",
+  "cdi_line": "\t\t<Metadata name=\"CommonTemplate.CovTemplateType_HTMLDocument.Template\" id=\"e450175d-1295-5a58-ac3b-5e724ff413d2.0\" configVersion=\"73c8d8d4d83d474b8917350b76b3437900000000\"/>",
+  "platforms": {
+    "8.3.27.2214": {
+      "descriptor_sha256": "c2b120f68d5e5c838b62177abebf20e8582b713a68a381a760f80f6cae9d0528",
+      "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+      "rounds": 2,
+      "body_directory": false
+    },
+    "8.5.1.1529": {
+      "descriptor_sha256": "ff7ef3753a29e96ea653fd41fd7c44d85361fbd206ed8d17963c64dd383e34b0",
+      "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
+      "rounds": 2,
+      "body_directory": false
+    }
+  }
+}
