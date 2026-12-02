@@ -4,19 +4,19 @@
   "collection": "CommonForms",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-10-25",
+    "created_on": "2026-12-01",
     "platform_version": "8.5.1.1529",
     "source_version": "2.21",
     "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
     "database_kind": "isolated_file_infobase",
     "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
   },
-  "inputs_sha256": "2a1b82efed0900c199a69e6cb6b09b66317b19af13ec66f211114d324c9d3e9f",
+  "inputs_sha256": "d8cba2b2cebf52c4bbefc9041001335cfbcdefb27536f1e8d08de89617bc1f10",
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 114144,
-    "decoded_sha256": "5b1e7d4bb694c531bc362530c37b7822da847146a07308d747be63fa24dddbc5",
-    "encoded_sha256": "a3c68d0901f2c4ddcd06c6e061d1cad519a7e021d9aea125cb1046b23fed992d"
+    "decoded_size": 117594,
+    "decoded_sha256": "7d770dc13752ae3c10c392ccb217a1471770a8d276e92911cb11c20801633203",
+    "encoded_sha256": "fb0715c72ec10fcbbc4c7659d559922bff11f416598e8d2b6ee96331e1d694a6"
   },
   "variants": [
     {
@@ -55,8 +55,8 @@
         },
         {
           "path": "Configuration.xml",
-          "size": 12159,
-          "sha256": "7c2ff3c01049771722a190436174e8bbe8fa0382f6c3a3bbd18383c08c72aed7"
+          "size": 12220,
+          "sha256": "e70e18866e51be4a4a31df5d9f16ce79c05bd4013c34f9558ac65b5744d4ff0f"
         },
         {
           "path": "DocumentJournals/CovNavigationJournal/Forms/ListForm/Ext/Form.xml",
@@ -259,6 +259,26 @@
           "path": "CommonForms/CovTableOnlyDeselectAll.xml",
           "size": 1637,
           "sha256": "40efc8007bef36ef3a7122467f89b8e06df0d7abe41630a7313f08a0c15ecd60"
+        }
+      ]
+    },
+    {
+      "name": "CovTableClearMarksWithMainTable",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "combination",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable/Ext/Form.xml",
+          "size": 3889,
+          "sha256": "7567228d6fdd54d13990dd40aefee543da6d167c40e8fdeaf6a66fbcf9763de0"
+        },
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable.xml",
+          "size": 1645,
+          "sha256": "08deb9c49abe3bf649428af38b13f33d29ce6ac1cb683a519f0008ccf35c198d"
         }
       ]
     },

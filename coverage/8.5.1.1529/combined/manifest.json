@@ -69,9 +69,14 @@
       "manifest_sha256": "41e3fdc2711859a1bbe6846585ea1b4741d238b2ac7c3788d26d5fbaf033c80a"
     },
     {
+      "set": "8.5.1.1529-xml-2.21-corpus-native-right-order",
+      "path": "corpus-native-right-order",
+      "manifest_sha256": "6bb9cf2b14d3d83ba83bacd38bfc25c2e0c82ccc806e772334cc3a5f9f557372"
+    },
+    {
       "set": "8.5.1.1529-xml-2.21-corpus-navigation-commands",
       "path": "corpus-navigation-commands",
-      "manifest_sha256": "69db631fa4a8dfdb62f410ab0c1302b8ee7079aa6e063113918cf7c243454f3b"
+      "manifest_sha256": "79b5ee7969d94611583d23374821721044b5f834b393f82fc0f69c861d44f561"
     },
     {
       "set": "8.5.1.1529-xml-2.21-corpus-owned-observed-scalars",
@@ -575,9 +580,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4303245,
-    "decoded_sha256": "7939256d78c98352bad54474fe297f1f3b85a8eb378cad0fdd90ea6a020cb1f7",
-    "encoded_sha256": "f8b3c52369a2c838316a63b79e413f1a1ee2973ee5b1e603e32f25b9f8a90d74"
+    "decoded_size": 4310184,
+    "decoded_sha256": "b0339ba1f5318e7a6544e325ce59f51b8c29b9fe84187c7b5c91b097ce4cff61",
+    "encoded_sha256": "9e5fcaaa597ffd040b02e7a6dece757a747bf2587265f2225ca2cd4cf995ad92"
   },
   "variants": [
     {
@@ -1616,6 +1621,17 @@
           "path": "Catalogs/CovListPresentation_Cov.xml",
           "size": 4758,
           "sha256": "aa77f5d4cc62ceaab3e26b517aa9b8a12de1220a413f496c19d975b9ffb35b74"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovNativeRightsCatalog",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovNativeRightsCatalog.xml",
+          "size": 4633,
+          "sha256": "f596318b608c8a06a640e7f8237bb518ffc567a7c6c24aec3ea79437a1413ee8"
         }
       ]
     },
@@ -24613,6 +24629,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovTableClearMarksWithMainTable",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable/Ext/Form.xml",
+          "size": 3889,
+          "sha256": "7567228d6fdd54d13990dd40aefee543da6d167c40e8fdeaf6a66fbcf9763de0"
+        },
+        {
+          "path": "CommonForms/CovTableClearMarksWithMainTable.xml",
+          "size": 1645,
+          "sha256": "faaf804b2f5550795eed320d057f5aa141c4ce86cf499af72c3f43f9a1854437"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovTableCommandBarLocation_None",
       "status": "platform_proven",
       "files": [
@@ -29738,6 +29770,17 @@
       ]
     },
     {
+      "name": "InformationRegisters/CovNativeRightsRegister",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "InformationRegisters/CovNativeRightsRegister.xml",
+          "size": 5482,
+          "sha256": "5f02fcb1ed8b6f5255f918ec93a5ba4819ef8cd0b89f96b6023825b205e5ab95"
+        }
+      ]
+    },
+    {
       "name": "InformationRegisters/CovNetworkOptions",
       "status": "platform_proven",
       "files": [
@@ -30002,6 +30045,22 @@
           "path": "Reports/CovUseStandardCommands_false.xml",
           "size": 2097,
           "sha256": "75e56fb59edd0b82ebe9e4d0eb9cb91c21eb8d3221ddd65807ede859948e25f2"
+        }
+      ]
+    },
+    {
+      "name": "Roles/CovNativeRightsOrder",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Roles/CovNativeRightsOrder/Ext/Rights.xml",
+          "size": 1332,
+          "sha256": "41ac908c1f7ec4b72c97ec9408c675fe2b3483fcba489c92fca2315281fa199f"
+        },
+        {
+          "path": "Roles/CovNativeRightsOrder.xml",
+          "size": 1274,
+          "sha256": "0656dc62e5c89a12b3850e552c2a6202ddc53f8ee39c729b75d226e70633c173"
         }
       ]
     },
@@ -30714,8 +30773,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 100924,
-          "sha256": "0b30d9a45b783eb2d9d4ac65e91b0d69fe90aae81688bf30b37d309c4667893a"
+          "size": 101140,
+          "sha256": "c70b114152ca967af58a974eca0eb66b9afacf9581edbf67e4ae33bf2da1952d"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

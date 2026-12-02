@@ -35,7 +35,7 @@
     {
       "id": "generated-user-settings-group",
       "set": "8.5.1.1529/corpus-navigation-commands",
-      "baseline_manifest_sha256": "69db631fa4a8dfdb62f410ab0c1302b8ee7079aa6e063113918cf7c243454f3b",
+      "baseline_manifest_sha256": "79b5ee7969d94611583d23374821721044b5f834b393f82fc0f69c861d44f561",
       "native_platform": "8.5.1.1529",
       "native_ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
       "native_behavior": "accepted_then_normalized_away",
@@ -50,7 +50,7 @@
     {
       "id": "legacy-create-by-parameter",
       "set": "8.5.1.1529/corpus-navigation-commands",
-      "baseline_manifest_sha256": "69db631fa4a8dfdb62f410ab0c1302b8ee7079aa6e063113918cf7c243454f3b",
+      "baseline_manifest_sha256": "79b5ee7969d94611583d23374821721044b5f834b393f82fc0f69c861d44f561",
       "native_platform": "8.5.1.1529",
       "native_ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
       "native_behavior": "refused_by_current_native",
@@ -65,7 +65,7 @@
     {
       "id": "legacy-edit-list",
       "set": "8.5.1.1529/corpus-navigation-commands",
-      "baseline_manifest_sha256": "69db631fa4a8dfdb62f410ab0c1302b8ee7079aa6e063113918cf7c243454f3b",
+      "baseline_manifest_sha256": "79b5ee7969d94611583d23374821721044b5f834b393f82fc0f69c861d44f561",
       "native_platform": "8.5.1.1529",
       "native_ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
       "native_behavior": "refused_by_current_native",
