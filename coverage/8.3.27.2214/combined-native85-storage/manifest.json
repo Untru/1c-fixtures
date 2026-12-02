@@ -4,7 +4,7 @@
   "set": "8.3.27.2214-xml-2.20-combined-native85-storage",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-01",
+    "created_on": "2026-12-02",
     "platform_version": "8.3.27.2214",
     "source_version": "2.20",
     "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
@@ -13,19 +13,19 @@
     "storage_producer_ibcmd_sha256": "61abac6d105bdcf7b3f5ffbdb9f83eaf7decc9dc457203d7a90c105c1ee57e1a",
     "rounds": "native producer imports original generated recipes; target native load/export/save/load/export; identical outside ConfigDumpInfo.xml"
   },
-  "inputs_sha256": "a17b07f866abac79049313987ed9fdd6d67240152151ccb3fda495bc8db81535",
+  "inputs_sha256": "7a5246f94cb4465a6f3e927be19de45dcd2193f51eb4c635a8af2f9ea76fdab2",
   "sources": [
     {
       "set": "8.3.27.2214-xml-2.20-combined",
       "path": "combined",
-      "manifest_sha256": "492ee631a94bc509b556d2dd48cb3724ab5c3faf4d74f0da16526ecb2f279082"
+      "manifest_sha256": "7b08e3a812f48c074b5dc965bc86c3bd7090e850cf851b7a1b35f6be6b051aa5"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2484895,
-    "decoded_sha256": "302e3f4e35d791dec998638a5cda9f9321a9dbe5a9ad0fd34b037187d7cd09d6",
-    "encoded_sha256": "e21dde0dea7e74f89947116bd5eca947a8018a92db5d3179f9ef1eadbfaa139a"
+    "decoded_size": 2487108,
+    "decoded_sha256": "d2d19557b5bd250365da2558f3eaf8ff6e2c7995186e28fd3b147c822b4b539f",
+    "encoded_sha256": "901b3937fb13d76d098145045b4d813d95659eb3aeb9ac44c9d08c8dd18dc720"
   },
   "variants": [
     {
@@ -13393,6 +13393,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovRootAutoCommandBarAbsent",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent/Ext/Form.xml",
+          "size": 1021,
+          "sha256": "d0cd0030fece2d63f2bca820f6bd8a5802b7c16e16eac4c78997408d8882f334"
+        },
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent.xml",
+          "size": 1511,
+          "sha256": "9224a1109a68679f4a796b6aed9745b2a8dfd8c328dcd9523bbfd9462af9910a"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovRootCollapseImportance",
       "status": "platform_proven",
       "files": [
@@ -18698,8 +18714,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 72540,
-          "sha256": "9a267eb51cda50fd76e327f064c3b7a300ca196b79c51517f041b828dd4cbbd8"
+          "size": 72597,
+          "sha256": "03d85b26379a1c2e5973e6af7687747c664b687888fcaa0d759dba0abae93523"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

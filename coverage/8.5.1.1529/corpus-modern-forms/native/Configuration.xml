@@ -270,6 +270,7 @@
 			<CommonForm>CovModernCollapseUse</CommonForm>
 			<CommonForm>CovModernPictureChar</CommonForm>
 			<CommonForm>CovModernSheetFormattedString</CommonForm>
+			<CommonForm>CovRootAutoCommandBarAbsent</CommonForm>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

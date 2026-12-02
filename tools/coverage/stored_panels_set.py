@@ -55,6 +55,72 @@ def tuple_nodes(text):
         raise ValueError('unterminated stored tuple/string')
     return nodes
 
+def root_auto_command_bar_present(plain):
+    """The counted native root prefix, matching FormRootPrefixSchema roles.
+
+    The independent fixture producer keeps its measured wire facts here:
+    the nineteen fixed members end with the property-pair count; events and
+    command set precede the explicit optional root command-bar flag.
+    This is not inferred from the XML name or from a recursive name search.
+    """
+    property_count_slot, first_property = 18, 19
+    settings_slot, title_slot = 8, 10
+    nodes = tuple_nodes(plain)
+    if len(nodes) < 2 or nodes[0]['fields'][0] != '4':
+        raise ValueError('requires the measured native form container')
+    fields = nodes[1]['fields']
+    if not fields or fields[0] != '59' or len(fields) < first_property:
+        raise ValueError('requires a complete measured revision-59 root prefix')
+    def count(value):
+        if not re.fullmatch(r'[0-9]+', value):
+            raise ValueError('root count is malformed')
+        return int(value)
+    def record(value):
+        parsed = tuple_nodes(value)
+        if not parsed or parsed[0]['start'] != 0 or parsed[0].get('end') != len(value):
+            raise ValueError('root record framing differs')
+    for slot, value in enumerate(fields[:first_property]):
+        if slot == settings_slot:
+            if not re.fullmatch(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', value):
+                raise ValueError('root settings identity is malformed')
+        elif slot == title_slot:
+            record(value)
+        elif not re.fullmatch(r'-?[0-9]+', value):
+            raise ValueError('root fixed prefix is malformed')
+    pairs = count(fields[property_count_slot])
+    events = first_property + 2 * pairs
+    presence = events + 2
+    if presence >= len(fields):
+        raise ValueError('root property count exceeds the record')
+    keys = set()
+    for slot in range(first_property, events, 2):
+        key = count(fields[slot])
+        if key in keys:
+            raise ValueError('root property key is duplicated')
+        keys.add(key)
+    record(fields[events]); record(fields[events + 1])
+    if fields[presence] not in ('0', '1'):
+        raise ValueError('root command-bar presence is malformed')
+    present = fields[presence] == '1'
+    child_count = presence + 1 + int(present)
+    if child_count >= len(fields):
+        raise ValueError('root command-bar/child framing is incomplete')
+    if present:
+        record(fields[presence + 1])
+        bar = tuple_nodes(fields[presence + 1])[0]['fields']
+        if len(bar) < 7 or bar[0] != '22' or bar[5] != '9':
+            raise ValueError('present root command bar is malformed')
+    children = count(fields[child_count]); start = child_count + 1
+    end = start + 2 * children
+    if end > len(fields) - 14 or not fields[-14].startswith('{59,'):
+        raise ValueError('root child count/trailer framing differs')
+    for slot in range(start, end, 2):
+        if not re.fullmatch(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', fields[slot]):
+            raise ValueError('root child class is malformed')
+        record(fields[slot + 1])
+    return present
+
+
 def add_panels(plain, command_bar_name, donor=None):
     nodes = tuple_nodes(plain)
     if len(nodes) < 2 or nodes[0]['fields'][0] != '4':
@@ -135,7 +201,7 @@ def main():
     (work / 'base.cf').write_bytes(cf)
     (work / 'extract').mkdir()
     (work / 'patches').mkdir()
-    patches, records, candidates = [], [], []
+    patches, records, candidates, unmodified = [], [], [], []
     donor = None
     for descriptor in sorted((args.source / 'native').rglob('*.xml')):
         if 'Ext' in descriptor.relative_to(args.source / 'native').parts:
@@ -161,6 +227,10 @@ def main():
         extracted = work / 'extract' / owner
         assembler(args.assembler, work, 'extract-' + owner, 'cf', 'extract', work / 'base.cf', key, extracted)
         plain = (extracted / 'unpacked.bin').read_bytes().decode('utf-8-sig')
+        if not root_auto_command_bar_present(plain):
+            unmodified.append({'entry': key, 'source_sha256': sha((extracted / 'unpacked.bin').read_bytes()),
+                               'native_xml': xml_path.relative_to(args.source / 'native').as_posix()})
+            continue
         candidates.append((descriptor, owner, key, xml_path, extracted, plain, bar.get('name')))
         children = next((child for child in bar if child.tag.endswith('}ChildItems')), None)
         if donor is None and (children is None or not len(children)):
@@ -202,6 +272,11 @@ def main():
         assembler(args.assembler, work, 'verify-' + record['entry'], 'cf', 'extract', work / 'native.cf', record['entry'], target)
         if sha((target / 'unpacked.bin').read_bytes()) != record['stored_sha256']:
             raise ValueError('native save did not retain the exact synthetic stored form')
+    for record in unmodified:
+        target = work / 'verify' / record['entry']
+        assembler(args.assembler, work, 'verify-absent-' + record['entry'], 'cf', 'extract', work / 'native.cf', record['entry'], target)
+        if sha((target / 'unpacked.bin').read_bytes()) != record['source_sha256']:
+            raise ValueError('native save did not retain the exact absent-root form')
     normalization = None
     if args.verify_xml_normalization:
         native(args, work, 'xml-create', 'infobase', 'create', '--db-path=' + str(work / 'ib3'), '--create-database',
@@ -225,7 +300,7 @@ def main():
     recipe = {'schema_version': 1, 'profile': 'generated-root-command-panels',
               'origin': 'clones each public native empty AutoCommandBar; adds three generated internal panel records',
               'panels': [{'trailer_slot': slot, 'id': identifier, 'name': name} for slot, identifier, name in PANELS],
-              'records': records}
+              'records': records, 'unmodified_absent_root_forms': unmodified}
     (publish / 'input/source.json').write_text(json.dumps(dependency, indent=2) + '\n', encoding='utf-8')
     (publish / 'input/recipe.json').write_text(json.dumps(recipe, indent=2) + '\n', encoding='utf-8')
     shutil.copytree(work / 'round2', publish / 'native', ignore=shutil.ignore_patterns('ConfigDumpInfo.xml'))

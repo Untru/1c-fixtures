@@ -10778,5 +10778,12 @@
       "stored_sha256": "58f6dc2f311c2a0281741ef6e18379ba0d7358a9a3e63c8a406748d2119e1fd6",
       "native_xml": "Tasks/CovEventTask/Forms/EventsForm/Ext/Form.xml"
     }
+  ],
+  "unmodified_absent_root_forms": [
+    {
+      "entry": "91f7a2ae-c8fb-5edd-9c56-f36bd4795b27.0",
+      "source_sha256": "e91a966a2ef7e0cf026a089373b1a23b51493bda98b1efb5231ef0da3e3b199f",
+      "native_xml": "CommonForms/CovRootAutoCommandBarAbsent/Ext/Form.xml"
+    }
   ]
 }

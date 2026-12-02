@@ -4,7 +4,7 @@
   "set": "8.5.1.1529-xml-2.21-combined-stored-command-panels",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-01",
+    "created_on": "2026-12-02",
     "platform_version": "8.5.1.1529",
     "source_version": "2.21",
     "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
@@ -13,34 +13,24 @@
     "origin": "synthetic stored profile, not a native XML writer fixture",
     "xml_normalization": "native XML export/import/export is identical; all three stored generated command bars disappear on native XML reconstruction",
     "storage_assembler": {
-      "sha256": "5828b2bc54bc7d60bd281701d39890eb355921cff1937e38f5cdebe0e4b2f206",
-      "source_commit": "8aac99687e610b32e84250baab159f80560d5b4e",
-      "scope": "CF container assembly only; native ibcmd provides all expected XML"
-    },
-    "storage_extractor": {
-      "sha256": "8bafa06ba27bfde2bd08279577c88656736f528e97bcce42e750bf6913760211",
-      "source_sha256": "f554ff63df23343ac0ba940bd2298443eb5fc69250c737a1008371e0cdb3c589",
-      "runner_source_sha256": "27e15bfb5c54139317ddabdd828ad2d97cae1011d2ad50126acaf2f407b1ad8b",
-      "linked_public_api_commit": "8aac99687e610b32e84250baab159f80560d5b4e",
-      "apis": "ibcmd_v8::reader::StreamingReader and ibcmd_cf::payload::PayloadDecoder; exact raw-deflate mode and input-size-derived ResourceLimits as cf extract",
-      "old_cli_parity": "all8145 source/native/normalized bodies for929+1786 forms matched exact bytes, length and SHA256 before any new proof used this extractor",
-      "old_cli_parity_receipt_sha256": "09d50943ef21e4a4a3c9ef6e3c9d1ebc85bcddd94c5b1e7e4d5a74ea8e475ebf",
-      "scope": "byte extraction and validation only; complete native XML trees and all body-retention/normalization guards are unchanged"
+      "sha256": "54498d859a8576d62a07d2fefb5264b8dbeac408b0f8b1b33fd0b8d58cc1b826",
+      "source_commit": "3d380eca879e1b60a653390cdb4503a44ad4f9ec",
+      "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
     }
   },
-  "inputs_sha256": "38462f50933ccad199298ee854fb856d5ab388cbb8eb1805e6d049540466d4a3",
+  "inputs_sha256": "df8bf2efaccf7a0edda7541a3f0f1d37da4e12068aebc02a293a5955aa1085aa",
   "sources": [
     {
       "set": "8.5.1.1529-xml-2.21-combined",
       "path": "combined",
-      "manifest_sha256": "1e6b79d803cc82e59da5a262b297bd74fc90b0d805b3e6bb0047e7df5803398b"
+      "manifest_sha256": "7a64665b7f8bcb10544484d4c6c5a40638e5f495c765274e1c9d291bab84a321"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4417853,
-    "decoded_sha256": "e7c477a78d793681657214ffcb957ad91a424fe955fcc2582505cecaacc34e1e",
-    "encoded_sha256": "f939bef507d9d79667149ad31849c0e1e1074fc54f6f99f8307326bdef1fc176"
+    "decoded_size": 4419406,
+    "decoded_sha256": "6bf5df52eab3a63eb41de68f3664ea976bb8ffad051c6f7844b49cf644948f5a",
+    "encoded_sha256": "77c480ab270e369753515e439f90d1f396a594570b060b49771b8d941a9b3973"
   },
   "variants": [
     {
@@ -23927,6 +23917,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovRootAutoCommandBarAbsent",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent/Ext/Form.xml",
+          "size": 1076,
+          "sha256": "e9076f98aca740133ec597fe753ab3de73a11c24c975694adb348cdce89f1af3"
+        },
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent.xml",
+          "size": 1641,
+          "sha256": "c9b3bd6e08a2b5f80ef42606376af66ada292d87e4641f61dfed599c5cb25d10"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovRootCollapseImportance",
       "status": "platform_proven",
       "files": [
@@ -30215,8 +30221,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 101079,
-          "sha256": "8d9be6b58e8e22a01bc20daef395dd0a2a10fc53dee995b27b9048afcc50793f"
+          "size": 101136,
+          "sha256": "f7a3d9329cf01074f22e37d8c0631f1680701faaadf42fc59c5df6456101ed0d"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

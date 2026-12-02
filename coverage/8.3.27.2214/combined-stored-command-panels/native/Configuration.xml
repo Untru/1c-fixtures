@@ -1013,6 +1013,7 @@
 			<CommonForm>CovValueTableChildDataPath</CommonForm>
 			<CommonForm>CovChartField</CommonForm>
 			<CommonForm>CovPlannerField</CommonForm>
+			<CommonForm>CovRootAutoCommandBarAbsent</CommonForm>
 			<CommonForm>CovMobilePermissionMessages</CommonForm>
 			<CommonForm>CovReleaseListTemplate</CommonForm>
 			<CommonForm>CovReleaseRestrictedList</CommonForm>

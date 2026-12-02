@@ -1112,6 +1112,7 @@
 			<CommonForm>CovModernCollapseUse</CommonForm>
 			<CommonForm>CovModernPictureChar</CommonForm>
 			<CommonForm>CovModernSheetFormattedString</CommonForm>
+			<CommonForm>CovRootAutoCommandBarAbsent</CommonForm>
 			<CommonForm>CovNavigationTemplate</CommonForm>
 			<CommonForm>CovNavigationAccountingRegister</CommonForm>
 			<CommonForm>CovNavigationChartOfAccounts</CommonForm>

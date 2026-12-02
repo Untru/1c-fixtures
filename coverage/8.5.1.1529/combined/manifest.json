@@ -4,7 +4,7 @@
   "set": "8.5.1.1529-xml-2.21-combined",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-01",
+    "created_on": "2026-12-02",
     "platform_version": "8.5.1.1529",
     "source_version": "2.21",
     "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
@@ -56,7 +56,7 @@
     {
       "set": "8.5.1.1529-xml-2.21-corpus-modern-forms",
       "path": "corpus-modern-forms",
-      "manifest_sha256": "5e4645491c5e69735e5f756f902cb04359fd9435f20cf6b483b70be4881afb4e"
+      "manifest_sha256": "4af04022d5c2b70a94b241d8e44d8cf5fb8dfb36c2e937c67323c0f713424ab1"
     },
     {
       "set": "8.5.1.1529-xml-2.21-corpus-modern-owned-interface",
@@ -580,9 +580,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4306081,
-    "decoded_sha256": "2633c5abe3852577bcdd66dcb6f3df17d426c1731c105cb78eacaf66220a4dec",
-    "encoded_sha256": "d6b20122d9176b1086ad1da944154bf3686ccde055a9c2a080238774fdf9d4cd"
+    "decoded_size": 4307578,
+    "decoded_sha256": "e328bcaff3fca29392d202133541f47f0e5059f19497a998d4d2681368ebbb1d",
+    "encoded_sha256": "3186776d97a19aaf192dd4597ba7e9825a4a5bcc0b7f404258fe5792237bc255"
   },
   "variants": [
     {
@@ -24469,6 +24469,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovRootAutoCommandBarAbsent",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent/Ext/Form.xml",
+          "size": 1076,
+          "sha256": "e9076f98aca740133ec597fe753ab3de73a11c24c975694adb348cdce89f1af3"
+        },
+        {
+          "path": "CommonForms/CovRootAutoCommandBarAbsent.xml",
+          "size": 1641,
+          "sha256": "c9b3bd6e08a2b5f80ef42606376af66ada292d87e4641f61dfed599c5cb25d10"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovRootCollapseImportance",
       "status": "platform_proven",
       "files": [
@@ -30757,8 +30773,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 101079,
-          "sha256": "8d9be6b58e8e22a01bc20daef395dd0a2a10fc53dee995b27b9048afcc50793f"
+          "size": 101136,
+          "sha256": "f7a3d9329cf01074f22e37d8c0631f1680701faaadf42fc59c5df6456101ed0d"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

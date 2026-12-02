@@ -1,5 +1,5 @@
 import unittest
-from stored_panels_set import add_panels, tuple_nodes
+from stored_panels_set import add_panels, tuple_nodes, root_auto_command_bar_present
 
 CLASS_ID = '02023637-7868-4a5f-8576-835a76e0c9ba'
 
@@ -31,6 +31,25 @@ class StoredProfiles(unittest.TestCase):
     def test_unclosed_quoted_input_is_refused(self):
         with self.assertRaises(ValueError):
             tuple_nodes('{4,"unterminated}')
+
+
+class RootPresence(unittest.TestCase):
+    def valid(self, present=False):
+        fields = ['0'] * 19
+        fields[0] = '59'; fields[8] = '00000000-0000-0000-0000-000000000000'; fields[10] = '{1,0}'
+        fields.extend(['{0,1,0}', '{0}', str(int(present))])
+        if present: fields.append('{22,{-1,' + CLASS_ID + '},0,0,0,9,"Root"}')
+        fields.append('0')
+        fields.extend(['{59,0}'] + ['0'] * 13)
+        return '{4,{' + ','.join(fields) + '},"",{0}}'
+    def test_explicit_absence_is_not_inferred_from_name(self):
+        self.assertFalse(root_auto_command_bar_present(self.valid()))
+        self.assertTrue(root_auto_command_bar_present(self.valid(True)))
+    def test_malformed_prefix_count_or_presence_is_refused(self):
+        source = self.valid()
+        for invalid in [source.replace('{59,', '{60,', 1), source.replace('{0,1,0},{0},0,0', '{0,1,0},{0},2,0'),
+                        source.replace(',0,{0,1,0}', ',999,{0,1,0}', 1), source.replace('{0,1,0},{0},0,0', '{0,1,0},{0},0,99')]:
+            with self.assertRaises(ValueError): root_auto_command_bar_present(invalid)
 
 if __name__ == '__main__':
     unittest.main()
