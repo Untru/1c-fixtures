@@ -16,7 +16,10 @@ Import that tree, apply, and save with native ibcmd. Replace only
 The overlay container assembler was built from commit
 `8aac99687e610b32e84250baab159f80560d5b4e` (binary SHA-256
 `5828b2bc54bc7d60bd281701d39890eb355921cff1937e38f5cdebe0e4b2f206`);
-it only replaces that packed record. Native ibcmd provides the expected XML.
+it replaces that packed record and updates its stored version. The exact
+input to both native writers is preserved as `empty-overlay.cf.b64` because
+a new overlay generates a different version UUID. Native ibcmd provides the
+expected XML.
 
 On each exact build in proof.json: load into a disposable file database,
 apply, export, native-save CF, load/apply in a second disposable database,
