@@ -40,7 +40,8 @@ def run_ibcmd(args, ibcmd, work, *command):
     """Runs native ibcmd with its own work directory (a shared default one is
     locked by any other running ibcmd). Returns (ok, output)."""
     env = dict(os.environ, LANG="ru_RU.UTF-8")
-    full = [ibcmd, *command, f"--data={work / 'ibcmd-data'}"]
+    data = getattr(args, 'ibcmd_data', None)
+    full = [ibcmd, *command, f"--data={data if data is not None else work / 'ibcmd-data'}"]
     done = subprocess.run(full, capture_output=True, text=True, env=env, errors="replace")
     output = (done.stdout + done.stderr).strip()
     # The short manifest message is not enough to repair an XDTO refusal.

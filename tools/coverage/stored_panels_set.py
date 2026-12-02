@@ -184,6 +184,8 @@ def main():
     for name in ['ibcmd', 'platform', 'xml-version', 'assembler-source-commit']:
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--verify-xml-normalization', action='store_true')
+    parser.add_argument('--ibcmd-data', type=Path,
+                        help='Explicit native runtime workspace; default: <work>/ibcmd-data')
     args = parser.parse_args()
     if args.work.exists() or args.set.exists():
         raise SystemExit('use new work and set directories')

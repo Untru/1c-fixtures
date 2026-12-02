@@ -6,6 +6,11 @@ declare no stored root command bar, while native XML materializes
 `<AutoCommandBar name="" id="-1"/>`. Both native CF rounds agree outside
 `ConfigDumpInfo.xml`. Expected XML is produced only by native 1C.
 
+## Initial proof against b914
+
+The following first-stage hashes and counts describe commit `d9d7aa83`.
+Its completed Native runs are retained; the final merge proof follows below.
+
 The complete dependency graph is rebuilt, including legacy input coordinates:
 
 ```text
@@ -46,3 +51,29 @@ Coverage producer Python tests: 46 pass.
 `python tools/verify_corpus.py --write-index`: PASS; 39,864 files and 254
 native-proven sets. This command validates all native proofs and dependencies,
 writes the index, then executes the complete inventory readback verification.
+
+## Integration with newer main
+
+The feature also includes `fe779c02` without losing its table-marks variant,
+source-probe bindings or two separate nested catalog-hierarchy sets. Only the
+affected 85 combined and stored-panel derivative were rebuilt. Their fresh
+infobases and outputs use explicit, completed runtime workspaces of the same
+8.5.1.1529 build. The default workspace selection is unchanged. No saved
+expected data, reports or earlier run logs were reused as mutable runtime data.
+
+A complete audit covers all 254 sets from b914, all 254 from d9d7, and all 256
+from fe779: 39,899 paths in their union. All previous names, statuses, dependency
+paths and native object bytes remain. Configuration XML changes are restricted
+to the exact newly added form roster lines. The final 85 combined and panel
+sets have 1454 variants and 4300 files each. Native save checks 1794 stored
+profiles and one byte-identical absent-root form. Native XML normalization
+retains the entire observable XML tree and separately validates the stored
+profiles; the absent-root byte comparison refers to the CF-save step.
+
+The workspace option has a failing-first forwarding regression and a preserved
+default-path control. All 48 Python tests pass. The accompanying JSON preserves
+both the historical initial proof and the complete final parent audit, current
+manifest/CF hashes, actual runtime tool-source hashes and log hashes.
+
+Final merged integrity validation (`verify_corpus.py --write-index`, including
+complete inventory readback): PASS; 39,899 files and 256 native-proven sets.
