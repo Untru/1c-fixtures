@@ -4,7 +4,7 @@
   "set": "8.3.27.2214-xml-2.20-combined-stored-command-panels",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-01",
+    "created_on": "2026-12-02",
     "platform_version": "8.3.27.2214",
     "source_version": "2.20",
     "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
@@ -28,19 +28,19 @@
       "scope": "byte extraction and validation only; complete native XML trees and all body-retention/normalization guards are unchanged"
     }
   },
-  "inputs_sha256": "132aa9f0f73ebe5bc06c66f0baeee4812dd439c60f9b674c637aba3e77107a17",
+  "inputs_sha256": "c7914704f4a1039f769f239e0aa4ed6b4dfe542089a675c3e5380efc7bb34387",
   "sources": [
     {
       "set": "8.3.27.2214-xml-2.20-combined-native85-storage",
       "path": "combined-native85-storage",
-      "manifest_sha256": "14e734108e1d11c8c6f7e641a7318d8cb9c0e9002417cea847b0b81426d9c10f"
+      "manifest_sha256": "d8b54e9ead287f357d328d0f5f8e8eaf87408bcd8034cf288bd2b910bbd96d61"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2542881,
-    "decoded_sha256": "cae4d4266a557c04a9ddb838b3f74dbcfd18e601632116deebc466f3be7739e1",
-    "encoded_sha256": "9562072bcee6d17205ee9d0f9f734157bb09bac0921bf962865fe3140fd5a817"
+    "decoded_size": 2628959,
+    "decoded_sha256": "0fdd6521e332cbffd414b47f69a030ed6b56338598750c8aeb00645490420101",
+    "encoded_sha256": "9ff7a646485948b9d774de080f9983cb53c7d4576f736ab946af0224c519330f"
   },
   "variants": [
     {
@@ -15978,6 +15978,38 @@
       ]
     },
     {
+      "name": "CommonTemplates/CovSheetFontANSIVariableFont",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetFontANSIVariableFont/Ext/Template.xml",
+          "size": 1028,
+          "sha256": "2becad69390fc80c24becca17d5251450963aef488318e350205843bb2176917"
+        },
+        {
+          "path": "CommonTemplates/CovSheetFontANSIVariableFont.xml",
+          "size": 1175,
+          "sha256": "8b55d6aa2af8f7ecc1612c00a130ea75bc64c5876ce5e593f9e01bc6664ecf5e"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetFontSystemFont",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetFontSystemFont/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "6638afb7919390756485a3c5c89ebffd04635345a52b71e100f7bac1884a27c9"
+        },
+        {
+          "path": "CommonTemplates/CovSheetFontSystemFont.xml",
+          "size": 1169,
+          "sha256": "49ec96e68b05c02997b74c7f4cbedf19f6ea0d7546c761a70a3832bec321560d"
+        }
+      ]
+    },
+    {
       "name": "CommonTemplates/CovSheetGapLine",
       "status": "platform_proven",
       "files": [
@@ -16022,6 +16054,870 @@
           "path": "CommonTemplates/CovSheetPageSizeA4.xml",
           "size": 1165,
           "sha256": "8e4a3c7be43c3efa4e688a0ca365b10171ee5d1a5cde02d38fd23e04298f2ce2"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceBoxesOneFilled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesOneFilled/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "f6307826aa29fafc672bbd252b14357a3930e7c57c12f833c9b3450b43f69baa"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesOneFilled.xml",
+          "size": 1186,
+          "sha256": "ff9d83d9632a9236693ffa2ab93d128972893081cdf51145c17036ebbbd22219"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceBoxesThreeFilled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesThreeFilled/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "07d9859d6f759869c6bb8b9fda169ef8f9e00fedb809c5164dbb85307283356a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesThreeFilled.xml",
+          "size": 1188,
+          "sha256": "686bd8e226b38cb57b1886c3ee167a6d3d12db7132ba2e60664b722aa53a4cd3"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceBoxesTwoFilled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesTwoFilled/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "49f508bbca2a37799f310c19d33ec23c4bf4e26a2e4de062f6a6823fa0f911ac"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceBoxesTwoFilled.xml",
+          "size": 1186,
+          "sha256": "5ad8557245c77f2600c6cd095257082dad94869acc3672985f5d26bff00258fd"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceCircleThreeFourthFilled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleThreeFourthFilled/Ext/Template.xml",
+          "size": 1031,
+          "sha256": "c81b9fa8fe024c9c43246208abc3af1f6dd7f77bb423848b8eaf958f51762dc5"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleThreeFourthFilled.xml",
+          "size": 1195,
+          "sha256": "13982cde5ecdf67c3d765d10a10b8d9c70b6b2d2851b5bc670433e6a20f21cdd"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceCircleTwoFourthFilled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleTwoFourthFilled/Ext/Template.xml",
+          "size": 1029,
+          "sha256": "cdf2bf71644064a2631e08d9a4806ebe8164a4e99617a91991add3b80fb5d94b"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceCircleTwoFourthFilled.xml",
+          "size": 1193,
+          "sha256": "70cca82cf8fc342760a74b4e7e4b4a49bcf89dc5bf542792ac40cee68ce31a79"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceDashYellow",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDashYellow/Ext/Template.xml",
+          "size": 1018,
+          "sha256": "0b9360567b4167cdc845b96437e163bb0cf251db3162a423dc8d3dfb80f471f8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDashYellow.xml",
+          "size": 1182,
+          "sha256": "bff3a8649844b6fbad98a775fd705372671bb00acdd7bbd330e87ba5e1248496"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceDownArrowRed",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownArrowRed/Ext/Template.xml",
+          "size": 1020,
+          "sha256": "102b1d6198bef25e2fbb3345a31201eb3edbdf8bdd426c53cc2ce95c6870ad30"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownArrowRed.xml",
+          "size": 1184,
+          "sha256": "a98fde473bc9437f22dbd728848840545556eb790943032b49e887ffa5241af1"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowRed",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowRed/Ext/Template.xml",
+          "size": 1027,
+          "sha256": "27326607c8f8b32b50cedf47ab921041b1c791b31112696c22d10a9be3d152e4"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowRed.xml",
+          "size": 1191,
+          "sha256": "a1cf20e6eac696101c72861909956cccad7fa8ac2495bd97b6e15fb39bcbb267"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowYellow",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowYellow/Ext/Template.xml",
+          "size": 1030,
+          "sha256": "fcbe8dc161dbd3d9a0520dfde76bbabcf0a26f0d0fa0fc1ab5d443ce5fc44486"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceDownInclineArrowYellow.xml",
+          "size": 1194,
+          "sha256": "e70642082cbc919dad1670cad565e6d0678373c87c3f222270aa55b1369e4806"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceFlagYellow",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceFlagYellow/Ext/Template.xml",
+          "size": 1018,
+          "sha256": "52373bd5864e847e552026e7d7b06b0d664f08b427aa4bf5bcfbdef628bc4239"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceFlagYellow.xml",
+          "size": 1182,
+          "sha256": "dd231c370e995f86b0905f16c335a2393b3c3a88873824a92f87d9bd2c55ad6b"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceRightArrowYellow",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceRightArrowYellow/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "067307b419cb8d92c75592244a6ec5b56a5bec95409c7a61518c241f459017de"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceRightArrowYellow.xml",
+          "size": 1188,
+          "sha256": "6c9eada9dc01dce3e3cfe71f9b4daa6424b97dce401561e213ca83b005ba3e81"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceStarEmpty",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceStarEmpty/Ext/Template.xml",
+          "size": 1017,
+          "sha256": "5814af9d9e25aaa46b894cdbf5e2cdd9bcf7d9e50248e778ed89b5e8a2ce8a57"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceStarEmpty.xml",
+          "size": 1181,
+          "sha256": "dc260ccf61f7e5be13df9810d617a42e9102359b622c6cf876fcd0284ae7ec20"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceUpArrowGray",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpArrowGray/Ext/Template.xml",
+          "size": 1019,
+          "sha256": "86b0b49fe58ce5cfbeec46c7550531c534c80bf6f638dd6643079bc9dc4eed55"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpArrowGray.xml",
+          "size": 1183,
+          "sha256": "02509977f68163c80a386afb0d13237c815a6989429a9777e671904c7d4ff424"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowGreen",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowGreen/Ext/Template.xml",
+          "size": 1027,
+          "sha256": "a4fa64bc45380618612f09cc8863a2e41db43822adb01cfa595f70c8034908f0"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowGreen.xml",
+          "size": 1191,
+          "sha256": "86be8fb10ebd581cfe10344b66bf2fd72e0fcf8f91ccd45f21b3b5f75f3e0fdf"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowYellow",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowYellow/Ext/Template.xml",
+          "size": 1028,
+          "sha256": "d27028cbef134f2b4571f8b22574ba2b39aed537abd2b431c395b8173f3ae4c8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureAppearanceUpInclineArrowYellow.xml",
+          "size": 1192,
+          "sha256": "d4cad677236a5ece3b65306a844c284df7b816b8b822993c35276c1f035360c0"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureCalculationType",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCalculationType/Ext/Template.xml",
+          "size": 1013,
+          "sha256": "49778ae7e7c6b0600e59e450438319da33505f50607ebd009f2dc3c495829df4"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCalculationType.xml",
+          "size": 1177,
+          "sha256": "ca1544dff4d4b3caee27c42336eb5bf39ea4538530c749e58dcb3790db30f0ef"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureCatalogObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCatalogObject/Ext/Template.xml",
+          "size": 1011,
+          "sha256": "0f6b75c9249af3f5f818e12fdd653f715e2ee29f7c311fa36e16054e5d6d78be"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCatalogObject.xml",
+          "size": 1175,
+          "sha256": "f9ab8a83d473f32513e1e5c4c043574f9ec6c775d85d86c254cd6611f15f11c0"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureChar",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChar/Ext/Template.xml",
+          "size": 1002,
+          "sha256": "6a517c8882e29df7583007a658922d5eb85ffe88caa319fff23447e2c810fb5a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChar.xml",
+          "size": 1166,
+          "sha256": "7a6f8751179781320ba26fc7b9dfcd6d65c93ffefe4a0df8d9b6bdc7e74929a7"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureChartOfAccountsObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfAccountsObject/Ext/Template.xml",
+          "size": 1019,
+          "sha256": "18265c0bc06d46b0d927e86d4fe9cc33b3babde48956a8cd468124dc0e1c43fe"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfAccountsObject.xml",
+          "size": 1183,
+          "sha256": "7f3557fe8bc0ec74fdf00bf839e1330f0ba08007043e7a0cb81ffc351ec8b7ac"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureChartOfCalculationTypes",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypes/Ext/Template.xml",
+          "size": 1021,
+          "sha256": "b25faa8f2188ed301fa003b8fe715553bc5a383954eb493c3f0d32158d8205b3"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypes.xml",
+          "size": 1185,
+          "sha256": "97b6742687b184af7730accb23f446991b2049cdbfd4240f00b71f4a16dabb03"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureChartOfCalculationTypesObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypesObject/Ext/Template.xml",
+          "size": 1027,
+          "sha256": "87c0032dfe8a1dbda4f3c606793f50c8a73f65e4a4bb9eadf104e885c328e752"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCalculationTypesObject.xml",
+          "size": 1191,
+          "sha256": "baef4e59542b6097e013658283b5d8a86044f16933da40d5e67b66031b115067"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypes",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypes/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "cb9402f833336ef36c5724fc8973d228d6f446d24767fb281e8146d23653d2e8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypes.xml",
+          "size": 1188,
+          "sha256": "e5cabc7b8b51e3b45224fe3ea11490c43e279205fa51585c285bf3bd46c1937c"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypesObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypesObject/Ext/Template.xml",
+          "size": 1030,
+          "sha256": "e57e0a0b23d2146d03fb7954b6d90c02876b27529852a729d77832c5ece1c4e0"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChartOfCharacteristicTypesObject.xml",
+          "size": 1194,
+          "sha256": "7b77246718ae4618bfb52b42fa7a8e354ae3c4bfb70e11214585032629147f4b"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureChooseTopLevel",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureChooseTopLevel/Ext/Template.xml",
+          "size": 1012,
+          "sha256": "38d20ee2d90c0528804ecd0f583a5bb5fa58a257e95b62ceedb9625759431be3"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureChooseTopLevel.xml",
+          "size": 1176,
+          "sha256": "f0b5dd4323312dfa2a40482aee9afbfc68c101bb9c35e39485e4ead935115888"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureCodeChooseType",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeChooseType/Ext/Template.xml",
+          "size": 1008,
+          "sha256": "f8cf18a31c788e19bbe3640968e59c424e29d8bff4d160100ca0ce83c4448db0"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeChooseType.xml",
+          "size": 1176,
+          "sha256": "7d51847550e1a5680a3a140ab61cf2e175259ec2212f193d6f35daf11aedcaf0"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureCodeGrayedAll",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeGrayedAll/Ext/Template.xml",
+          "size": 1007,
+          "sha256": "abaf632d380a90b81350ba11ccdac99dd4ada0ee0294a49bbe98021c8b6762a2"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeGrayedAll.xml",
+          "size": 1175,
+          "sha256": "371ed9774baf02ebbaa37e5a66cc223a53b66d5a3bbafcda14ffb5c9784c8e39"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureCodeMagnifier",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeMagnifier/Ext/Template.xml",
+          "size": 1007,
+          "sha256": "a7a8cdd172776ae14913d64b5b4c7b439668ec61c0fdd1f7f63451101e4157e8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCodeMagnifier.xml",
+          "size": 1175,
+          "sha256": "5404efac0ab82106c86d22107ccdcfdbccc2cc34579fc46a71762e6204d0f7bb"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureCollaborationSystemExternalUser",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemExternalUser/Ext/Template.xml",
+          "size": 1029,
+          "sha256": "8be0c3a693c044f75265a45c49bb2e3ebfad1ea738af7392f328f74f51b849c9"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemExternalUser.xml",
+          "size": 1193,
+          "sha256": "25ed429bb6b954fd08aeafa319625c5e689e70079f39fcaaeb360ef7a1c145c6"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureCollaborationSystemIntegrationUser",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemIntegrationUser/Ext/Template.xml",
+          "size": 1032,
+          "sha256": "02454c899da4fe53a476327ea6bf107b9975515bb1d757c9a16eb56b6184cae9"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureCollaborationSystemIntegrationUser.xml",
+          "size": 1196,
+          "sha256": "c2a9c494b63a682d8b9b0409263c49f40fc66d2bd03320bcd9091d6e84cbfb18"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDataCompositionConditionalAppearanceDisabled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionConditionalAppearanceDisabled/Ext/Template.xml",
+          "size": 1042,
+          "sha256": "ecccf45ae99b550b2d6b4a1bddf2d18f10da9f177ab5e67061647c4226ae89d2"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionConditionalAppearanceDisabled.xml",
+          "size": 1206,
+          "sha256": "e9881ec21c11663ed50c94ac3a0a6ff1bf4ab789bb8dab55c9a64820027429cd"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDataCompositionGroupFieldsDisabled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionGroupFieldsDisabled/Ext/Template.xml",
+          "size": 1032,
+          "sha256": "3ce27a589d6e2d822fe4f8efb8e8ab0a78b50b11b4b388f61105329f1863b066"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionGroupFieldsDisabled.xml",
+          "size": 1196,
+          "sha256": "084b7f963c540550fddffa27dafb2c4b8e3a61de055a8896cc5d781604b00e28"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDataCompositionOrderDisabled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOrderDisabled/Ext/Template.xml",
+          "size": 1026,
+          "sha256": "c7f8ba930015db1501c086b6301496eb4cba7c46d4f6590c82db565ab57fc67a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOrderDisabled.xml",
+          "size": 1190,
+          "sha256": "5035a69dbace8cfc5a1a8c71d92bc699befac86b36eb74cf0620d23db87aa8af"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDataCompositionOutputParametersDisabled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOutputParametersDisabled/Ext/Template.xml",
+          "size": 1037,
+          "sha256": "e1de9c4d3eac468187d5c869d66daa464dec032019870d26b71fa30fefc8340f"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionOutputParametersDisabled.xml",
+          "size": 1201,
+          "sha256": "4aec191fe42111983e1dc1993f6276adec3e749fedc7902b89c8eb9b3201bf3e"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDataCompositionSelectionDisabled",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionSelectionDisabled/Ext/Template.xml",
+          "size": 1030,
+          "sha256": "eff97a4d2e6395f7f76d5750fb1c7331c3ae5d265c6feeb06c6068f18ff5b382"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDataCompositionSelectionDisabled.xml",
+          "size": 1194,
+          "sha256": "9f4ea78bf293f2503d6042f1ac71614ef63a775858fd88bf8cfb5f1b6a8f3177"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDocumentObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDocumentObject/Ext/Template.xml",
+          "size": 1012,
+          "sha256": "4d8d8efcf9d687884f76c93e3e1503dcde673c03212aef1400fd320ed483c74a"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDocumentObject.xml",
+          "size": 1176,
+          "sha256": "853c559e06a195e709b894525ce6282afd000fae307998265d6e35892551f4bc"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDontDisturb",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDontDisturb/Ext/Template.xml",
+          "size": 1009,
+          "sha256": "c6d86d8844dbad7d4840f30036f9af34915dfce7503c432b565dce8354dd2b60"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDontDisturb.xml",
+          "size": 1173,
+          "sha256": "830b97695d7b117e12ca52337759bf2ece2abdd4836252a925253e029234c1f2"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureDontNotify",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureDontNotify/Ext/Template.xml",
+          "size": 1008,
+          "sha256": "1860e6423aad2b14fe8359228f2319e9edc6a2733a3b4f15ba0242b085036cdc"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureDontNotify.xml",
+          "size": 1172,
+          "sha256": "aeff2319e11647db3dc9aa746f563386b1e9d317e31710c29937a2cce2b2d658"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureEnum",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureEnum/Ext/Template.xml",
+          "size": 1002,
+          "sha256": "a845748402feaa515d83509dd4956e436becee1c71ed985cea86633aa28f537b"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureEnum.xml",
+          "size": 1166,
+          "sha256": "05dd2dcaa6de7fd3d8bcad69e57267414313935a72b471bfd485e1182cadce38"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureExchangePlanObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureExchangePlanObject/Ext/Template.xml",
+          "size": 1016,
+          "sha256": "d690094f2b653f8110b3cd925af942b8270f9b141f1135fa22a5db0537dbc78e"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureExchangePlanObject.xml",
+          "size": 1180,
+          "sha256": "87ae72cf13eba674eaa46f2fa24e793a08ce1d6b27de728f97fab31c73f6221b"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureExternalDataSourceCubeDimensionTable",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureExternalDataSourceCubeDimensionTable/Ext/Template.xml",
+          "size": 1034,
+          "sha256": "522cc2d90bbb2d79342d147813a29f83a4ce40f6f6f9a032a835ca56174eff22"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureExternalDataSourceCubeDimensionTable.xml",
+          "size": 1198,
+          "sha256": "85dcc73f7da351df0fba65d1d7f1137b6b6f029bb6e72920771ffbc041f4f253"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureFindByNumber",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureFindByNumber/Ext/Template.xml",
+          "size": 1010,
+          "sha256": "4dd483c2f48308ba8071a733c78441ba0efea9021e95f9a9dc6d2c52092f93ec"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureFindByNumber.xml",
+          "size": 1174,
+          "sha256": "d272f4075a94db447824f56459d9ce212495d2ab062f192b40d806439660f944"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureInformationRegisterRecord",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureInformationRegisterRecord/Ext/Template.xml",
+          "size": 1023,
+          "sha256": "35894181c0f26d4285b1e2dac7460ff8c2a6df805691dfac7a83f0859db414d7"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureInformationRegisterRecord.xml",
+          "size": 1187,
+          "sha256": "a9208946fe21ad4ccfa1cee44857a2fe0e3b905889aef5644653c6ba1d5f35aa"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureMessageHistory",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureMessageHistory/Ext/Template.xml",
+          "size": 1012,
+          "sha256": "9bb71293f86491abecf2cd09a3250c5354884e45f877a413e549a2b123491293"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureMessageHistory.xml",
+          "size": 1176,
+          "sha256": "49a5ffeb8f82d9c0d9a7c91400819b06078a48a6e28dc929e3a9193af7017439"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureNewFolder",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureNewFolder/Ext/Template.xml",
+          "size": 1007,
+          "sha256": "2a5174d0e02d5a9782c6e65f7d75cc7cc0299343a3ff452a504415946b5840d6"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureNewFolder.xml",
+          "size": 1171,
+          "sha256": "d0189e93d2f5a51730e23f2869b891ba511180df7cfcd1ec93a3434fcbbdd6d8"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureOpenFromMainServer",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromMainServer/Ext/Template.xml",
+          "size": 1016,
+          "sha256": "c59c6c155bac03e0b541beed098af05cebfb44e8e3fa24fa65e2a79989749351"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromMainServer.xml",
+          "size": 1180,
+          "sha256": "cefb4ec79059d145b11b7da63c9cc585f2a4b2e9328e9ff72fdee9c9442e39af"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureOpenFromStandaloneServer",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromStandaloneServer/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "baa684a352ef0f23cf714ae7fde841e4294b982bb3f83aa8ee468c5f519a8dd7"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureOpenFromStandaloneServer.xml",
+          "size": 1186,
+          "sha256": "d98299e2f9912fdb33b17685a64afc6ccf5c915d13499b2dda87f08984ff72b4"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPicturePivotChart",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPicturePivotChart/Ext/Template.xml",
+          "size": 1008,
+          "sha256": "66378ac236d506ea3e94937ae73144c1b72440b40ef185261d88ee67e27e90a5"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPicturePivotChart.xml",
+          "size": 1172,
+          "sha256": "08b0b0aa8988375937abee82b75559d84701827d108c76c228add10d39027c08"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureQueryWizardNestedQuery",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardNestedQuery/Ext/Template.xml",
+          "size": 1020,
+          "sha256": "2cde791ea288e1a4c8282dfb180c020b95745590a768527ad5daf062b8846019"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardNestedQuery.xml",
+          "size": 1184,
+          "sha256": "353b487fccfb860252671c76e9a8ceb71ed1c1b4c62181a9f64cc1d239c94219"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureQueryWizardTempTablesGroup",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardTempTablesGroup/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "59875f34229800849caa68b245febbc531d4dccd04f9dca1546d9f4d744c4d7b"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureQueryWizardTempTablesGroup.xml",
+          "size": 1188,
+          "sha256": "0c568f93c1d404b475525e0d7314016db3df4fafd7880707ee8635e21940d8eb"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureSpreadsheetShowComments",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureSpreadsheetShowComments/Ext/Template.xml",
+          "size": 1021,
+          "sha256": "a2a4ce73bf75265a53a54683dcc543f717e4a908f2455b1003fbe8ef4c2ebb07"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureSpreadsheetShowComments.xml",
+          "size": 1185,
+          "sha256": "fa1032feac22eeaf3464c528eec47fdd3d211cbf1dc50fd5d4ec1904e3fb7611"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureStartVideoconference",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureStartVideoconference/Ext/Template.xml",
+          "size": 1018,
+          "sha256": "0eb20ccfd58e468a61a97d39696ce77b2c26b4f8d296d135ed8e5ae3c8877598"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureStartVideoconference.xml",
+          "size": 1182,
+          "sha256": "e12bec9ed7ed14e58ac17883c1d617abf12cd8dc13a80c427125168b6b208daa"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureTaskObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureTaskObject/Ext/Template.xml",
+          "size": 1008,
+          "sha256": "f9d9b3931afeaafae53b463bf86029f70d0212e45331195bb6e24abc13c5cdf8"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureTaskObject.xml",
+          "size": 1172,
+          "sha256": "eb852dd0dac587bbc532c2a6802646d2674551b4b0902f2005693c0631566be5"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureViewByOwner",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureViewByOwner/Ext/Template.xml",
+          "size": 1009,
+          "sha256": "0fc18e8a0cfb2d951ceca06c1abdf50908baf51e35ea469d4818554ec36426b5"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureViewByOwner.xml",
+          "size": 1173,
+          "sha256": "8479f8159b1d98c22711e5025b39e5884472fa1a9d8a3a6f483db463232bcd80"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovSheetPictureZoom",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetPictureZoom/Ext/Template.xml",
+          "size": 1002,
+          "sha256": "d88a99552bcd2d7752728b821f46534cf87532f81e57bf3c2a7f934d03b3851e"
+        },
+        {
+          "path": "CommonTemplates/CovSheetPictureZoom.xml",
+          "size": 1166,
+          "sha256": "b30b97a9ef6c4a9070be456b8d94b96a28b129f9b493d06625e0c9de25446544"
         }
       ]
     },
@@ -18713,8 +19609,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 72540,
-          "sha256": "9a267eb51cda50fd76e327f064c3b7a300ca196b79c51517f041b828dd4cbbd8"
+          "size": 76694,
+          "sha256": "4723f73c190734baf78edb82dc2554644df59aeaaae39c53a4f46195fc903ebd"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

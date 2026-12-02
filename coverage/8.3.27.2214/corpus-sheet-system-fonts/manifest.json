@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-sheet-system-fonts",
+  "collection": "CommonTemplates",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-01",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "b802ea2825d9bd6e5ef967f238707447945b6503f5d28af86488aec19fb82342",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 79066,
+    "decoded_sha256": "f7aba15b10efe8198658f08af8718920740f6be8cd4affc65c3c822c93792b8d",
+    "encoded_sha256": "529b9785b7098f10a38603d18c75f28968a9b5fd60c6bcf05228d3618796bb49"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 10481,
+          "sha256": "ba87bdf8e3e557d4f05398782c5b22ccb9129a1106d3a8b39c13864f3e12e760"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "6f2111fb2782fd26bcb2b1d761aaab81eedfa65d9da45627f6cdf2bf1c22798b"
+        }
+      ]
+    },
+    {
+      "name": "CovTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovTemplate.xml",
+          "size": 1158,
+          "sha256": "15e3fa5e23361476bc60cfd3bab14092d68da9c8116ab31f7ba79a268e8c6b3c"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetFontANSIVariableFont",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-system-fonts",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetFontANSIVariableFont/Ext/Template.xml",
+          "size": 1028,
+          "sha256": "2becad69390fc80c24becca17d5251450963aef488318e350205843bb2176917"
+        },
+        {
+          "path": "CommonTemplates/CovSheetFontANSIVariableFont.xml",
+          "size": 1175,
+          "sha256": "c544de306dbf8b6db3d4e868e0d1287b5415eaa2320d5159b4af36553d8f08fa"
+        }
+      ]
+    },
+    {
+      "name": "CovSheetFontSystemFont",
+      "property": [
+        "TemplateType"
+      ],
+      "kind": "combination",
+      "value": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "source": "generated:sheet-system-fonts",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovSheetFontSystemFont/Ext/Template.xml",
+          "size": 1022,
+          "sha256": "6638afb7919390756485a3c5c89ebffd04635345a52b71e100f7bac1884a27c9"
+        },
+        {
+          "path": "CommonTemplates/CovSheetFontSystemFont.xml",
+          "size": 1169,
+          "sha256": "056e75d157f91e1641c93ab32008c582cb089f1cc4646d2992ab021bcf7360f9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "collection": "CommonTemplates",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovSheetFontANSIVariableFont",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetFontANSIVariableFont.xml"
+      },
+      "source": "generated:sheet-system-fonts"
+    },
+    {
+      "name": "CovSheetFontSystemFont",
+      "set": {
+        "TemplateType": "SpreadsheetDocument"
+      },
+      "files": {
+        "Ext/Template.xml": "bodies/CovSheetFontSystemFont.xml"
+      },
+      "source": "generated:sheet-system-fonts"
+    }
+  ]
+}

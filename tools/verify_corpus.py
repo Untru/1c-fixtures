@@ -51,6 +51,20 @@ def verify_inventory(root):
     return len(actual)
 
 
+def verify_combined_membership(source, data):
+    """A combined set covers every class set in its local and included builds."""
+    listed = {(source.parent / item['path']).resolve() for item in data.get('sources', [])}
+    builds = {source.parent.resolve()} | {path.parent for path in listed}
+    expected = set()
+    for build in builds:
+        for manifest in build.glob('*/manifest.json'):
+            candidate = json.loads(manifest.read_text(encoding='utf-8'))
+            if candidate.get('kind', 'configuration') == 'configuration':
+                expected.add(manifest.parent.resolve())
+    if missing := sorted(expected - listed):
+        raise ValueError(f'incomplete combined sources: {data["set"]}: {", ".join(path.name for path in missing)}')
+
+
 def verify_proofs(root):
     count = 0
     identifiers = set()
@@ -71,6 +85,8 @@ def verify_proofs(root):
                 raise ValueError(f'source reference escapes the corpus: {name}')
             if digest(target.read_bytes()) != dependency['manifest_sha256']:
                 raise ValueError(f'stale combined/cross-version source: {name}')
+        if data.get('kind') == 'combined':
+            verify_combined_membership(source, data)
         variants = data['variants']
         if data.get('kind') in ('external', 'extension'):
             artifacts = [(v['file']['path'], v['file']['decoded_sha256']) for v in variants if v['status'] == 'platform_proven']
