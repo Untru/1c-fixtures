@@ -352,6 +352,63 @@
 			<CommonTemplate>CovObservedSheetDrawingBorder</CommonTemplate>
 			<CommonTemplate>CovModernSpreadsheetTemplate</CommonTemplate>
 			<CommonTemplate>CovReleaseRed</CommonTemplate>
+			<CommonTemplate>CovTemplate</CommonTemplate>
+			<CommonTemplate>CovSheetPictureCodeChooseType</CommonTemplate>
+			<CommonTemplate>CovSheetPictureCodeGrayedAll</CommonTemplate>
+			<CommonTemplate>CovSheetPictureCodeMagnifier</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceBoxesOneFilled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceBoxesThreeFilled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceBoxesTwoFilled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceCircleThreeFourthFilled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceCircleTwoFourthFilled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceDashYellow</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceDownArrowRed</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceDownInclineArrowRed</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceDownInclineArrowYellow</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceFlagYellow</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceRightArrowYellow</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceStarEmpty</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceUpArrowGray</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceUpInclineArrowGreen</CommonTemplate>
+			<CommonTemplate>CovSheetPictureAppearanceUpInclineArrowYellow</CommonTemplate>
+			<CommonTemplate>CovSheetPictureCalculationType</CommonTemplate>
+			<CommonTemplate>CovSheetPictureCatalogObject</CommonTemplate>
+			<CommonTemplate>CovSheetPictureChar</CommonTemplate>
+			<CommonTemplate>CovSheetPictureChartOfAccountsObject</CommonTemplate>
+			<CommonTemplate>CovSheetPictureChartOfCalculationTypes</CommonTemplate>
+			<CommonTemplate>CovSheetPictureChartOfCalculationTypesObject</CommonTemplate>
+			<CommonTemplate>CovSheetPictureChartOfCharacteristicTypes</CommonTemplate>
+			<CommonTemplate>CovSheetPictureChartOfCharacteristicTypesObject</CommonTemplate>
+			<CommonTemplate>CovSheetPictureChooseTopLevel</CommonTemplate>
+			<CommonTemplate>CovSheetPictureCollaborationSystemExternalUser</CommonTemplate>
+			<CommonTemplate>CovSheetPictureCollaborationSystemIntegrationUser</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDataCompositionConditionalAppearanceDisabled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDataCompositionGroupFieldsDisabled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDataCompositionOrderDisabled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDataCompositionOutputParametersDisabled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDataCompositionSelectionDisabled</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDocumentObject</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDontDisturb</CommonTemplate>
+			<CommonTemplate>CovSheetPictureDontNotify</CommonTemplate>
+			<CommonTemplate>CovSheetPictureEnum</CommonTemplate>
+			<CommonTemplate>CovSheetPictureExchangePlanObject</CommonTemplate>
+			<CommonTemplate>CovSheetPictureExternalDataSourceCubeDimensionTable</CommonTemplate>
+			<CommonTemplate>CovSheetPictureFindByNumber</CommonTemplate>
+			<CommonTemplate>CovSheetPictureInformationRegisterRecord</CommonTemplate>
+			<CommonTemplate>CovSheetPictureMessageHistory</CommonTemplate>
+			<CommonTemplate>CovSheetPictureNewFolder</CommonTemplate>
+			<CommonTemplate>CovSheetPictureOpenFromMainServer</CommonTemplate>
+			<CommonTemplate>CovSheetPictureOpenFromStandaloneServer</CommonTemplate>
+			<CommonTemplate>CovSheetPicturePivotChart</CommonTemplate>
+			<CommonTemplate>CovSheetPictureQueryWizardNestedQuery</CommonTemplate>
+			<CommonTemplate>CovSheetPictureQueryWizardTempTablesGroup</CommonTemplate>
+			<CommonTemplate>CovSheetPictureSpreadsheetShowComments</CommonTemplate>
+			<CommonTemplate>CovSheetPictureStartVideoconference</CommonTemplate>
+			<CommonTemplate>CovSheetPictureTaskObject</CommonTemplate>
+			<CommonTemplate>CovSheetPictureViewByOwner</CommonTemplate>
+			<CommonTemplate>CovSheetPictureZoom</CommonTemplate>
+			<CommonTemplate>CovSheetFontANSIVariableFont</CommonTemplate>
+			<CommonTemplate>CovSheetFontSystemFont</CommonTemplate>
 			<CommonTemplate>CovSpreadsheetFacetTemplate</CommonTemplate>
 			<CommonTemplate>CovSheetVerticalPageBreak</CommonTemplate>
 			<CommonTemplate>CovSheetPageSizeA4</CommonTemplate>
@@ -382,7 +439,6 @@
 			<CommonTemplate>CovDataCompositionParameters</CommonTemplate>
 			<CommonTemplate>CovSpreadsheetMergedCells</CommonTemplate>
 			<CommonTemplate>CovVerticalBrackets</CommonTemplate>
-			<CommonTemplate>CovTemplate</CommonTemplate>
 			<CommonTemplate>CovTemplateType_AddIn</CommonTemplate>
 			<CommonTemplate>CovTemplateType_BinaryData</CommonTemplate>
 			<CommonTemplate>CovTemplateType_DataCompositionAppearanceTemplate</CommonTemplate>

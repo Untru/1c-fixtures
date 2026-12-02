@@ -10,6 +10,19 @@ verify = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verify)
 
 class Inventory(unittest.TestCase):
+    def test_combined_rejects_unlisted_new_configuration_set(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td)
+            combined=root/"build"/"combined";combined.mkdir(parents=True)
+            for relative in ("build/old", "build/new", "sibling/old", "sibling/new"):
+                folder=root/relative;folder.mkdir(parents=True)
+                (folder/"manifest.json").write_text('{"kind":"configuration"}',encoding="utf-8")
+            data={"set":"combined","sources":[{"path":"old"},{"path":"../sibling/old"}]}
+            with self.assertRaisesRegex(ValueError,"incomplete combined sources"):
+                verify.verify_combined_membership(combined,data)
+            data["sources"].extend([{"path":"new"},{"path":"../sibling/new"}])
+            verify.verify_combined_membership(combined,data)
+
     def check(self, mutate):
         with tempfile.TemporaryDirectory() as td:
             root=pathlib.Path(td)

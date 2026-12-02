@@ -2553,6 +2553,18 @@
       "native_xml": "Catalogs/CovOwnedUnionCatalog/Forms/TableForm/Ext/Form.xml"
     },
     {
+      "entry": "771410a8-67cc-55b9-bc13-b2483d76cf9c.0",
+      "source_sha256": "75a88ec05fa9dc45dc67f8513b1d50f1c47ef103d7d104133e89b686dcefdfa2",
+      "stored_sha256": "2eba20bc9ce2e27a8b14899f6e3788cf6caae6882fbd9245354a7a73976fabc1",
+      "native_xml": "Catalogs/CovStandardObjectBindings/Forms/InputForm/Ext/Form.xml"
+    },
+    {
+      "entry": "a1dd6ab8-7324-59f3-8628-06a1174d2fd5.0",
+      "source_sha256": "72e9f409d3c07b782679a6eec143b1ba6925522f0cd3b6c75d06e28527542001",
+      "stored_sha256": "72c1b572ddd7d6f782f331d75e547942b9890f30a1f853da222a9410dd1cbec3",
+      "native_xml": "Catalogs/CovStandardObjectBindings/Forms/LabelForm/Ext/Form.xml"
+    },
+    {
       "entry": "0f18e955-35ef-5ba1-bfe8-61de3563463b.0",
       "source_sha256": "2ab29afeac92794f49807d3a2c313844393462179e6f60af9435bd825185f38e",
       "stored_sha256": "46e94eca5d6a3a6d9c82694ade1e8e4196ad4e0c71a4a87c71ce48787b71145f",
@@ -5349,6 +5361,18 @@
       "native_xml": "CommonForms/CovDynamicListRowNumber/Ext/Form.xml"
     },
     {
+      "entry": "d8126841-4429-5831-9536-3c74f68de40a.0",
+      "source_sha256": "5ff8babafaea65a9dc7bdeaa9035124043290cc6fe59c2f3874d81c436e8b141",
+      "stored_sha256": "015baafbbef3e8dbb8fcc40c36b0a1c9c2720e40bd261887e9735eb5f6dbdf18",
+      "native_xml": "CommonForms/CovDynamicTableFolders/Ext/Form.xml"
+    },
+    {
+      "entry": "e2cb8c01-5f77-535b-9f48-72470b32c3f6.0",
+      "source_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a",
+      "stored_sha256": "badf84b43b988dcff8ee6af5a736cee07c2df12f0d7778904acc97f1fc0237d7",
+      "native_xml": "CommonForms/CovDynamicTableTemplate/Ext/Form.xml"
+    },
+    {
       "entry": "8bc8b12f-d55a-5257-b734-f801d74c9330.0",
       "source_sha256": "06e9e3b6df306886073ab9868e56fdfaa4757671b7f9648f768115fbb6bb359a",
       "stored_sha256": "e3ade39519f7465b0a6f1bb78ed258a987b2a169d57ede9b9a9388f275906325",
@@ -7027,30 +7051,6 @@
       "source_sha256": "e57ee8f2278c6b8d075af3fc3a87bbbe37fcb33d32a0e8fc8542c09180af0dab",
       "stored_sha256": "58f6dc2f311c2a0281741ef6e18379ba0d7358a9a3e63c8a406748d2119e1fd6",
       "native_xml": "Tasks/CovEventTask/Forms/EventsForm/Ext/Form.xml"
-    },
-    {
-      "entry": "771410a8-67cc-55b9-bc13-b2483d76cf9c.0",
-      "source_sha256": "75a88ec05fa9dc45dc67f8513b1d50f1c47ef103d7d104133e89b686dcefdfa2",
-      "native_xml": "Catalogs/CovStandardObjectBindings/Forms/InputForm/Ext/Form.xml",
-      "stored_sha256": "2eba20bc9ce2e27a8b14899f6e3788cf6caae6882fbd9245354a7a73976fabc1"
-    },
-    {
-      "entry": "a1dd6ab8-7324-59f3-8628-06a1174d2fd5.0",
-      "source_sha256": "72e9f409d3c07b782679a6eec143b1ba6925522f0cd3b6c75d06e28527542001",
-      "native_xml": "Catalogs/CovStandardObjectBindings/Forms/LabelForm/Ext/Form.xml",
-      "stored_sha256": "72c1b572ddd7d6f782f331d75e547942b9890f30a1f853da222a9410dd1cbec3"
-    },
-    {
-      "entry": "d8126841-4429-5831-9536-3c74f68de40a.0",
-      "source_sha256": "5ff8babafaea65a9dc7bdeaa9035124043290cc6fe59c2f3874d81c436e8b141",
-      "native_xml": "CommonForms/CovDynamicTableFolders/Ext/Form.xml",
-      "stored_sha256": "015baafbbef3e8dbb8fcc40c36b0a1c9c2720e40bd261887e9735eb5f6dbdf18"
-    },
-    {
-      "entry": "e2cb8c01-5f77-535b-9f48-72470b32c3f6.0",
-      "source_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a",
-      "native_xml": "CommonForms/CovDynamicTableTemplate/Ext/Form.xml",
-      "stored_sha256": "badf84b43b988dcff8ee6af5a736cee07c2df12f0d7778904acc97f1fc0237d7"
     }
   ]
 }
