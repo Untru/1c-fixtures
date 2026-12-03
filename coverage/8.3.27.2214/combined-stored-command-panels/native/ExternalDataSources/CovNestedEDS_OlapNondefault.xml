@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<ExternalDataSource uuid="7b81286e-28e1-57af-828d-7b864190efa1">
+		<InternalInfo>
+			<xr:GeneratedType name="ExternalDataSourceManager.CovNestedEDS_OlapNondefault" category="Manager">
+				<xr:TypeId>622211f8-34c4-54be-b438-54fd06098a04</xr:TypeId>
+				<xr:ValueId>3943e1a8-c3af-554a-9c55-1cdbe6e2d4b3</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceTablesManager.CovNestedEDS_OlapNondefault" category="TablesManager">
+				<xr:TypeId>47e05fff-76f8-58dd-8501-f78ebf12d531</xr:TypeId>
+				<xr:ValueId>dd021784-ee77-59fc-a1fd-982e57f69f31</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubesManager.CovNestedEDS_OlapNondefault" category="CubesManager">
+				<xr:TypeId>8be40bd4-2adb-5061-89a3-0cd445090c54</xr:TypeId>
+				<xr:ValueId>a0b1781b-cb79-50d2-9c78-5a992f08f253</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>CovNestedEDS_OlapNondefault</Name>
+			<Synonym/>
+			<Comment/>
+			<DataLockControlMode>Automatic</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Cube>CovCube</Cube>
+		</ChildObjects>
+	</ExternalDataSource>
+</MetaDataObject>

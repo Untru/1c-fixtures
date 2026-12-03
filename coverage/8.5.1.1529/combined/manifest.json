@@ -10,7 +10,7 @@
     "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
     "database_kind": "isolated_file_infobase",
     "rounds": "seed CF load -> export (1) -> config save -> load -> export (2); both identical to independent native oracle outside ConfigDumpInfo.xml",
-    "seed_cf_sha256": "afd5c48cb14b396e90870e961cd7af37867d1642dd185c5a92a0dfe88e004764",
+    "seed_cf_sha256": "5832fa7313d30cffa9512c70d5e3ef7a51bd8b38489575d5df000a78314cbca7",
     "expected_native_tree_sha256": "87d6c0af4163cd3466421b4532c06ff6e7f6255d0e24f1192169da1e37788e2f"
   },
   "inputs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -602,9 +602,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4561192,
-    "decoded_sha256": "fb76bd1644e1c38bc63b047bef1aa7b3ac771091f8ff3678c51eb5b4f8c443cb",
-    "encoded_sha256": "4ac6a7d7d61d959dbd0130d4876253b5f2fbf70d32494f4e919e7949d906d3f2"
+    "decoded_size": 4420899,
+    "decoded_sha256": "a7d1b163a293c5c5ec7ef97155875bcb615b8439a7036439976174aaabb1dbf5",
+    "encoded_sha256": "f550afbfe6c22e63c5ffab203f22709b04a64828d7c993b769c2253e5d0bf4a4"
   },
   "variants": [
     {
