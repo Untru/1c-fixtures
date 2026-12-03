@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<ExternalDataSource uuid="6da44eda-1302-5885-bf44-186e2c28a5bc">
+		<InternalInfo>
+			<xr:GeneratedType name="ExternalDataSourceManager.CovNestedEDS_Full" category="Manager">
+				<xr:TypeId>11eef2bc-fcae-56f5-9dff-7b8c6686c9f2</xr:TypeId>
+				<xr:ValueId>a885a05c-0745-5a2f-b443-6d4c6344ab01</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceTablesManager.CovNestedEDS_Full" category="TablesManager">
+				<xr:TypeId>662d3b4c-c27d-5e73-bd61-8ef6cf635166</xr:TypeId>
+				<xr:ValueId>84ddd0e8-07b5-5f02-ab64-509b209aa637</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubesManager.CovNestedEDS_Full" category="CubesManager">
+				<xr:TypeId>125cdd84-9cd3-5180-a767-30dde9c2feeb</xr:TypeId>
+				<xr:ValueId>149218b2-7692-5b29-b9b7-8d199262a7b2</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>CovNestedEDS_Full</Name>
+			<Synonym/>
+			<Comment/>
+			<DataLockControlMode>Automatic</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Table>CovTable</Table>
+			<Cube>CovCube</Cube>
+			<Function uuid="84bc1078-4f33-55ca-8b2a-435aabe5c523">
+				<Properties>
+					<Name>CovFunction</Name>
+					<Synonym/>
+					<Comment/>
+					<ReturnValue>true</ReturnValue>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>10</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+					<ExpressionInDataSource/>
+				</Properties>
+			</Function>
+		</ChildObjects>
+	</ExternalDataSource>
+</MetaDataObject>

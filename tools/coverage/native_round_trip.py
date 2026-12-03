@@ -158,6 +158,14 @@ def tree_files(root):
     }
 
 
+def native_tree_digest(files):
+    """Hash the complete ordered native tree, excluding ConfigDumpInfo.xml."""
+    return sha256(json.dumps(
+        [(path, sha256(data)) for path, data in sorted(files.items())],
+        ensure_ascii=False, separators=(",", ":"),
+    ).encode("utf-8"))
+
+
 def inputs_digest(set_dir):
     """sha256 over `path NUL bytes` of every input file, ordered by the composed
     relative path; `tests/coverage_corpus.rs` computes the same."""

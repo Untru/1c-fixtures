@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Cube uuid="aab0aa21-560c-52d4-ba99-7cbfffbe6dbb">
+		<InternalInfo>
+			<xr:GeneratedType name="ExternalDataSourceCubeManager.CovNestedEDS_OlapNondefault.CovCube" category="Manager">
+				<xr:TypeId>3ceedd6c-9996-5429-8111-f604b6bd81e6</xr:TypeId>
+				<xr:ValueId>62f3afd0-dec1-59fc-a06f-f5f2ae98a485</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeList.CovNestedEDS_OlapNondefault.CovCube" category="List">
+				<xr:TypeId>aae2c87a-6307-5fef-b91e-0adb22cc4e52</xr:TypeId>
+				<xr:ValueId>30507569-7f0c-57fd-97fe-8800aee642c4</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecordSet.CovNestedEDS_OlapNondefault.CovCube" category="RecordSet">
+				<xr:TypeId>53302ea6-11a2-5e4e-b312-d0cc8ac250b9</xr:TypeId>
+				<xr:ValueId>24d1f1f9-6d24-54df-a896-d7048b2eea36</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecord.CovNestedEDS_OlapNondefault.CovCube" category="Record">
+				<xr:TypeId>1940c7dc-9814-506e-8385-3360295b53a1</xr:TypeId>
+				<xr:ValueId>ac2d096c-e596-5d32-9503-23d3b3a94e7b</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecordKey.CovNestedEDS_OlapNondefault.CovCube" category="RecordKey">
+				<xr:TypeId>5a856be0-56cf-5526-9c79-641c2d1e0a12</xr:TypeId>
+				<xr:ValueId>eadccfe0-20cc-5d4b-a04d-d00e13e68d1e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecordManager.CovNestedEDS_OlapNondefault.CovCube" category="RecordManager">
+				<xr:TypeId>73717e65-10cf-5e27-99e8-2f1066f15f86</xr:TypeId>
+				<xr:ValueId>f27bcee5-f794-5a99-9c23-efaab5f09421</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeDimensionsTablesManager.CovNestedEDS_OlapNondefault.CovCube" category="DimensionTables">
+				<xr:TypeId>a8f6c0ae-3f77-5a68-b51b-60078c683660</xr:TypeId>
+				<xr:ValueId>9f46fdc1-2109-5fd3-b0a0-0980b135a6b6</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>CovCube</Name>
+			<Synonym/>
+			<Comment/>
+			<NameInDataSource>CubeSource</NameInDataSource>
+			<Characteristics/>
+			<UseStandardCommands>false</UseStandardCommands>
+			<DefaultRecordForm/>
+			<DefaultListForm/>
+			<RecordPresentation/>
+			<ExtendedRecordPresentation/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<IncludeHelpInContents>false</IncludeHelpInContents>
+		</Properties>
+		<ChildObjects>
+			<DimensionTable>CovDimensionTable</DimensionTable>
+			<Dimension uuid="dd5263f6-ac1a-5b00-b85f-8ec1681bcc91">
+				<Properties>
+					<Name>CovDimension</Name>
+					<Synonym/>
+					<Comment/>
+					<Type>
+						<v8:Type>cfg:ExternalDataSourceCubeDimensionTableRef.CovNestedEDS_OlapNondefault.CovCube.CovDimensionTable</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip/>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+				</Properties>
+			</Dimension>
+			<Resource uuid="f9def575-5a9e-57af-85c8-141d139b3409">
+				<Properties>
+					<Name>CovResource</Name>
+					<Synonym/>
+					<Comment/>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip/>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<ChoiceForm/>
+					<ExtendedEdit>false</ExtendedEdit>
+					<NameInDataSource>MeasureColumn</NameInDataSource>
+				</Properties>
+			</Resource>
+		</ChildObjects>
+	</Cube>
+</MetaDataObject>

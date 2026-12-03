@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-nested-external-data-source",
+  "collection": "ExternalDataSources",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-03",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "0a95e6d037e282be493a4d8eb8c26ff32e7c912606511c87321ca4399630a48f",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 99744,
+    "decoded_sha256": "b54253b7dcaa8de3c0af0f31f88bb75e00f14b21d09155ee13857495c0ff6ad8",
+    "encoded_sha256": "b05bb48fc6348a60f66ab2105e35dcdfdf7414445de909f180c366c7e4676582"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 11146,
+          "sha256": "b9b07a706d2ba456688d24528097e7b4076d4069004b67aa6839bf42ec48c32c"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "a3dcf4b0ec0eb058982b83a2db1a8fb4b7d9d8e3d94681aea743342ac63cea60"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS.xml",
+          "size": 1981,
+          "sha256": "981e5faf0a0ba2875a344b97a117e418e5a60f6079e753ddf5ca0edcd8bde75e"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_Full",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-Full",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+          "size": 4068,
+          "sha256": "1ad6697478acef5dcef5a4ae24edfb79506604b772a5aa1fec428cba52c45ea3"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full/Cubes/CovCube.xml",
+          "size": 5266,
+          "sha256": "b8c13b1debf5a4f6d24e9fe65cc8b86c94e6e120927e46641d2356e876ee6856"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full/Tables/CovTable.xml",
+          "size": 5664,
+          "sha256": "a0b02a2731df2094bf5db14f7935f35099db37cf200b92e6e503a4b1a3965e50"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full.xml",
+          "size": 2529,
+          "sha256": "a7073343455acbf1c34b230c67769c8d79cc6e5afedd302c2a195bdbc2673d01"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_TableRecord",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-TableRecord",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableRecord/Tables/CovTable.xml",
+          "size": 5720,
+          "sha256": "5f3700eed2962e0ce68d1fe83685fd8b99bc8dfd10b2433d5ff73dec8705f612"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableRecord.xml",
+          "size": 2075,
+          "sha256": "16c8899a9b5b79f066fb305b976b11be64589178a47ad0fca79cccefef9853d7"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_TableObject",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-TableObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableObject/Tables/CovTable.xml",
+          "size": 5834,
+          "sha256": "9cb4ec6be7fd1ab1b1df668b4f8cebc1a9872367fe77f664e652be2679b0a21a"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableObject.xml",
+          "size": 2075,
+          "sha256": "b66649e61cf24bfc3162702242a93d25e4f29ffce1babc014681de814f9fdbb0"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_CubeResources",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-CubeResources",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeResources/Cubes/CovCube.xml",
+          "size": 4233,
+          "sha256": "80066cd1cc3953df90423e38330adfd5633317572c68a572b72ab2fc7380ea48"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeResources.xml",
+          "size": 2080,
+          "sha256": "05b5200a3839cf595a9ec45d450a82ac8f01c6a54414ca03ea979325c6a1dc42"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_CubeDimension",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-CubeDimension",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeDimension/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+          "size": 4104,
+          "sha256": "e40b3ba9fb8261bc9ffe17669feb0eb2d2b14af0a89f3b6b8a50a0fdd9f2fcbf"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeDimension/Cubes/CovCube.xml",
+          "size": 5338,
+          "sha256": "0f78b85430d2bd52ed7091b5d66d8f6f824276ff3e6085c4b7021fe8c2b3d852"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeDimension.xml",
+          "size": 2080,
+          "sha256": "9aa074f9401dfaa06549770601c3818e56967871e7b201cdad695876eb6c1da0"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_BinaryUUID",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-BinaryUUID",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_BinaryUUID/Tables/CovTable.xml",
+          "size": 7854,
+          "sha256": "84b55d24260ce5dbdbe523730f330cc29f9d436f1413055d9c972676c0eb63d2"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_BinaryUUID.xml",
+          "size": 2071,
+          "sha256": "668f96a7f82a3c7ed35a2d07391a2e66fd75a7e05acf590ffbddc9dd35fc5f48"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_PrimitiveColumns",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-PrimitiveColumns",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_PrimitiveColumns/Tables/CovTable.xml",
+          "size": 13549,
+          "sha256": "d01a87658fe2e0596148f708304d6b03ef84f5d13482dfa9c760a254c66d7c50"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_PrimitiveColumns.xml",
+          "size": 2095,
+          "sha256": "6237ecdc12120aab49d21982003af5a2be4aabe1d796459a0d56ca87e2d3461e"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_MultiKeyObject",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-MultiKeyObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyObject/Tables/CovTable.xml",
+          "size": 7116,
+          "sha256": "29a1b63f5e19f1fb56d9edf07a2d4408a9574416c04e0ccb94a570819aa5de8e"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyObject.xml",
+          "size": 2087,
+          "sha256": "2da2f38f125182a288fdbdeacd5c79b8beaf4350cc9537ee49227cace4757545"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_MultiKeyRecord",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-MultiKeyRecord",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyRecord/Tables/CovTable.xml",
+          "size": 7116,
+          "sha256": "09de4dbba2f3270fa5b70537a732f5652898cb742a6eb6aa26e6282aa42df08f"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyRecord.xml",
+          "size": 2087,
+          "sha256": "42f46db3514e28f6ec59b3257382e28d6992874c72558ae561940da5532d78a9"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_OlapNondefault",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-OlapNondefault",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_OlapNondefault/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+          "size": 4149,
+          "sha256": "ae3bd089b0c1045910eae2546981200a31ff4355d79cb8a74818f3a9af1f9df8"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_OlapNondefault/Cubes/CovCube.xml",
+          "size": 5388,
+          "sha256": "331d2bf7623f109c5f80187d7eda352c358e654830130eac35c8d5e118c451a8"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_OlapNondefault.xml",
+          "size": 2084,
+          "sha256": "29771d02bff8358a2444831134e52c383ef4e54743d102b7edf957ec461cb73c"
+        }
+      ]
+    },
+    {
+      "name": "CovNestedEDS_ZeroKeyObject",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:compact-native-external-source-ZeroKeyObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_ZeroKeyObject/Tables/CovTable.xml",
+          "size": 5736,
+          "sha256": "e66ca4bccf3b98f7a47d66c58767c2ab21db7c0aef4d0630792d9b47240d0bf9"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_ZeroKeyObject.xml",
+          "size": 2083,
+          "sha256": "df852efbcd2d8f411d31fe9073f9b4908b711ebc9b4125df486b6a28ca8c9e08"
+        }
+      ]
+    }
+  ]
+}

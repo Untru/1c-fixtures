@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "collection": "ExternalDataSources",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovNestedEDS_Full",
+      "set": {},
+      "template": "variants/Full/root.xml",
+      "files": {
+        "Cubes/CovCube/DimensionTables/CovDimensionTable.xml": "variants/Full/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+        "Cubes/CovCube.xml": "variants/Full/Cubes/CovCube.xml",
+        "Tables/CovTable.xml": "variants/Full/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-Full"
+    },
+    {
+      "name": "CovNestedEDS_TableRecord",
+      "set": {},
+      "template": "variants/TableRecord/root.xml",
+      "files": {
+        "Tables/CovTable.xml": "variants/TableRecord/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-TableRecord"
+    },
+    {
+      "name": "CovNestedEDS_TableObject",
+      "set": {},
+      "template": "variants/TableObject/root.xml",
+      "files": {
+        "Tables/CovTable.xml": "variants/TableObject/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-TableObject"
+    },
+    {
+      "name": "CovNestedEDS_CubeResources",
+      "set": {},
+      "template": "variants/CubeResources/root.xml",
+      "files": {
+        "Cubes/CovCube.xml": "variants/CubeResources/Cubes/CovCube.xml"
+      },
+      "source": "generated:compact-native-external-source-CubeResources"
+    },
+    {
+      "name": "CovNestedEDS_CubeDimension",
+      "set": {},
+      "template": "variants/CubeDimension/root.xml",
+      "files": {
+        "Cubes/CovCube/DimensionTables/CovDimensionTable.xml": "variants/CubeDimension/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+        "Cubes/CovCube.xml": "variants/CubeDimension/Cubes/CovCube.xml"
+      },
+      "source": "generated:compact-native-external-source-CubeDimension"
+    },
+    {
+      "name": "CovNestedEDS_BinaryUUID",
+      "set": {},
+      "template": "variants/BinaryUUID/root.xml",
+      "files": {
+        "Tables/CovTable.xml": "variants/BinaryUUID/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-BinaryUUID"
+    },
+    {
+      "name": "CovNestedEDS_PrimitiveColumns",
+      "set": {},
+      "template": "variants/PrimitiveColumns/root.xml",
+      "files": {
+        "Tables/CovTable.xml": "variants/PrimitiveColumns/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-PrimitiveColumns"
+    },
+    {
+      "name": "CovNestedEDS_MultiKeyObject",
+      "set": {},
+      "template": "variants/MultiKeyObject/root.xml",
+      "files": {
+        "Tables/CovTable.xml": "variants/MultiKeyObject/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-MultiKeyObject"
+    },
+    {
+      "name": "CovNestedEDS_MultiKeyRecord",
+      "set": {},
+      "template": "variants/MultiKeyRecord/root.xml",
+      "files": {
+        "Tables/CovTable.xml": "variants/MultiKeyRecord/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-MultiKeyRecord"
+    },
+    {
+      "name": "CovNestedEDS_OlapNondefault",
+      "set": {},
+      "template": "variants/OlapNondefault/root.xml",
+      "files": {
+        "Cubes/CovCube/DimensionTables/CovDimensionTable.xml": "variants/OlapNondefault/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+        "Cubes/CovCube.xml": "variants/OlapNondefault/Cubes/CovCube.xml"
+      },
+      "source": "generated:compact-native-external-source-OlapNondefault"
+    },
+    {
+      "name": "CovNestedEDS_ZeroKeyObject",
+      "set": {},
+      "template": "variants/ZeroKeyObject/root.xml",
+      "files": {
+        "Tables/CovTable.xml": "variants/ZeroKeyObject/Tables/CovTable.xml"
+      },
+      "source": "generated:compact-native-external-source-ZeroKeyObject"
+    }
+  ],
+  "corpus": "clean-room nested external sources, fields, functions, object and record shapes"
+}

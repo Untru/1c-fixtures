@@ -10,6 +10,18 @@ verify = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verify)
 
 class Inventory(unittest.TestCase):
+    def test_seed_proof_binds_entire_native_tree(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td); native=root/'native'; native.mkdir()
+            (native/'Configuration.xml').write_bytes(b'<Configuration/>')
+            evidence={'seed_cf_sha256':'a'*64, 'expected_native_tree_sha256':verify.native_tree_digest(verify.tree_files(native))}
+            data={'set':'seeded','kind':'combined','evidence':evidence}
+            verify.verify_seed_oracle(root,data)
+            (native/'extra.xml').write_bytes(b'extra')
+            with self.assertRaisesRegex(ValueError,'seed oracle digest differs'):verify.verify_seed_oracle(root,data)
+            del evidence['seed_cf_sha256']
+            with self.assertRaisesRegex(ValueError,'incomplete seed proof'):verify.verify_seed_oracle(root,data)
+
     def test_combined_rejects_unlisted_new_configuration_set(self):
         with tempfile.TemporaryDirectory() as td:
             root=pathlib.Path(td)

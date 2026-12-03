@@ -1775,6 +1775,18 @@
 			<Task>CovListPresentation_Cov</Task>
 			<Task>CovUpdateDataHistoryImmediatelyAfterWrite_true</Task>
 			<Task>CovExecuteAfterWriteDataHistoryVersionProcessing_true</Task>
+			<ExternalDataSource>CovNestedEDS</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_Full</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_TableRecord</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_TableObject</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_CubeResources</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_CubeDimension</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_BinaryUUID</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_PrimitiveColumns</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_MultiKeyObject</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_MultiKeyRecord</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_OlapNondefault</ExternalDataSource>
+			<ExternalDataSource>CovNestedEDS_ZeroKeyObject</ExternalDataSource>
 			<ExternalDataSource>CovTemplate</ExternalDataSource>
 			<IntegrationService>CovTemplate</IntegrationService>
 		</ChildObjects>

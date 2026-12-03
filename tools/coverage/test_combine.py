@@ -1,6 +1,6 @@
 """Root assets and non-default root properties must survive combination."""
 import json,pathlib,tempfile,unittest
-from combine import merge_root_files,declared_configuration_properties,configuration_base,merge_object_inputs
+from combine import merge_root_files,declared_configuration_properties,configuration_base,merge_object_inputs,validate_seed_oracle
 
 class RootAssets(unittest.TestCase):
     def test_base_prunes_children_without_removing_properties(self):
@@ -57,5 +57,18 @@ class RepeatedLogicalObjects(unittest.TestCase):
             with self.assertRaises(ValueError):merge_object_inputs(b'<CommonForm/>',two,target)
             self.assertFalse((target.with_suffix('')/'Before.xml').exists())
             self.assertEqual((target.with_suffix('')/'Form.xml').read_bytes(),b'<Form/>')
+
+class SeedOracle(unittest.TestCase):
+    def test_oracle_requires_complete_roster_and_binds_all_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            tree=pathlib.Path(td)
+            xml=b'<MetaDataObject><Configuration><ChildObjects><Catalog>A</Catalog><Catalog>B</Catalog></ChildObjects></Configuration></MetaDataObject>'
+            (tree/'Configuration.xml').write_bytes(xml)
+            expected={'Configuration.xml':xml,'Catalogs/A.xml':b'<A/>','Catalogs/B.xml':b'<B/>'}
+            digest=validate_seed_oracle(tree,expected)
+            self.assertNotEqual(digest,validate_seed_oracle(tree,{**expected,'Catalogs/A.xml':b'<changed/>'}))
+            with self.assertRaises(SystemExit):validate_seed_oracle(tree,{**expected,'Configuration.xml':xml.replace(b'<Catalog>B</Catalog>',b'')})
+            with self.assertRaises(SystemExit):validate_seed_oracle(tree,{**expected,'Configuration.xml':xml.replace(b'<Catalog>B</Catalog>',b'<Catalog>A</Catalog>')})
+            with self.assertRaises(SystemExit):validate_seed_oracle(tree,{})
 
 if __name__=='__main__':unittest.main()
