@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<ExternalDataSource uuid="9a212fac-66b2-5cc7-adb9-7342021abb9f">
+		<InternalInfo>
+			<xr:GeneratedType name="ExternalDataSourceManager.CovNestedEDS_TableObject" category="Manager">
+				<xr:TypeId>01f98c10-907c-51de-8160-1d053cc979d5</xr:TypeId>
+				<xr:ValueId>2a76883d-be26-5366-9626-6fbc4251ec1f</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceTablesManager.CovNestedEDS_TableObject" category="TablesManager">
+				<xr:TypeId>819f01fa-10fc-55cf-94e7-43d9776b258f</xr:TypeId>
+				<xr:ValueId>46bde33c-52b7-5b21-8c29-a4f636a073d3</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubesManager.CovNestedEDS_TableObject" category="CubesManager">
+				<xr:TypeId>0f7c2a7d-b8a8-5540-9bcf-50f7a1ed6fae</xr:TypeId>
+				<xr:ValueId>a75b6053-43cf-57ba-a2c5-a0c36d2fdf43</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>CovNestedEDS_TableObject</Name>
+			<Synonym/>
+			<Comment/>
+			<DataLockControlMode>Automatic</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Table>CovTable</Table>
+		</ChildObjects>
+	</ExternalDataSource>
+</MetaDataObject>

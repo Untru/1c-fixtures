@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<ExternalDataSource uuid="a50913ca-5295-58c2-ab20-ce21a1123123">
+		<InternalInfo>
+			<xr:GeneratedType name="ExternalDataSourceManager.CovNestedEDS_BinaryUUID" category="Manager">
+				<xr:TypeId>d2b2196d-da73-50f8-8118-66d1d5d11547</xr:TypeId>
+				<xr:ValueId>aa60e894-b8eb-5676-855f-c0605b64a38e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceTablesManager.CovNestedEDS_BinaryUUID" category="TablesManager">
+				<xr:TypeId>290eeec9-47ff-55b0-9bcb-301950e87f9a</xr:TypeId>
+				<xr:ValueId>5ac572b6-7c6d-5cf8-913b-0ef39ded95c4</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubesManager.CovNestedEDS_BinaryUUID" category="CubesManager">
+				<xr:TypeId>1f715245-33c4-5dc8-b663-66af56f247b0</xr:TypeId>
+				<xr:ValueId>cc5fced2-dd79-51a3-aaf4-b48e20bafc79</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>CovNestedEDS_BinaryUUID</Name>
+			<Synonym/>
+			<Comment/>
+			<DataLockControlMode>Automatic</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Table>CovTable</Table>
+		</ChildObjects>
+	</ExternalDataSource>
+</MetaDataObject>

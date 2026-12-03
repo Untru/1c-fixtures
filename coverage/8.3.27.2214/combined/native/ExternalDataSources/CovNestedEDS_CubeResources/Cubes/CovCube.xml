@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Cube uuid="0a34c3b5-48b8-5fca-b10d-9dca770e36b8">
+		<InternalInfo>
+			<xr:GeneratedType name="ExternalDataSourceCubeManager.CovNestedEDS_CubeResources.CovCube" category="Manager">
+				<xr:TypeId>396b7f90-8751-549d-9e75-9d4782a7d876</xr:TypeId>
+				<xr:ValueId>cf9ccd03-c222-50db-bbc7-fd769bb8efb6</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeList.CovNestedEDS_CubeResources.CovCube" category="List">
+				<xr:TypeId>66aa880b-3009-54d4-a076-6a4eee9abf2c</xr:TypeId>
+				<xr:ValueId>4371a822-3248-52a4-a05a-87cbbc30314b</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecordSet.CovNestedEDS_CubeResources.CovCube" category="RecordSet">
+				<xr:TypeId>909043c8-e6c0-56ea-9e66-43be527f85a2</xr:TypeId>
+				<xr:ValueId>ae96c27a-ed74-53fc-823e-0c476f028791</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecord.CovNestedEDS_CubeResources.CovCube" category="Record">
+				<xr:TypeId>ed7283f0-6a63-56a1-a612-a168f63c5cac</xr:TypeId>
+				<xr:ValueId>fef20caa-4614-560c-94ec-d393bae33e1b</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecordKey.CovNestedEDS_CubeResources.CovCube" category="RecordKey">
+				<xr:TypeId>ca3c6f8e-5363-50ef-84d1-f99b37ced381</xr:TypeId>
+				<xr:ValueId>735c9622-d67a-55fb-97f4-73caa9128bc9</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeRecordManager.CovNestedEDS_CubeResources.CovCube" category="RecordManager">
+				<xr:TypeId>6f857418-d901-53f2-9751-e8dd966356f5</xr:TypeId>
+				<xr:ValueId>5813fae0-2105-59fe-bad2-43b35d1be1c4</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ExternalDataSourceCubeDimensionsTablesManager.CovNestedEDS_CubeResources.CovCube" category="DimensionTables">
+				<xr:TypeId>8e1183da-d787-59d6-80c8-7665e93e78ed</xr:TypeId>
+				<xr:ValueId>1d16733c-691b-5f75-9996-8a867e01cd83</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>CovCube</Name>
+			<Synonym/>
+			<Comment/>
+			<NameInDataSource>FixtureData</NameInDataSource>
+			<Characteristics/>
+			<UseStandardCommands>false</UseStandardCommands>
+			<DefaultRecordForm/>
+			<DefaultListForm/>
+			<RecordPresentation/>
+			<ExtendedRecordPresentation/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<IncludeHelpInContents>false</IncludeHelpInContents>
+		</Properties>
+		<ChildObjects>
+			<Resource uuid="56e34b3f-710c-52cd-8463-f844b0c0aea5">
+				<Properties>
+					<Name>CovResource</Name>
+					<Synonym/>
+					<Comment/>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>10</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip/>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<ChoiceForm/>
+					<ExtendedEdit>false</ExtendedEdit>
+					<NameInDataSource>FixtureData</NameInDataSource>
+				</Properties>
+			</Resource>
+		</ChildObjects>
+	</Cube>
+</MetaDataObject>

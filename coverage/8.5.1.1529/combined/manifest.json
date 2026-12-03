@@ -4,12 +4,14 @@
   "set": "8.5.1.1529-xml-2.21-combined",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-02",
+    "created_on": "2026-12-03",
     "platform_version": "8.5.1.1529",
     "source_version": "2.21",
     "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
     "database_kind": "isolated_file_infobase",
-    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+    "rounds": "seed CF load -> export (1) -> config save -> load -> export (2); both identical to independent native oracle outside ConfigDumpInfo.xml",
+    "seed_cf_sha256": "5832fa7313d30cffa9512c70d5e3ef7a51bd8b38489575d5df000a78314cbca7",
+    "expected_native_tree_sha256": "87d6c0af4163cd3466421b4532c06ff6e7f6255d0e24f1192169da1e37788e2f"
   },
   "inputs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "sources": [
@@ -77,6 +79,11 @@
       "set": "8.5.1.1529-xml-2.21-corpus-navigation-commands",
       "path": "corpus-navigation-commands",
       "manifest_sha256": "79b5ee7969d94611583d23374821721044b5f834b393f82fc0f69c861d44f561"
+    },
+    {
+      "set": "8.5.1.1529-xml-2.21-corpus-nested-external-data-source",
+      "path": "corpus-nested-external-data-source",
+      "manifest_sha256": "005439c21d2e746405c31925debb7617a36a627ba2b20bad92d43e6407b5cf81"
     },
     {
       "set": "8.5.1.1529-xml-2.21-corpus-owned-observed-scalars",
@@ -595,9 +602,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4395188,
-    "decoded_sha256": "025df5fe276c4ad1113d8e898074e4a44faa686a1d9a7955b78a5515c8a26565",
-    "encoded_sha256": "a819c5494fd5df49513a194ebbfe81b746114f81f90a79f764125da3c3c561d2"
+    "decoded_size": 4420899,
+    "decoded_sha256": "a7d1b163a293c5c5ec7ef97155875bcb615b8439a7036439976174aaabb1dbf5",
+    "encoded_sha256": "f550afbfe6c22e63c5ffab203f22709b04a64828d7c993b769c2253e5d0bf4a4"
   },
   "variants": [
     {
@@ -30373,6 +30380,213 @@
       ]
     },
     {
+      "name": "ExternalDataSources/CovNestedEDS",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS.xml",
+          "size": 2036,
+          "sha256": "43080c709c959ff561548a8e5c66a9c1cc8f6405fafd2d6b4e15dd6560f7b86e"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_BinaryUUID",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_BinaryUUID/Tables/CovTable.xml",
+          "size": 7909,
+          "sha256": "6f470895820c4b87fd5ea30dedfa3f37db1bb7766d45ea2d88b53a0c2701b22a"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_BinaryUUID.xml",
+          "size": 2126,
+          "sha256": "1b0e629f96b5fad5cb940e1e16cbf28cf5ba03c235519e07dd29b3ccc2035ed3"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_CubeDimension",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeDimension/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+          "size": 4159,
+          "sha256": "c9929a004b03d6a96aeb4831968e8b68431833aa4053a4ee92891313a1eb7d36"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeDimension/Cubes/CovCube.xml",
+          "size": 5393,
+          "sha256": "238d8b6dc97531f7fcb8e2dc9db1812e9a1d1a1d931851ebcb2e8a5266028705"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeDimension.xml",
+          "size": 2135,
+          "sha256": "040e36e71f8940b3ca57d8558e2e40d77ac8e83a3bd5a983da5bc85e5fae0ab7"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_CubeResources",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeResources/Cubes/CovCube.xml",
+          "size": 4288,
+          "sha256": "427f4b65b2f949afad10a9b79ae02b684dfdb4b3d36d24ea308bdb585b6df543"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_CubeResources.xml",
+          "size": 2135,
+          "sha256": "2776f6733572b4dd034cd7b3a13e87e6f0a7bba440d1926933adadc5f1364ab4"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_Full",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+          "size": 4123,
+          "sha256": "90833d406a7ca30dd40f3d646b7f9c42a8dadb44d573cc01af0e6defe2af0b47"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full/Cubes/CovCube.xml",
+          "size": 5321,
+          "sha256": "5939979e8c55f4f7a9879bb782ddc0afc50c0f29d49df03d8469076e08d19617"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full/Tables/CovTable.xml",
+          "size": 5719,
+          "sha256": "35a4d807f62ad5de0716e70ffc673b8b7d45578549149a65c33ac0a92e1321e8"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_Full.xml",
+          "size": 2584,
+          "sha256": "2e9fbda15aa6e72c60000ecdca050af911100afa791615873a0e6d789748ac38"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_MultiKeyObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyObject/Tables/CovTable.xml",
+          "size": 7171,
+          "sha256": "33185cf97a0576c8259a39fe514d7c89f749fa2258985fe660fcbc0a339c7e9f"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyObject.xml",
+          "size": 2142,
+          "sha256": "fbe44f8dd69883fbb12d642495673cc51587301d3a3beef5533c42415121d5a2"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_MultiKeyRecord",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyRecord/Tables/CovTable.xml",
+          "size": 7171,
+          "sha256": "f423c7ddcf6e084dc2655ce5bc2541c21ee7e366a79aab1ba5c6c812bf885716"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_MultiKeyRecord.xml",
+          "size": 2142,
+          "sha256": "fbaeba8862527efd8b906ee25506c10405b8db3901c0eb05b7aae4f2dae62416"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_OlapNondefault",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_OlapNondefault/Cubes/CovCube/DimensionTables/CovDimensionTable.xml",
+          "size": 4204,
+          "sha256": "0115320a326e196905ed3d71951d2de7eb6e0795cd387b5227b415a51caed595"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_OlapNondefault/Cubes/CovCube.xml",
+          "size": 5443,
+          "sha256": "5ea53b7029cc4ad9b1a202b56832046ea0f455e5c3c1d11e760c9558a3522a2b"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_OlapNondefault.xml",
+          "size": 2139,
+          "sha256": "05186cf6562cd61de0d2a2b4480e9d7f254e99522302367be325cdc4b3e8c8bc"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_PrimitiveColumns",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_PrimitiveColumns/Tables/CovTable.xml",
+          "size": 13604,
+          "sha256": "a607dc353b0bf1e0ab3715f87a12719e618c47b28b008217c4c25e0444f31cbd"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_PrimitiveColumns.xml",
+          "size": 2150,
+          "sha256": "849636f4604cae24ce6f7f2a7da36163ca560d5728954442fbf1b1bf07a74843"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_TableObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableObject/Tables/CovTable.xml",
+          "size": 5889,
+          "sha256": "bf29ec98110e4b1f5bb75d0c6d2cfc3dc1ac250952174eaccb924dee2b1110c5"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableObject.xml",
+          "size": 2130,
+          "sha256": "434ded7b999cf260f05ec9a8e64c78d33f8afd3fb1ff1aae967676ccee7c821c"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_TableRecord",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableRecord/Tables/CovTable.xml",
+          "size": 5775,
+          "sha256": "b137b744822961e79f2b30553b5e45a25d25b0c9802184acc5aa8877dc1fe83c"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_TableRecord.xml",
+          "size": 2130,
+          "sha256": "44a6ac0352cc5ae2c375b5773ff829d45fb9e57e0ab53f745d8cd2c9ec526081"
+        }
+      ]
+    },
+    {
+      "name": "ExternalDataSources/CovNestedEDS_ZeroKeyObject",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "ExternalDataSources/CovNestedEDS_ZeroKeyObject/Tables/CovTable.xml",
+          "size": 5791,
+          "sha256": "13fc707ee33c49062252f5360bb675c11c9fbf733ba349b2603f31f96a1be1fc"
+        },
+        {
+          "path": "ExternalDataSources/CovNestedEDS_ZeroKeyObject.xml",
+          "size": 2138,
+          "sha256": "34ba6b86fabd1afeaaa90a2915fbc4e6984ef70a38984d3ca50c604201623fde"
+        }
+      ]
+    },
+    {
       "name": "ExternalDataSources/CovTemplate",
       "status": "platform_proven",
       "files": [
@@ -31684,8 +31898,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 105294,
-          "sha256": "b96e01bd5c2bde05321d082be8ed963e7eeeae64023fde0ad6efa8b58f53d086"
+          "size": 106134,
+          "sha256": "429f611fdaf456ba533887b35711407dbb22f17ea546b3a0f39c3a42e97d0856"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

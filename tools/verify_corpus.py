@@ -7,7 +7,7 @@ import pathlib
 import sys
 import subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).parent / 'coverage'))
-from native_round_trip import inputs_digest
+from native_round_trip import inputs_digest, native_tree_digest, tree_files
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA_ROOTS = ('coverage', 'coverage-records')
@@ -65,6 +65,19 @@ def verify_combined_membership(source, data):
         raise ValueError(f'incomplete combined sources: {data["set"]}: {", ".join(path.name for path in missing)}')
 
 
+def verify_seed_oracle(source, data):
+    evidence = data['evidence']
+    if 'seed_cf_sha256' not in evidence and 'expected_native_tree_sha256' not in evidence:
+        return
+    if data.get('kind') != 'combined' or not all(
+        len(value := evidence.get(key, '')) == 64 and all(c in '0123456789abcdef' for c in value)
+        for key in ('seed_cf_sha256', 'expected_native_tree_sha256')
+    ):
+        raise ValueError(f'incomplete seed proof: {data["set"]}')
+    if native_tree_digest(tree_files(source / 'native')) != evidence['expected_native_tree_sha256']:
+        raise ValueError(f'combined seed oracle digest differs: {data["set"]}')
+
+
 def verify_proofs(root):
     count = 0
     identifiers = set()
@@ -87,6 +100,7 @@ def verify_proofs(root):
                 raise ValueError(f'stale combined/cross-version source: {name}')
         if data.get('kind') == 'combined':
             verify_combined_membership(source, data)
+        verify_seed_oracle(source, data)
         variants = data['variants']
         if data.get('kind') in ('external', 'extension'):
             artifacts = [(v['file']['path'], v['file']['decoded_sha256']) for v in variants if v['status'] == 'platform_proven']

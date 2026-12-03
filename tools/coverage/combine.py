@@ -23,12 +23,13 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from generate import rename  # noqa: E402
 from native_round_trip import (  # noqa: E402
-    create_from_tree, export, first_error, prune_references, run_ibcmd, sha256, tree_files,
+    create_from_tree, export, first_error, native_tree_digest, prune_references, run_ibcmd, sha256, tree_files,
 )  # noqa: E402
 
 
@@ -211,6 +212,25 @@ def assemble_tree(args, work, selected_sets=None):
     return tree, sources, objects, renamed
 
 
+def configuration_roster(data):
+    """The seed must represent the complete generated object inventory."""
+    child_objects = ET.fromstring(data).find("{*}Configuration/{*}ChildObjects")
+    if child_objects is None:
+        raise SystemExit("configuration has no ChildObjects roster")
+    entries = [(item.tag, item.text) for item in child_objects]
+    if len(entries) != len(set(entries)):
+        raise SystemExit("configuration has duplicate ChildObjects roster entries")
+    return set(entries)
+
+
+def validate_seed_oracle(assembled, expected):
+    if "Configuration.xml" not in expected:
+        raise SystemExit("expected native tree has no Configuration.xml")
+    if configuration_roster((assembled / "Configuration.xml").read_bytes()) != configuration_roster(expected["Configuration.xml"]):
+        raise SystemExit("expected native tree does not match the assembled object roster")
+    return native_tree_digest(expected)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--ibcmd", required=True)
@@ -221,15 +241,39 @@ def main():
                         help="Also combine proven class sets of a sibling platform build with the same XML version")
     parser.add_argument("--work", required=True, type=pathlib.Path)
     parser.add_argument("--locale", default="ru_RU")
+    parser.add_argument("--seed-cf", type=pathlib.Path,
+                        help="Optional input CF, verified against an independent native oracle")
+    parser.add_argument("--expected-native-tree", type=pathlib.Path,
+                        help="Independent complete native XML tree for validating both seed rounds")
     args = parser.parse_args()
 
     work = args.work
+    if (args.seed_cf is None) != (args.expected_native_tree is None):
+        parser.error("--seed-cf and --expected-native-tree must be supplied together")
+    if args.seed_cf is not None:
+        args.seed_cf = args.seed_cf.resolve(strict=True)
+        args.expected_native_tree = args.expected_native_tree.resolve(strict=True)
+        if not args.seed_cf.is_file() or not args.expected_native_tree.is_dir():
+            parser.error("seed must be a CF file and oracle must be a directory")
+        for source in (args.seed_cf, args.expected_native_tree):
+            if source.is_relative_to(work.resolve()) or source.is_relative_to((args.root / "combined").resolve()):
+                parser.error("seed and native oracle must be outside work and combined output")
     if work.exists():
         raise SystemExit("use a new work directory; previous native evidence is retained")
     work.mkdir(parents=True)
     tree, sources, objects, renamed = assemble_tree(args, work)
 
-    ok, output = create_from_tree(args, work, tree, work / "ib1")
+    expected, seed_evidence = None, {}
+    if args.seed_cf is None:
+        ok, output = create_from_tree(args, work, tree, work / "ib1")
+    else:
+        expected = tree_files(args.expected_native_tree)
+        seed_evidence = {
+            "seed_cf_sha256": sha256(args.seed_cf.read_bytes()),
+            "expected_native_tree_sha256": validate_seed_oracle(tree, expected),
+        }
+        ok, output = run_ibcmd(args, args.ibcmd, work, "infobase", "create", f"--db-path={work / 'ib1'}",
+                               "--create-database", f"--locale={args.locale}", f"--load={args.seed_cf}", "--apply", "--force")
     if not ok:
         raise SystemExit(f"the platform refuses the combined configuration: {first_error(output)}")
     export(args, work, work / "ib1", work / "round1")
@@ -245,6 +289,8 @@ def main():
     round1, round2 = tree_files(work / "round1"), tree_files(work / "round2")
     if round1 != round2:
         raise SystemExit("native rounds of the combined configuration differ")
+    if expected is not None and round2 != expected:
+        raise SystemExit("the native seed rounds differ from the independent native oracle")
 
     out = args.root / "combined"
     if out.exists():
@@ -275,7 +321,9 @@ def main():
             "source_version": args.xml_version,
             "ibcmd_sha256": sha256(pathlib.Path(args.ibcmd).read_bytes()),
             "database_kind": "isolated_file_infobase",
-            "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml",
+            "rounds": ("import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+                       if expected is None else "seed CF load -> export (1) -> config save -> load -> export (2); both identical to independent native oracle outside ConfigDumpInfo.xml"),
+            **seed_evidence,
         },
         "inputs_sha256": sha256(b""),
         "sources": sources,
