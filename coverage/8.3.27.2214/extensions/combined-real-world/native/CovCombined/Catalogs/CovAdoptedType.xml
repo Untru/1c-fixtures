@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Catalog uuid="c394d8bb-5254-5f97-bf77-679ab7966304">
+		<InternalInfo>
+			<xr:GeneratedType name="CatalogObject.CovAdoptedType" category="Object">
+				<xr:TypeId>fb22ef48-586e-5ae6-9698-61b16e60fc26</xr:TypeId>
+				<xr:ValueId>208e6c84-62e8-572c-93fb-265996561839</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogRef.CovAdoptedType" category="Ref">
+				<xr:TypeId>e3f3a9b3-5c9c-5c1e-9535-881e502eea9e</xr:TypeId>
+				<xr:ValueId>ed01e9e5-a548-53b0-b331-b2e1f0def0b2</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogSelection.CovAdoptedType" category="Selection">
+				<xr:TypeId>f866de6e-bed3-51f1-85be-fe2a290722e7</xr:TypeId>
+				<xr:ValueId>1bf94c23-9720-5d81-9447-4dfb0b259b66</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogList.CovAdoptedType" category="List">
+				<xr:TypeId>e301bb94-5afc-5fbd-974e-4eed7f654886</xr:TypeId>
+				<xr:ValueId>b51d880e-f19e-5da9-9171-44f62ce621f8</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogManager.CovAdoptedType" category="Manager">
+				<xr:TypeId>45fac930-5ad9-5c5d-8109-09bc7883e0da</xr:TypeId>
+				<xr:ValueId>b72a9558-2b35-5beb-87f4-a78261a68a55</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<ObjectBelonging>Adopted</ObjectBelonging>
+			<Name>CovAdoptedType</Name>
+			<Comment/>
+			<ExtendedConfigurationObject>dcaebd80-d291-5781-b0b0-e7a4d97cdee7</ExtendedConfigurationObject>
+		</Properties>
+		<ChildObjects/>
+	</Catalog>
+</MetaDataObject>
