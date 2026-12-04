@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<InformationRegister uuid="c36aa0e4-19e6-5d24-814f-4a2973380ed0">
+		<InternalInfo>
+			<xr:GeneratedType name="InformationRegisterRecord.CovAdoptedRegister" category="Record">
+				<xr:TypeId>94dc09b2-c4ce-5474-8aeb-c21196ff599b</xr:TypeId>
+				<xr:ValueId>2ee0975d-4c97-5a1f-b9c4-406b04ade978</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterManager.CovAdoptedRegister" category="Manager">
+				<xr:TypeId>3308dca3-1abb-575b-9926-e7974c192769</xr:TypeId>
+				<xr:ValueId>39e5cb2f-0c71-5cd8-9488-84f23c50a998</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterSelection.CovAdoptedRegister" category="Selection">
+				<xr:TypeId>cb7405de-bde3-53b4-b9a9-1b27b5b528bf</xr:TypeId>
+				<xr:ValueId>a3fc63d6-f1b3-51e6-b6d8-bccf2166a32f</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterList.CovAdoptedRegister" category="List">
+				<xr:TypeId>ccc7271d-5dfa-5a1e-84cf-3d03cbfd3c16</xr:TypeId>
+				<xr:ValueId>958f4834-2c33-5d6e-828c-db7d47cb76d3</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordSet.CovAdoptedRegister" category="RecordSet">
+				<xr:TypeId>e2d39696-edbf-5cc4-86d6-f4f433866a46</xr:TypeId>
+				<xr:ValueId>88cec411-8419-5cef-82d0-b94d88740f05</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordKey.CovAdoptedRegister" category="RecordKey">
+				<xr:TypeId>89f49932-45a2-5fe9-9c5b-947c552a6be0</xr:TypeId>
+				<xr:ValueId>c74b8aac-0370-54be-8d3b-95dc2f5c360e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordManager.CovAdoptedRegister" category="RecordManager">
+				<xr:TypeId>9f7a049f-c7f8-517c-ae63-84c5e8847932</xr:TypeId>
+				<xr:ValueId>ea6e8ae2-83d3-56e5-a964-497924d90da0</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<ObjectBelonging>Adopted</ObjectBelonging>
+			<Name>CovAdoptedRegister</Name>
+			<Comment/>
+			<ExtendedConfigurationObject>ca5a87ab-0262-5ee8-82b4-f67bfa4f3f1d</ExtendedConfigurationObject>
+			<DefaultListForm/>
+		</Properties>
+		<ChildObjects/>
+	</InformationRegister>
+</MetaDataObject>

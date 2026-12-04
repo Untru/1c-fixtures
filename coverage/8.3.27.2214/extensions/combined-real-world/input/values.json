@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "extension",
+  "variants": [
+    "CovCombined"
+  ],
+  "sources": [
+    {
+      "set": "8.3.27.2214-xml-2.20-extensions-combined",
+      "path": "combined",
+      "manifest_sha256": "93a074ac05fc0806a80c6c5b2c4a93d06bac86fa480d43f15ef995fdf9e6b74b"
+    }
+  ],
+  "target_version": "1.2.0.7",
+  "cases": [
+    "base-only references and EmptyRef",
+    "borrowed QName alias",
+    "TypeId constants",
+    "controlled DefaultForm",
+    "controlled DefaultListForm",
+    "missing TypeReductionMode",
+    "ValueTree RowFilter"
+  ]
+}
