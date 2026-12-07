@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "kind": "legacy_cf_envelope",
+  "set": "8.3.27.2214-xml-2.20-corpus-legacy-cf-v81-envelope",
+  "collection": "Configuration",
+  "sources": [
+    {
+      "path": "corpus-legacy-compat81-configuration",
+      "manifest_sha256": "06386d7764e76919317dfe422439aebbcdff0a242de7b4432e8180ec0d2f948f"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-07",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "origin": "clean-room synthetic legacy CF envelope (2-tuple root + MOXCEL rev 1)",
+    "rounds": "native load -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml; both legacy entries retained byte-for-byte"
+  },
+  "inputs_sha256": "c53868e5fe16139f64607cd466f6cb1e58df51e85a5e7395279f52cbf6af6fd8",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 84480,
+    "decoded_sha256": "78fe32bca70bc48c605ffa5491c322791a684f53e58a603496ccb86ab65bc775",
+    "encoded_sha256": "a2b436dc7d5aaccbfd519b3ec09c0d7276040cfb57917a5d5c4544c5ebea943d"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovLegacyCatalog/Forms/CovOrdinaryForm.xml",
+          "size": 1300,
+          "sha256": "5fa52657ef69d9417f080ba42d1c2d4435686d8f89878f022932b75074df021f"
+        },
+        {
+          "path": "Catalogs/CovLegacyCatalog.xml",
+          "size": 4585,
+          "sha256": "85c155aa8c5b47fbc068eda1951623c6e3ff74f3a52eaf1d2300c17fe8ce9d0c"
+        },
+        {
+          "path": "ChartsOfAccounts/CovLegacyCoa/Ext/Predefined.xml",
+          "size": 610,
+          "sha256": "724513fd1e1d5b274791478c8335040721b07f5bf5c9025cd213d77aeee71c6d"
+        },
+        {
+          "path": "ChartsOfAccounts/CovLegacyCoa.xml",
+          "size": 4760,
+          "sha256": "30f7c4ff6d44c8f8832706bd9503b38d80f891f800ca72ca0cdcbbd84ebb487f"
+        },
+        {
+          "path": "CommonModules/CovLegacyModule/Ext/Module.bsl",
+          "size": 64,
+          "sha256": "227ac89bea105759fee213320294e93fdac5002683faa86f5136efa3ec3dbb92"
+        },
+        {
+          "path": "CommonModules/CovLegacyModule.xml",
+          "size": 1458,
+          "sha256": "751c2590d057aa7c5fd5200093f3f6f1a3c02355fa06692abe27cab3593aead8"
+        },
+        {
+          "path": "CommonPictures/CovLegacyPicture.xml",
+          "size": 1230,
+          "sha256": "81580f3bc1a31abbd4896eff427c2377c2ad69a5b18c3e3b96f9efe5ca769b9c"
+        },
+        {
+          "path": "CommonTemplates/CovLegacyMxl/Ext/Template.xml",
+          "size": 1140,
+          "sha256": "e3c0e37fc8b2cf56276f1890205472ceb9b19835b7e72446061ada3333b511f5"
+        },
+        {
+          "path": "CommonTemplates/CovLegacyMxl.xml",
+          "size": 1159,
+          "sha256": "85565351d5d7f329dce3fef77ed90c879df8f92047bbf40fcaa31f8cee3b0211"
+        },
+        {
+          "path": "Configuration.xml",
+          "size": 10886,
+          "sha256": "e8cc8904d11551d4ec9a12446151e20d219b1e4ed233c5441e958ef952311b49"
+        },
+        {
+          "path": "Interfaces/CovLegacyInterface.xml",
+          "size": 1136,
+          "sha256": "f59240a54772820b547119edeb5596a50640a93ac6eb1ea1ae9bb775799628f3"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "62f1bcd8bd9f499b1eb88b7cc6f77e8b2153b3f31686cb7796ed7915ad7c0933"
+        },
+        {
+          "path": "Subsystems/CovLegacySubsystem.xml",
+          "size": 1420,
+          "sha256": "d668ce2b72fd5e9fa44112ab447954d0557958892ed9cf59ef6b6cd64de2a1e2"
+        }
+      ]
+    }
+  ]
+}

@@ -42,6 +42,17 @@ probe, not a database snapshot. Its native create/load/apply/export control
 passed; the 8.5 SQL control was not established. No extension source or
 released version is changed by these tests.
 
+`legacy-versions-nonfirst-gen.txt` is a clean-room `versions` table entry
+derived from `8.3.27.2214/corpus-legacy-compat81-configuration` with the empty
+generation key `""` placed as the second pair instead of the first; native
+`ibcmd 8.3.27.2214 infobase config load` accepts it and normalizes `""` back to
+position 0 on `config save`.
+
+`legacy-configuration-5section.txt` is a minimal clean-room 5-section
+`Configuration` brace record (9 members instead of the modern 7 sections in 11
+members) representing historical 8.1-era configuration descriptors.
+
+
 `coverage_storage_records` extracts metadata cache records from public CFs
 to exercise a second reader route. CF service records are not an SQL Config
 snapshot; this test does not assert SQL root/version completeness. Only

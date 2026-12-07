@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "profile": "legacy-cf-v81-root2tuple-moxcel-rev1",
+  "origin": "clean-room synthetic legacy CF envelope derived from corpus-legacy-compat81-configuration; both 2-tuple root and MOXCEL rev 1 body are accepted and retained byte-for-byte by native ibcmd 8.3.27.2214",
+  "source": {
+    "path": "../corpus-legacy-compat81-configuration",
+    "manifest_sha256": "06386d7764e76919317dfe422439aebbcdff0a242de7b4432e8180ec0d2f948f"
+  },
+  "entries": {
+    "root": {
+      "file": "input/root_2tuple.bin",
+      "sha256": "7982354c2a916f3d227d1e3283a1a2407f0be2b95a8d5be687d2c75d3b88bd74",
+      "description": "2-element configuration root `{2,<uuid>}` without trailing signature field"
+    },
+    "75b24ddb-195f-56c0-a25f-dd8003e1264d.0": {
+      "file": "input/mxl_rev1.bin",
+      "sha256": "1e66cdd2a78f31f9ffd0ca95e5cf8aa7bf9215310ef456692dd645372c5b3a96",
+      "description": "Minimal clean-room MOXCEL rev 1 (`{8,1,1,{\"ru\",\"ru\",1,2,...}}`) spreadsheet body without trailing rev 2..6 fields"
+    }
+  }
+}
