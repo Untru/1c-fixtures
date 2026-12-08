@@ -16,6 +16,18 @@ RECORD = pathlib.Path(__file__).resolve().parent
 CORPUS = RECORD.parents[1]
 DONOR = CORPUS / "coverage" / PLATFORM / "corpus-compatible-form-layouts"
 FORM = pathlib.Path("CommonForms/CovCompatibleTable/Ext/Form.xml")
+COMBINED_SOURCE = RECORD / "combined-source"
+CASES = {
+    "control": "CovManagedFormControl",
+    "sparse-close": "CovSparseTableClose",
+    "close-with-tooltip": "CovTableCloseWithTooltip",
+    "implicit-title": "CovImplicitTitleFormatting",
+    "implicit-string": "CovImplicitStringQualifiers",
+    "implicit-defaults": "CovImplicitFormDefaults",
+    "explicit-defaults": "CovExplicitFormDefaults",
+    "input-order": "CovInputPropertyOrder",
+    "order-control": "CovInputPropertyOrderControl",
+}
 
 SPARSE_BAR = """\
 	<AutoCommandBar name="FormCommandBar" id="-1">
@@ -74,21 +86,21 @@ def replace_one(text, needle, replacement):
     return text.replace(needle, replacement, 1)
 
 
-def mutate(text, case):
+def mutate(text, case, *, canonical=False):
     if case in ("sparse-close", "close-with-tooltip"):
         text = replace_one(text, '\t<AutoCommandBar name="FormCommandBar" id="-1"/>', SPARSE_BAR)
-        if case == "sparse-close":
+        if case == "sparse-close" and not canonical:
             text = replace_one(
                 text, '\n\t\t\t<ExtendedTooltip name="ProbeРасширеннаяПодсказка" id="4"/>', ""
             )
     if case in ("implicit-title", "implicit-defaults", "explicit-defaults"):
         title = TITLE_WITH_IMPLICIT_FORMAT
-        if case == "explicit-defaults":
+        if case == "explicit-defaults" or canonical:
             title = title.replace("<Title>", '<Title formatted="false">')
         text = replace_one(text, "\t</ChildItems>", title + "\n\t</ChildItems>")
     if case in ("implicit-string", "implicit-defaults", "explicit-defaults"):
         param = UNQUALIFIED_PARAMETER
-        if case == "explicit-defaults":
+        if case == "explicit-defaults" or canonical:
             param = param.replace(
                 "</v8:Type>",
                 "</v8:Type>\n"
@@ -101,7 +113,7 @@ def mutate(text, case):
     if case in ("input-order", "order-control"):
         readonly = "\t\t\t\t\t<ReadOnly>true</ReadOnly>"
         properties = [COLUMN_TITLE, readonly]
-        if case == "order-control":
+        if case == "order-control" or canonical:
             properties.reverse()
         column = TABLE_COLUMN.format(properties="\n".join(properties))
         text = replace_one(text, "\t\t</Table>", column + "\n\t\t</Table>")
@@ -121,23 +133,27 @@ def run(tool, *args):
     return result.returncode
 
 
-def donor_bytes():
-    manifest = json.loads((DONOR / "manifest.json").read_text(encoding="utf-8"))
-    encoded = DONOR / manifest["configuration_cf"]["path"]
+def checked_archive(directory, metadata):
+    encoded = directory / metadata["path"]
     data = base64.b64decode(encoded.read_bytes())
-    if hashlib.sha256(data).hexdigest() != manifest["configuration_cf"]["decoded_sha256"]:
-        raise ValueError("Public donor CF does not match its manifest")
+    if len(data) != metadata["decoded_size"] or hashlib.sha256(data).hexdigest() != metadata["decoded_sha256"]:
+        raise ValueError("Fixture CF does not match its manifest")
     return data
+
+
+def archive(combined):
+    if combined:
+        manifest = json.loads((RECORD / "offline-control.json").read_text(encoding="utf-8"))
+        return checked_archive(RECORD, manifest["archive"])
+    manifest = json.loads((DONOR / "manifest.json").read_text(encoding="utf-8"))
+    return checked_archive(DONOR, manifest["configuration_cf"])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ibcmd-rs", default="ibcmd-rs")
-    parser.add_argument(
-        "case",
-        choices=("control", "sparse-close", "close-with-tooltip", "implicit-title", "implicit-string",
-                 "implicit-defaults", "explicit-defaults", "input-order", "order-control"),
-    )
+    parser.add_argument("--combined", action="store_true", help="use the assembled nine-form offline control CF")
+    parser.add_argument("case", choices=CASES)
     args = parser.parse_args()
     parent = pathlib.Path(tempfile.gettempdir()).resolve(strict=True)
     before = shutil.disk_usage(parent).free
@@ -152,29 +168,34 @@ def main():
             base, source, output, check = (
                 scratch / name for name in ("base.cf", "source", "edited.cf", "readback")
             )
-            base.write_bytes(donor_bytes())
+            variant = pathlib.Path("CommonForms") / CASES[args.case] / "Ext" / "Form.xml"
+            target = variant if args.combined else FORM
+            expected_layout = COMBINED_SOURCE / variant
+            base.write_bytes(archive(args.combined))
             status = run(args.ibcmd_rs, "export", base, source, "--platform", PLATFORM)
             if status == 0 and args.case == "control":
-                native = (DONOR / "native" / FORM).read_text(encoding="utf-8-sig")
-                observed = (source / FORM).read_text(encoding="utf-8-sig")
-                print(f"Published native donor vs. ibcmd-rs export: {'equal' if native == observed else 'different'}")
+                expected = expected_layout if args.combined else DONOR / "native" / FORM
+                same = expected.read_text(encoding="utf-8-sig") == (source / target).read_text(encoding="utf-8-sig")
+                print(f"Expected control vs. ibcmd-rs export: {'equal' if same else 'different'}")
+                status = int(not same)
             elif status == 0:
-                form_path = source / FORM
-                text = form_path.read_text(encoding="utf-8-sig")
-                edited = mutate(text, args.case)
-                if edited != text:
-                    form_path.write_text(edited, encoding="utf-8-sig")
-                status = run(args.ibcmd_rs, "load", "--base", base, source, output, "--platform", PLATFORM)
-                if status:
-                    print(f"edited output exists after refusal: {output.exists()}")
+                form_path = source / target
+                edited = expected_layout.read_text(encoding="utf-8-sig")
+                if edited == form_path.read_text(encoding="utf-8-sig"):
+                    print("Source case already matches the exported control; no load needed.")
                 else:
-                    status = run(args.ibcmd_rs, "export", output, check, "--platform", PLATFORM)
-                    if status == 0:
-                        back = (check / FORM).read_text(encoding="utf-8-sig")
-                        for line in difflib.unified_diff(
-                            edited.splitlines(), back.splitlines(), "source", "readback", lineterm=""
-                        ):
-                            print(line)
+                    shutil.copyfile(expected_layout, form_path)
+                    status = run(args.ibcmd_rs, "load", "--base", base, source, output, "--platform", PLATFORM)
+                    if status:
+                        print(f"edited output exists after refusal: {output.exists()}")
+                    else:
+                        status = run(args.ibcmd_rs, "export", output, check, "--platform", PLATFORM)
+                        if status == 0:
+                            back = (check / target).read_text(encoding="utf-8-sig")
+                            for line in difflib.unified_diff(
+                                edited.splitlines(), back.splitlines(), "source", "readback", lineterm=""
+                            ):
+                                print(line)
         finally:
             size = sum(p.stat().st_size for p in scratch.rglob("*") if p.is_file())
             print(f"scratch before cleanup: {size} bytes")
