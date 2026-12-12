@@ -355,6 +355,34 @@ def sheet_variants(simple, cells, picture):
     yield "sheet-empty-range", change(body, b"<vgRows>1", b"<vgRows>3")
 
 
+def binding_controls(build):
+    """Compare unbound and bound controls with identical attribute declarations."""
+    numeric = ["<v8:Type>xs:decimal</v8:Type>", "<v8:NumberQualifiers>",
+               "\t<v8:Digits>10</v8:Digits>", "\t<v8:FractionDigits>0</v8:FractionDigits>",
+               "\t<v8:AllowedSign>Any</v8:AllowedSign>", "</v8:NumberQualifiers>"]
+    types = {
+        "TrackBarField": numeric, "ProgressBarField": numeric,
+        "CalendarField": ["<v8:Type>xs:dateTime</v8:Type>", "<v8:DateQualifiers>",
+                          "\t<v8:DateFractions>Date</v8:DateFractions>", "</v8:DateQualifiers>"],
+        "TextDocumentField": ['<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/txtedt">d5p1:TextDocument</v8:Type>'],
+        "PeriodField": ["<v8:Type>v8:StandardPeriod</v8:Type>"],
+    }
+    path = "CommonForms/CovProbe/Ext/Form.xml"
+    for element, lines in types.items():
+        tree = form_probe(build, element)
+        attribute = "\r\n".join([
+            "<Attributes>", '\t\t<Attribute name="FieldValue" id="1">', "\t\t\t<Type>",
+            *("\t\t\t\t" + line for line in lines),
+            "\t\t\t</Type>", "\t\t</Attribute>", "\t</Attributes>"])
+        control = tree[path].replace(b"<Attributes/>", attribute.encode())
+        yield "attribute-" + element, {**tree, path: control}
+        bound = control.replace(b"\t\t\t<ContextMenu", b"\t\t\t<DataPath>FieldValue</DataPath>\r\n\t\t\t<ContextMenu", 1)
+        yield "binding-" + element, {**tree, path: bound}
+    for marking in ("TopLeft", "DontShow", "BothSides"):
+        yield "marking-" + marking, form_probe(build, "TrackBarField", "MarkingAppearance", marking)
+    yield "track-owner", form_probe(build, "TrackBarField")
+
+
 def extension_controls(build, candidates=None, series=3):
     """Try owned objects in a clean-room extension, with a separate base source."""
     seed = ROOT / build / "extensions/restructuring/input/baseline"

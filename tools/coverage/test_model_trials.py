@@ -5,6 +5,19 @@ import model_trials as trials
 
 
 class ModelTrials(unittest.TestCase):
+    def test_binding_changes_only_the_data_path(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            trees = dict(trials.binding_controls(build))
+            self.assertEqual(len(trees), 14)
+            path = "CommonForms/CovProbe/Ext/Form.xml"
+            for name, tree in trees.items():
+                if not name.startswith("binding-"):
+                    continue
+                form = ET.fromstring(tree[path])
+                self.assertEqual(form.find(".//{*}Attribute").get("name"), form.findtext(".//{*}DataPath"))
+                original = trees[name.replace("binding-", "attribute-")]
+                self.assertEqual(tree[path].replace(b"\t\t\t<DataPath>FieldValue</DataPath>\r\n", b""), original[path])
+
     def test_button_order_and_check_box_default(self):
         for build in ("8.3.27.2214", "8.5.1.1150"):
             path = "CommonForms/CovProbe/Ext/Form.xml"

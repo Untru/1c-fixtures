@@ -23,6 +23,9 @@ fixture trees. No generated tree is a platform witness.
   consumer and yields independent probes for cell formatting, first-use
   order of column and row formats, a named drawing and a run of empty rows.
   Each replacement requires the matching structure in its input.
+- `binding_controls` adds numeric, date, period and text document attributes to
+  small forms. A separate variant adds only the data path. Three track bar
+  marking cases share an empty control. Resource trials use series 1.8.0.x.
 
 Use `python -B -m unittest discover -s tools/coverage -p test_model_trials.py`.
 See the consumer repository's `docs/extension-coverage.md` for trial commands.
