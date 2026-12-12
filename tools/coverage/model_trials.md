@@ -46,7 +46,7 @@ python -B tools/coverage/trial_catalog.py --platform 8.3.27.2214 --group resourc
 ```
 
 Use 8.5.1.1150 for the other profile. Omit `--extension` for a configuration.
-Groups are regular, typed, forms, assets, probes and resources. Repeat `--set`
+Groups are regular, typed, forms, assets, probes, resources and layout. Repeat `--set`
 for distinct scalar keys from [the model](trial_inputs/NOTICE.md).
 `source` holds the selected XML tree. An edited case includes its unchanged
 `control`, its owner-only `prerequisite` when applicable, and the `base`
