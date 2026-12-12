@@ -20,7 +20,7 @@ fixture trees. No generated tree is a platform witness.
 - `splice` changes a specific scalar position by preorder without reserializing
   untouched namespaces. The consumer chooses values and runs the compiler.
 - `sheet_variants` consumes three public spreadsheet templates from the
-  consumer and yields independent probes for cell formatting, first-use
+  local trial inputs and yields independent probes for cell formatting, first-use
   order of column and row formats, a named drawing and a run of empty rows.
   Each replacement requires the matching structure in its input.
 - `binding_controls` adds numeric, date, period and text document attributes to
@@ -30,3 +30,23 @@ fixture trees. No generated tree is a platform witness.
 Use `python -B -m unittest discover -s tools/coverage -p test_model_trials.py`.
 See the consumer repository's `docs/extension-coverage.md` for trial commands.
 No new dependencies, application data, native manifest changes or baselines.
+
+## Standalone XML inputs
+
+From the fixture repository root, run the following with Python 3.12 and an
+unused output directory. All files are local. No platform or database is needed.
+
+```sh
+python -B tools/coverage/trial_catalog.py --platform 8.3.27.2214 --group resources --extension --list
+python -B tools/coverage/trial_catalog.py --platform 8.3.27.2214 --group resources --extension --case picture-false --set ExtPicture.Picture.loadTransparent=true --output example
+```
+
+Use 8.5.1.1150 for the other profile. Omit `--extension` for a configuration.
+Groups are regular, typed, forms, assets, probes and resources. Repeat `--set`
+for distinct scalar keys from [the model](trial_inputs/NOTICE.md).
+`source` holds the selected XML tree. An edited case includes its unchanged
+`control`, its owner-only `prerequisite` when applicable, and the `base`
+configuration for extensions. Without edits the owner-only case is the control.
+The command refuses unknown cases, invalid values and existing output directories.
+Remove generated outputs after the comparison. A generated source can still
+be refused or normalized by a converter. Keep such outcomes in the test report.
