@@ -26,6 +26,10 @@ fixture trees. No generated tree is a platform witness.
 - `binding_controls` adds numeric, date, period and text document attributes to
   small forms. A separate variant adds only the data path. Three track bar
   marking cases share an empty control. Resource trials use series 1.8.0.x.
+- `layout` keeps an empty control for each container and checks CurrentRowUse
+  on pages and groups. In 8.5.1.1150 it also places ShowAsCard after
+  CommandName and provides an explicit RadioButtonType for Orientation.
+  New extension trials use 1.9.0.x. Other series and native inputs are unchanged.
 
 Use `python -B -m unittest discover -s tools/coverage -p test_model_trials.py`.
 See the consumer repository's `docs/extension-coverage.md` for trial commands.

@@ -6,6 +6,38 @@ from trial_model import check_inputs
 
 
 class CatalogTests(unittest.TestCase):
+    def test_layout_prerequisites_and_version(self):
+        from trial_catalog import eligible, prerequisite, trial_trees
+        path = "CommonForms/CovProbe/Ext/Form.xml"
+        for build, edition in BUILDS.items():
+            index, _ = read_domains(build)
+            for extension in (False, True):
+                trees = dict(trial_trees(build, "layout", extension))
+                self.assertEqual(len(trees), 9 if edition == "2.21" else 5)
+                for i, (key, tree) in enumerate(trees.items(), 1):
+                    if extension:
+                        self.assertIn(f"<Version>1.9.0.{i}</Version>".encode(), tree["Configuration.xml"])
+                    if key.startswith("empty-"):
+                        continue
+                    parent = prerequisite(key)
+                    self.assertIn(parent, trees)
+                    results = {key: {"status": "exact"}, parent: {"status": "different"}}
+                    self.assertFalse(eligible(key, results))
+                    prop, value = key.split("=")
+                    self.assertIn(prop, cases(tree, index, edition)[0])
+                    tag = prop.split(".")[-1]
+                    tag = tag[0].upper() + tag[1:]
+                    line = f"\t\t\t<{tag}>{value}</{tag}>\r\n".encode()
+                    self.assertEqual(tree[path].count(line), 1)
+                    self.assertEqual(tree[path].replace(line, b""), trees[parent][path])
+                if edition == "2.21":
+                    button = trees["Form.Button.showAsCard=true"][path]
+                    self.assertLess(button.index(b"<CommandName>"), button.index(b"<ShowAsCard>"))
+                    radio = trees["Form.RadioButtonField.orientation=HorizontalIfPossible"][path]
+                    self.assertIn(b"<RadioButtonType>Auto</RadioButtonType>", radio)
+                else:
+                    self.assertNotIn("empty-RadioButtonField", trees)
+
     def test_standalone_edit_and_controls(self):
         field = "ExtPicture.Picture.loadTransparent"
         for build, edition in BUILDS.items():

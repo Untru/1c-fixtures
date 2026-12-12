@@ -9,7 +9,7 @@ import shutil
 import xml.etree.ElementTree as ET
 
 from trial_model import BUILDS, INPUTS, check_inputs, observe, properties_in, read_domains
-from model_trials import (ROOT, binding_controls, controls, extension_controls, form_controls, read_tree,
+from model_trials import (ROOT, binding_controls, controls, extension_controls, form_controls, layout_controls, read_tree,
                           sheet_variants, splice, typed_controls)
 
 
@@ -229,14 +229,14 @@ def typed_with_controls(build):
             yield name, tree
 
 
-GROUPS = {"regular": 3, "typed": 4, "forms": 5, "assets": 6, "probes": 7, "resources": 8}
+GROUPS = {"regular": 3, "typed": 4, "forms": 5, "assets": 6, "probes": 7, "resources": 8, "layout": 9}
 
 
 def trial_trees(build, group, extension=False):
     check_inputs()
     index, probes = read_domains(build)
     factory = {"regular": controls, "typed": typed_with_controls, "forms": form_controls,
-               "assets": asset_controls, "resources": resource_controls,
+               "assets": asset_controls, "resources": resource_controls, "layout": layout_controls,
                "probes": lambda profile: form_candidates(profile, index, probes)}[group]
     if extension:
         yield from extension_controls(build, None if group == "regular" else factory(build), GROUPS[group])

@@ -355,6 +355,20 @@ def sheet_variants(simple, cells, picture):
     yield "sheet-empty-range", change(body, b"<vgRows>1", b"<vgRows>3")
 
 
+def layout_controls(build):
+    """Isolate container selection and 2.21 button layout from scalar discovery."""
+    cases = [("Pages", "CurrentRowUse", ("DontUse",)),
+             ("UsualGroup", "CurrentRowUse", ("Use", "DontUse"))]
+    if build == "8.5.1.1150":
+        cases.extend([("Button", "ShowAsCard", ("true",)),
+                      ("RadioButtonField", "Orientation", ("HorizontalIfPossible",))])
+    for element, prop, values in cases:
+        yield "empty-" + element, form_probe(build, element, layout=True)
+        key = "Form." + element + "." + prop[0].lower() + prop[1:]
+        for value in values:
+            yield key + "=" + value, form_probe(build, element, prop, value, layout=True)
+
+
 def binding_controls(build):
     """Compare unbound and bound controls with identical attribute declarations."""
     numeric = ["<v8:Type>xs:decimal</v8:Type>", "<v8:NumberQualifiers>",
@@ -412,7 +426,7 @@ def extension_controls(build, candidates=None, series=3):
         yield name, source
 
 
-def form_probe(build, element, prop=None, value=None):
+def form_probe(build, element, prop=None, value=None, *, layout=False):
     """Construct one unbound UI probe. The platform may require additional context."""
     for token in (element, prop or "Probe"):
         if not re.fullmatch("[A-Za-z][A-Za-z0-9_]*", token):
@@ -434,6 +448,10 @@ def form_probe(build, element, prop=None, value=None):
             and not (prop == "ThreeState" and value == "true")):
         children.append("<CheckBoxType>Auto</CheckBoxType>")
     after_command = {"CommandUniqueness", "PictureLocation", "RepresentationInContextMenu", "Shape"}
+    if layout:
+        after_command.add("ShowAsCard")
+        if element == "RadioButtonField":
+            children.append("<RadioButtonType>Auto</RadioButtonType>")
     if element == "Button" and prop in after_command:
         children.append("<CommandName>0</CommandName>")
     if prop:
