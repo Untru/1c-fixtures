@@ -11,3 +11,5 @@ coverage/*/corpus-mxl-font-merge-values/input/bodies/CovMxlMerge*Cell.xml -text 
 
 # Physical form witnesses contain native CR bytes inside wrapped Base64.
 coverage-records/table-marks-appearance/input-*.record -text -diff
+
+tools/coverage/trial_inputs/**/*.xml -text whitespace=cr-at-eol

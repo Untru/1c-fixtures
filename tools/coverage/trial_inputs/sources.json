@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/Untru/ibcmd-rs",
+  "revision": "a545748a7fa482cbd5f14f38b00d2105713e588f",
+  "files": {
+    "dcs/MainSchema.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-form-list-settings-server-state/seed/Reports/FilterProbeReport/Templates/MainSchema.xml",
+      "sha256": "a18fda8c76a551fd89d7ddbf8fcd0b947606a380459b8e8e22eaeed946c3614c"
+    },
+    "dcs/dcs-area-template.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-area-template/seed/Template.xml",
+      "sha256": "948b2b219999ef7d89beb5b1ade2e77d08db92ec1d483f771484fd3df4cc2d09"
+    },
+    "dcs/dcs-link-expressions.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-link-expressions/seed/Template.xml",
+      "sha256": "9143f9047073f2f5b00f9766922483292b6e480a997dd97b0e5b1201afdef104"
+    },
+    "dcs/dcs-link-parameter.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-link-parameter/seed/Template.xml",
+      "sha256": "381e86721884c63c9f99dcde21f1cd78cca07b4644714bf635e954b1f59fc698"
+    },
+    "dcs/dcs-output-parameters.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-output-parameters/seed/Template.xml",
+      "sha256": "99e1e00fb88e5617299898cc525ddd76d6969010a614128e0679f28f2b1bbe3e"
+    },
+    "dcs/dcs-parameter-scalar-types.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-parameter-scalar-types/seed/Template.xml",
+      "sha256": "7f4f83f5e8adcb21b0e9e848726c3da19d9cbb94996a08e69a84784fc4c9f1e0"
+    },
+    "dcs/dcs-query-union-link.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-query-union-link/seed/Template.xml",
+      "sha256": "7eacfc04d24904e3ca7e780623e7f3dde6496aa871769cd2628122c53d1d8b0b"
+    },
+    "dcs/filter.xml": {
+      "source": "tests/fixtures/native-evidence/8.3.27.2214/dcs-form-list-settings-server-state/seed/Reports/FilterProbeReport/Templates/MainSchema/Ext/Template.xml",
+      "sha256": "bfc3b612dd6140d3cb0cba5f8a0cf11e4867986a1518b13db46ada8a31901487"
+    },
+    "domains.json": {
+      "source": "crates/ibcmd-edt/vendor/morph1c/models/version_registry.jsonl",
+      "sha256": "6fa67fd261afbf083e66bd3d3afdc10f0f4244d1e7238df45463e712e14a0833"
+    },
+    "external/page_breaks/both/Template.xml": {
+      "source": "tests/fixtures/external/page_breaks/both/Template.xml",
+      "sha256": "f1727434b7eac91e02c7f5d56e0c48c7ecfe8c3a22aef3fd0bd85130ac603987"
+    },
+    "external/page_breaks/horizontal/Template.xml": {
+      "source": "tests/fixtures/external/page_breaks/horizontal/Template.xml",
+      "sha256": "5e6d50cbf71b9150f99f379b85efd609490c5ab7516e2a7a5ecd50234a1aff72"
+    },
+    "external/template_fonts/Template.xml": {
+      "source": "tests/fixtures/external/template_fonts/Template.xml",
+      "sha256": "c60afca93a9602a128a72b3466bc664ac0c42427c7bf78d86289212c07db2ca2"
+    }
+  }
+}
