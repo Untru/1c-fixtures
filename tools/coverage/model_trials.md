@@ -12,8 +12,11 @@ fixture trees. No generated tree is a platform witness.
   ten form names. Owned and common form XML bodies remain byte-identical.
 - `form_probe` builds unbound form elements. Their applicability and the
   canonical spelling of explicitly supplied defaults need separate validation.
-- `extension_controls` creates independent candidate versions in the 1.3.0.x
-  series from the 1.2.0.0 seed. It preserves the separate main source tree.
+- `extension_controls` creates independent candidate versions from the 1.2.0.0
+  seed, keeping a separate main source tree. Series 1.3.0.x covers regular
+  controls, 1.4.0.x typed inputs, 1.5.0.x form batches, 1.6.0.x template
+  bodies and 1.7.0.x individual form probes. These are independent trials,
+  not upgrades of a previously published extension.
 - `splice` changes a specific scalar position by preorder without reserializing
   untouched namespaces. The consumer chooses values and runs the compiler.
 

@@ -43,6 +43,11 @@ class ModelTrials(unittest.TestCase):
                                      ["Subsystem", "Role"])
                 self.assertFalse(any(path.startswith("Languages/") for path in tree))
             self.assertGreater(len(versions), 60)
+            sample = [("single", next(trials.typed_controls(build))[1])]
+            for series in range(4, 8):
+                name, tree = next(trials.extension_controls(build, sample, series))
+                self.assertEqual(name, "single")
+                self.assertIn(f"<Version>1.{series}.0.1</Version>".encode(), tree["Configuration.xml"])
 
     def test_form_batches_preserve_coverage(self):
         for build in ("8.3.27.2214", "8.5.1.1150"):
@@ -60,6 +65,25 @@ class ModelTrials(unittest.TestCase):
                         found.add(item)
             self.assertTrue(expected)
             self.assertEqual(found, expected)
+
+    def test_fill_value_matches_its_own_type(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            checked = set()
+            for name, tree in trials.typed_controls(build):
+                if not name.startswith("typed-"):
+                    continue
+                for key, xml in tree.items():
+                    if not key.endswith(".xml"):
+                        continue
+                    for prop in ET.fromstring(xml).iter(trials.MD + "Properties"):
+                        value = prop.find(trials.MD + "FillValue")
+                        if value is None:
+                            continue
+                        kind = value.get("{http://www.w3.org/2001/XMLSchema-instance}type")
+                        if kind and kind.startswith("xs:"):
+                            checked.add(kind)
+                            self.assertEqual(kind, prop.findtext("{*}Type/{*}Type"), (build, name, key))
+            self.assertTrue({"xs:decimal", "xs:string", "xs:dateTime"} <= checked)
 
     def test_typed_and_form_inputs(self):
         trees = dict(trials.typed_controls("8.3.27.2214"))

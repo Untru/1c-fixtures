@@ -267,12 +267,13 @@ def typed_controls(build):
         indent = match[1]
         for typ, lines in templates.items():
             block = "\r\n".join([indent + "<Type>", *(indent + line[5:] for line in lines), indent + "</Type>"])
-            text = source[:match.start()] + block + source[match.end():]
-            if typ == "decimal":
-                text = text.replace('<FillValue xsi:type="xs:string"/>', '<FillValue xsi:type="xs:decimal">0</FillValue>')
-            else:
-                text = text.replace('<FillValue xsi:type="xs:string"/>',
-                                    '<FillValue xsi:type="xs:dateTime">0001-01-01T00:00:00</FillValue>')
+            end = source.index("</Properties>", match.end())
+            tail = source[match.end():end]
+            if typ != "string":
+                default = {"decimal": "0", "dateTime": "0001-01-01T00:00:00"}[typ]
+                tail = tail.replace('<FillValue xsi:type="xs:string"/>',
+                                    f'<FillValue xsi:type="xs:{typ}">{default}</FillValue>', 1)
+            text = source[:match.start()] + block + tail + source[end:]
             yield f"typed-{name}-{typ}", {**tree, path: text.encode("utf-8-sig")}
 
 
@@ -309,19 +310,20 @@ def form_controls(build):
             yield f"{folder.parent.name}-{start:03}", subset
 
 
-def extension_controls(build):
+def extension_controls(build, candidates=None, series=3):
     """Try owned objects in a clean-room extension, with a separate base source."""
     seed = ROOT / build / "extensions/restructuring/input/baseline"
     raw = (seed / "Configuration.xml").read_bytes().decode("utf-8-sig")
     role = {path: value for path, value in read_tree(seed).items() if path.startswith("Roles/")}
     reference = ET.parse(ROOT / build / "combined/native/Configuration.xml").getroot()
     order = list(dict.fromkeys(node.tag for node in reference[0].find(MD + "ChildObjects")))
-    for i, (name, tree) in enumerate(controls(build), start=1):
-        if not name.startswith(("minimal-", "child-")) or name == "minimal-Role":
+    for i, (name, tree) in enumerate(controls(build) if candidates is None else candidates, start=1):
+        if candidates is None and (not name.startswith(("minimal-", "child-")) or name == "minimal-Role"):
             continue
-        if name.split("-")[1] == "Catalog":
-            tree = {key.replace("CovTemplate", "Cov_Probe"):
-                    data.replace(b"CovTemplate", b"Cov_Probe") for key, data in tree.items()}
+        if "Catalogs/CovTemplate.xml" in tree:
+            tree = {key.replace("Catalogs/CovTemplate", "Catalogs/Cov_Probe"):
+                    data.replace(b"CovTemplate", b"Cov_Probe") if key.endswith(".xml") else data
+                    for key, data in tree.items()}
         incoming = ET.fromstring(tree["Configuration.xml"])[0].find(MD + "ChildObjects")
         nodes = [(node.tag, node.text) for node in incoming if node.tag != MD + "Language"]
         nodes.append((MD + "Role", "ОсновнаяРоль"))
@@ -329,7 +331,7 @@ def extension_controls(build):
                           ((key.removeprefix(MD), value) for key, value in
                            sorted(nodes, key=lambda n: order.index(n[0])))) + "\r\n\t\t"
         extension = re.sub(r"<ChildObjects>.*?</ChildObjects>", "<ChildObjects>" + members + "</ChildObjects>", raw, flags=re.S)
-        extension = extension.replace("<Version>1.2.0.0</Version>", f"<Version>1.3.0.{i}</Version>")
+        extension = extension.replace("<Version>1.2.0.0</Version>", f"<Version>1.{series}.0.{i}</Version>")
         source = {key: value for key, value in tree.items() if not key.startswith("Languages/")}
         source.update(role)
         source["Configuration.xml"] = extension.encode("utf-8-sig")
