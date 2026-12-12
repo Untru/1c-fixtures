@@ -6,6 +6,33 @@ from trial_model import check_inputs
 
 
 class CatalogTests(unittest.TestCase):
+    def test_button_order_keeps_the_original_probes(self):
+        from trial_catalog import prerequisite, trial_trees
+        path = "CommonForms/CovProbe/Ext/Form.xml"
+        command = b"\t\t\t<CommandName>0</CommandName>\r\n"
+        for build, edition in BUILDS.items():
+            index, _ = read_domains(build)
+            for extension in (False, True):
+                trees = dict(trial_trees(build, "buttons", extension))
+                self.assertEqual(len(trees), 13 if edition == "2.21" else 12)
+                self.assertEqual("Form.Button.showAsCard=true" in trees, edition == "2.21")
+                probes = dict(trial_trees(build, "probes", extension))
+                for i, (name, tree) in enumerate(trees.items(), 1):
+                    if extension:
+                        self.assertIn(f"<Version>1.14.0.{i}</Version>".encode(), tree["Configuration.xml"])
+                    if name == "empty-Button":
+                        self.assertEqual(tree[path], probes[name][path])
+                        continue
+                    self.assertEqual(prerequisite(name), "empty-Button")
+                    prop, value = name.split("=")
+                    self.assertIn(prop, cases(tree, index, edition)[0])
+                    tag = prop.split(".")[-1]
+                    tag = tag[0].upper() + tag[1:]
+                    line = f"\t\t\t<{tag}>{value}</{tag}>\r\n".encode()
+                    self.assertEqual(tree[path].count(command + line), 1)
+                    self.assertEqual(tree[path].replace(line, b""), trees["empty-Button"][path])
+                    self.assertEqual(tree[path].replace(command + line, line + command), probes[name][path])
+
     def test_layout_prerequisites_and_version(self):
         from trial_catalog import eligible, prerequisite, trial_trees
         path = "CommonForms/CovProbe/Ext/Form.xml"

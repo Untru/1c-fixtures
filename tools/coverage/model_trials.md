@@ -30,6 +30,11 @@ fixture trees. No generated tree is a platform witness.
   on pages and groups. In 8.5.1.1150 it also places ShowAsCard after
   CommandName and provides an explicit RadioButtonType for Orientation.
   New extension trials use 1.9.0.x. Other series and native inputs are unchanged.
+- `buttons` retains an empty button and places CommandName before each
+  ShapeRepresentation or ToolTipRepresentation value. The 2.21 profile
+  also includes ShowAsCard. Each generated candidate uses one property.
+  Version series 1.14.0.x is independent of the original 1.7.1.x probes.
+  Compare the same case in both groups to isolate XML order.
 
 Use `python -B -m unittest discover -s tools/coverage -p test_model_trials.py`.
 See the consumer repository's `docs/extension-coverage.md` for trial commands.
@@ -46,7 +51,7 @@ python -B tools/coverage/trial_catalog.py --platform 8.3.27.2214 --group resourc
 ```
 
 Use 8.5.1.1150 for the other profile. Omit `--extension` for a configuration.
-Groups are regular, typed, forms, assets, probes, resources and layout. Repeat `--set`
+Groups are regular, typed, forms, assets, probes, resources, layout and buttons. Repeat `--set`
 for distinct scalar keys from [the model](trial_inputs/NOTICE.md).
 `source` holds the selected XML tree. An edited case includes its unchanged
 `control`, its owner-only `prerequisite` when applicable, and the `base`

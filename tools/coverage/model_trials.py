@@ -369,6 +369,20 @@ def layout_controls(build):
             yield key + "=" + value, form_probe(build, element, prop, value, layout=True)
 
 
+def button_controls(build):
+    """Keep the command before the measured display properties on a single button."""
+    yield "empty-Button", form_probe(build, "Button", layout=True)
+    properties = [("ShapeRepresentation", ("Always", "None", "WhenActive")),
+                  ("ToolTipRepresentation", ("Balloon", "Button", "None", "ShowAuto", "ShowBottom",
+                                             "ShowLeft", "ShowRight", "ShowTop"))]
+    if build == "8.5.1.1150":
+        properties.append(("ShowAsCard", ("true",)))
+    for prop, values in properties:
+        key = "Form.Button." + prop[0].lower() + prop[1:]
+        for value in values:
+            yield key + "=" + value, form_probe(build, "Button", prop, value, layout=True)
+
+
 def binding_controls(build):
     """Compare unbound and bound controls with identical attribute declarations."""
     numeric = ["<v8:Type>xs:decimal</v8:Type>", "<v8:NumberQualifiers>",
@@ -449,7 +463,7 @@ def form_probe(build, element, prop=None, value=None, *, layout=False):
         children.append("<CheckBoxType>Auto</CheckBoxType>")
     after_command = {"CommandUniqueness", "PictureLocation", "RepresentationInContextMenu", "Shape"}
     if layout:
-        after_command.add("ShowAsCard")
+        after_command.update({"ShapeRepresentation", "ShowAsCard", "ToolTipRepresentation"})
         if element == "RadioButtonField":
             children.append("<RadioButtonType>Auto</RadioButtonType>")
     if element == "Button" and prop in after_command:
