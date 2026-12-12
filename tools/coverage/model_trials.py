@@ -310,6 +310,51 @@ def form_controls(build):
             yield f"{folder.parent.name}-{start:03}", subset
 
 
+def sheet_variants(simple, cells, picture):
+    """Vary one spreadsheet structure per input, keeping existing XML bytes."""
+    def lines(level, *parts):
+        return "".join("\t" * level + part + "\r\n" for part in parts).encode()
+
+    def change(xml, old, new):
+        if old not in xml:
+            raise ValueError(f"spreadsheet anchor missing: {old!r}")
+        return xml.replace(old, new, 1)
+
+    formatting = lines(2, "<topBorder>0</topBorder>", "<rightBorder>0</rightBorder>",
+                       "<verticalAlignment>Center</verticalAlignment>", "<textPlacement>Wrap</textPlacement>",
+                       "<fillType>Parameter</fillType>", "<bySelectedColumns>false</bySelectedColumns>",
+                       "<indent>1</indent>", "<autoIndent>0</autoIndent>", "<mask/>")
+    body = change(cells, lines(2, "<border>0</border>", "<fillType>Parameter</fillType>"), formatting)
+    yield "sheet-format", change(body, b"</parameter>", b"</parameter>\r\n\t\t\t\t\t<detailParameter>Probe</detailParameter>")
+
+    # Column and row formats precede the cell formats in first-use order.
+    columns = lines(2, "<columnsItem>", "\t<index>0</index>", "\t<column>",
+                    "\t\t<formatIndex>1</formatIndex>", "\t</column>", "</columnsItem>")
+    width = lines(1, "<format>", "\t<width>20</width>", "</format>")
+    height = lines(1, "<format>", "\t<height>66</height>", "</format>")
+    body = change(cells, b"\t</columns>", columns + b"\t</columns>")
+    body = change(body, b"\t\t<row>", b"\t\t<row>\r\n\t\t\t<formatIndex>2</formatIndex>")
+    body = change(body, width, b"")
+    body = change(body, b"\t<format>", width + height + b"\t<format>")
+    body = change(body, b"<defaultFormatIndex>4", b"<defaultFormatIndex>1")
+    for value in (3, 2, 1):
+        body = change(body, f"<f>{value}</f>".encode(), f"<f>{value + 2}</f>".encode())
+    yield "sheet-formats-by-position", body
+
+    item = lines(1, '<namedItem xsi:type="NamedItemDrawing">', "\t<name>Probe</name>",
+                 "\t<drawingID>1</drawingID>", "</namedItem>")
+    yield "sheet-named-picture", change(picture, b"\t<font faceName=", item + b"\t<font faceName=")
+
+    merge = lines(1, "<merge>", "\t<r>0</r>", "\t<c>0</c>", "\t<w>1</w>", "</merge>")
+    body = change(simple, merge, b"")
+    body = change(body, b"\t\t\t\t<c>", b"\t\t\t\t<i>1</i>\r\n\t\t\t\t<c>")
+    blank = lines(1, "<rowsItem>", "\t<index>1</index>", "\t<indexTo>2</indexTo>",
+                  "\t<row>", "\t\t<empty>true</empty>", "\t</row>", "</rowsItem>")
+    body = change(body, b"\t<templateMode>", blank + b"\t<templateMode>")
+    body = change(body, b"<height>1", b"<height>3")
+    yield "sheet-empty-range", change(body, b"<vgRows>1", b"<vgRows>3")
+
+
 def extension_controls(build, candidates=None, series=3):
     """Try owned objects in a clean-room extension, with a separate base source."""
     seed = ROOT / build / "extensions/restructuring/input/baseline"

@@ -5,6 +5,10 @@ import model_trials as trials
 
 
 class ModelTrials(unittest.TestCase):
+    def test_sheet_variants_refuse_missing_structure(self):
+        with self.assertRaisesRegex(ValueError, "spreadsheet anchor missing"):
+            next(trials.sheet_variants(b"", b"<document/>", b""))
+
     def test_byte_splice_is_scoped(self):
         raw = b'\xef\xbb\xbf<x xmlns="urn:x">\r\n<a>Off</a><a>Off</a><a/>\r\n</x>'
         result = trials.splice(raw, {2: "On", 3: "A&B"})

@@ -19,6 +19,10 @@ fixture trees. No generated tree is a platform witness.
   not upgrades of a previously published extension.
 - `splice` changes a specific scalar position by preorder without reserializing
   untouched namespaces. The consumer chooses values and runs the compiler.
+- `sheet_variants` consumes three public spreadsheet templates from the
+  consumer and yields independent probes for cell formatting, first-use
+  order of column and row formats, a named drawing and a run of empty rows.
+  Each replacement requires the matching structure in its input.
 
 Use `python -B -m unittest discover -s tools/coverage -p test_model_trials.py`.
 See the consumer repository's `docs/extension-coverage.md` for trial commands.
