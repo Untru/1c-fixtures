@@ -15,7 +15,7 @@ fixture trees. No generated tree is a platform witness.
 - `extension_controls` creates independent candidate versions from the 1.2.0.0
   seed, keeping a separate main source tree. Series 1.3.0.x covers regular
   controls, 1.4.0.x typed inputs, 1.5.0.x form batches, 1.6.0.x template
-  bodies and 1.7.0.x individual form probes. These are independent trials,
+  bodies and 1.7.1.x individual form probes (previously 1.7.0.x). These are independent trials,
   not upgrades of a previously published extension.
 - `splice` changes a specific scalar position by preorder without reserializing
   untouched namespaces. The consumer chooses values and runs the compiler.

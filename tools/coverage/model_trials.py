@@ -376,7 +376,8 @@ def extension_controls(build, candidates=None, series=3):
                           ((key.removeprefix(MD), value) for key, value in
                            sorted(nodes, key=lambda n: order.index(n[0])))) + "\r\n\t\t"
         extension = re.sub(r"<ChildObjects>.*?</ChildObjects>", "<ChildObjects>" + members + "</ChildObjects>", raw, flags=re.S)
-        extension = extension.replace("<Version>1.2.0.0</Version>", f"<Version>1.{series}.0.{i}</Version>")
+        revision = 1 if series == 7 else 0
+        extension = extension.replace("<Version>1.2.0.0</Version>", f"<Version>1.{series}.{revision}.{i}</Version>")
         source = {key: value for key, value in tree.items() if not key.startswith("Languages/")}
         source.update(role)
         source["Configuration.xml"] = extension.encode("utf-8-sig")
@@ -401,11 +402,15 @@ def form_probe(build, element, prop=None, value=None):
     children = []
     if element == "Button":
         children.append("<Type>UsualButton</Type>")
-    if element == "CheckBoxField" and prop != "CheckBoxType":
+    if (element == "CheckBoxField" and prop != "CheckBoxType" and build == "8.3.27.2214"
+            and not (prop == "ThreeState" and value == "true")):
         children.append("<CheckBoxType>Auto</CheckBoxType>")
+    after_command = {"CommandUniqueness", "PictureLocation", "RepresentationInContextMenu", "Shape"}
+    if element == "Button" and prop in after_command:
+        children.append("<CommandName>0</CommandName>")
     if prop:
         children.append(f"<{prop}>{escape(value)}</{prop}>")
-    if element == "Button":
+    if element == "Button" and prop not in after_command:
         children.append("<CommandName>0</CommandName>")
     if element.endswith(("Field", "Decoration")) or element == "Table":
         children.append('<ContextMenu name="ProbeКонтекстноеМеню" id="2"/>')

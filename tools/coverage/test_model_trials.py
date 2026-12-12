@@ -5,6 +5,16 @@ import model_trials as trials
 
 
 class ModelTrials(unittest.TestCase):
+    def test_button_order_and_check_box_default(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            path = "CommonForms/CovProbe/Ext/Form.xml"
+            button = trials.form_probe(build, "Button", "Shape", "Oval")[path]
+            self.assertLess(button.index(b"<CommandName>"), button.index(b"<Shape>"))
+            check = trials.form_probe(build, "CheckBoxField")[path]
+            self.assertEqual(b"<CheckBoxType>Auto" in check, build == "8.3.27.2214")
+            three = trials.form_probe(build, "CheckBoxField", "ThreeState", "true")[path]
+            self.assertNotIn(b"<CheckBoxType>", three)
+
     def test_sheet_variants_refuse_missing_structure(self):
         with self.assertRaisesRegex(ValueError, "spreadsheet anchor missing"):
             next(trials.sheet_variants(b"", b"<document/>", b""))
@@ -51,7 +61,8 @@ class ModelTrials(unittest.TestCase):
             for series in range(4, 8):
                 name, tree = next(trials.extension_controls(build, sample, series))
                 self.assertEqual(name, "single")
-                self.assertIn(f"<Version>1.{series}.0.1</Version>".encode(), tree["Configuration.xml"])
+                expected = "1.7.1.1" if series == 7 else f"1.{series}.0.1"
+                self.assertIn(f"<Version>{expected}</Version>".encode(), tree["Configuration.xml"])
 
     def test_form_batches_preserve_coverage(self):
         for build in ("8.3.27.2214", "8.5.1.1150"):
