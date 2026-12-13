@@ -35,6 +35,13 @@ fixture trees. No generated tree is a platform witness.
   also includes ShowAsCard. Each generated candidate uses one property.
   Version series 1.14.0.x is independent of the original 1.7.1.x probes.
   Compare the same case in both groups to isolate XML order.
+- `profiles` generates a separate 1.16.0.x extension series from 1.2.0.0.
+  It takes the spreadsheet declaration from the target profile. The same
+  title fonts have numeric references in 2.20 and style names in 2.21.
+  Both page break inputs retain their rows and positions. A nested role
+  reverses its default together with three explicit grants. Each period
+  filter is paired with the same independent register and period with its
+  filter off. The original cross-version and single-edit inputs stay available.
 
 Use `python -B -m unittest discover -s tools/coverage -p test_model_trials.py`.
 See the consumer repository's `docs/extension-coverage.md` for trial commands.
@@ -51,7 +58,7 @@ python -B tools/coverage/trial_catalog.py --platform 8.3.27.2214 --group resourc
 ```
 
 Use 8.5.1.1150 for the other profile. Omit `--extension` for a configuration.
-Groups are regular, typed, forms, assets, probes, resources, layout and buttons. Repeat `--set`
+Groups are regular, typed, forms, assets, probes, resources, layout, buttons and profiles. Repeat `--set`
 for distinct scalar keys from [the model](trial_inputs/NOTICE.md).
 `source` holds the selected XML tree. An edited case includes its unchanged
 `control`, its owner-only `prerequisite` when applicable, and the `base`

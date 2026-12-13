@@ -148,6 +148,47 @@ def asset_controls(build):
                             folder + "/Ext/Template.xml": schema}
 
 
+def profile_controls(build):
+    """Keep a valid owner context for page breaks, fonts, grants and period filters."""
+    templates = read_tree(ROOT / build / "corpus-template-bodies/native")
+    yield "template-bodies", templates
+    sheet = "CommonTemplates/CovBodyTemplate/Ext/Template.xml"
+    header = re.compile(rb"<document [^>]+>")
+    declaration = header.search(templates[sheet])[0]
+    for label, folder in (("fonts", "template_fonts"), ("both", "page_breaks/both"),
+                          ("horizontal", "page_breaks/horizontal")):
+        raw = (INPUTS / "external" / folder / "Template.xml").read_bytes()
+        xml, count = header.subn(declaration, raw)
+        if count != 1:
+            raise ValueError("expected one spreadsheet document")
+        if label == "fonts" and BUILDS[build] == "2.21":
+            for code, style in ((b"-59", b"TitleLevel2"), (b"-51", b"TitleLevel4")):
+                ref = b'<font ref="' + code + b'"'
+                if xml.count(ref) != 1:
+                    raise ValueError("expected one numeric title font")
+                xml = xml.replace(ref, b'<font ref="style:' + style + b'"')
+        yield "sheet-profile-" + label, {**templates, sheet: xml}
+
+    role = read_tree(ROOT / build / "corpus-nested-subsystem-rights/native")
+    yield "role-owner", role
+    # Rights equal to the role default disappear from the XML projection.
+    path = "Roles/CovNestedSubsystemRights/Ext/Rights.xml"
+    rights = role[path]
+    if rights.count(b"<setForNewObjects>false</setForNewObjects>") != 1 or rights.count(b"<value>true</value>") != 3:
+        raise ValueError("unexpected nested subsystem grants")
+    reversed_role = edited(role, ["Rights.Rights.setForNewObjects=true"], build)
+    reversed_role[path] = reversed_role[path].replace(b"<value>true</value>", b"<value>false</value>")
+    yield "role-reversed", reversed_role
+
+    register = next(tree for name, tree in controls(build) if name == "minimal-InformationRegister")
+    yield "register-owner", register
+    for period in ("Year", "Quarter", "Month", "Day", "Second"):
+        selection = "InformationRegister.InformationRegister.informationRegisterPeriodicity=" + period
+        control = edited(register, [selection], build)
+        yield "register-" + period, control
+        yield "filter-" + period, edited(control, ["InformationRegister.InformationRegister.mainFilterOnPeriod=true"], build)
+
+
 def resource_controls(build):
     """Small external XML descriptors and their unmodified owners."""
     minimal = {name: tree for name, tree in controls(build)
@@ -200,6 +241,10 @@ def prerequisite(name):
         return "track-owner"
     if name.startswith(("command-", "style-", "picture-")) and not name.endswith("-owner"):
         return name.split("-", 1)[0] + "-owner"
+    if name == "role-reversed":
+        return "role-owner"
+    if name.startswith("filter-"):
+        return name.replace("filter-", "register-", 1)
     if name == "report-schema":
         return "report-control"
     if name.startswith("Form."):
@@ -230,7 +275,7 @@ def typed_with_controls(build):
 
 
 GROUPS = {"regular": 3, "typed": 4, "forms": 5, "assets": 6, "probes": 7, "resources": 8, "layout": 9,
-          "buttons": 14}
+          "buttons": 14, "profiles": 16}
 
 
 def trial_trees(build, group, extension=False):
@@ -238,7 +283,8 @@ def trial_trees(build, group, extension=False):
     index, probes = read_domains(build)
     factory = {"regular": controls, "typed": typed_with_controls, "forms": form_controls,
                "assets": asset_controls, "resources": resource_controls, "layout": layout_controls,
-               "buttons": button_controls, "probes": lambda profile: form_candidates(profile, index, probes)}[group]
+               "buttons": button_controls, "profiles": profile_controls,
+               "probes": lambda profile: form_candidates(profile, index, probes)}[group]
     if extension:
         yield from extension_controls(build, None if group == "regular" else factory(build), GROUPS[group])
     else:

@@ -65,6 +65,51 @@ class CatalogTests(unittest.TestCase):
                 else:
                     self.assertNotIn("empty-RadioButtonField", trees)
 
+    def test_profile_inputs_pair_control_and_valid_changes(self):
+        import hashlib
+        from trial_catalog import prerequisite, trial_trees
+        # Whole public files in tests/fixtures/external/{,v85_extension/}template_fonts
+        # of ibcmd-rs. These hashes check generator inputs, before any conversion.
+        fonts = {
+            "2.20": "c60afca93a9602a128a72b3466bc664ac0c42427c7bf78d86289212c07db2ca2",
+            "2.21": "96206b5a9cab350bd5bb6b2e790ed4143de4d663b4fbc67019e33d239fb5b796",
+        }
+        sheet = "CommonTemplates/CovBodyTemplate/Ext/Template.xml"
+        register = "InformationRegisters/CovTemplate.xml"
+        rights = "Roles/CovNestedSubsystemRights/Ext/Rights.xml"
+        for build, edition in BUILDS.items():
+            for extension in (False, True):
+                trees = dict(trial_trees(build, "profiles", extension))
+                self.assertEqual(len(trees), 17)
+                for i, (name, tree) in enumerate(trees.items(), 1):
+                    if extension:
+                        self.assertIn(f"<Version>1.16.0.{i}</Version>".encode(), tree["Configuration.xml"])
+                    parent = prerequisite(name)
+                    if parent:
+                        self.assertIn(parent, trees)
+                self.assertEqual(hashlib.sha256(trees["sheet-profile-fonts"][sheet]).hexdigest(), fonts[edition])
+                for name, horizontal, vertical in (("both", 1, 2), ("horizontal", 2, 0)):
+                    key = "sheet-profile-" + name
+                    self.assertEqual(prerequisite(key), "template-bodies")
+                    xml = trees[key][sheet]
+                    self.assertEqual(b"xmlns:pal=" in xml, edition == "2.21")
+                    self.assertEqual(xml.count(b"<horizontalPageBreak>"), horizontal)
+                    self.assertEqual(xml.count(b"<verticalPageBreak>"), vertical)
+                self.assertEqual(prerequisite("role-reversed"), "role-owner")
+                self.assertEqual(trees["role-owner"][rights].count(b"<value>true</value>"), 3)
+                inverted = trees["role-reversed"][rights]
+                self.assertIn(b"<setForNewObjects>true</setForNewObjects>", inverted)
+                self.assertEqual(inverted.count(b"<value>false</value>"), 3)
+                for period in ("Year", "Quarter", "Month", "Day", "Second"):
+                    key = "filter-" + period
+                    parent = prerequisite(key)
+                    self.assertEqual(parent, "register-" + period)
+                    xml = trees[key][register]
+                    self.assertIn(f"<InformationRegisterPeriodicity>{period}</InformationRegisterPeriodicity>".encode(), xml)
+                    self.assertIn(b"<MainFilterOnPeriod>true</MainFilterOnPeriod>", xml)
+                    self.assertEqual(xml.replace(b"<MainFilterOnPeriod>true", b"<MainFilterOnPeriod>false"),
+                                     trees[parent][register])
+
     def test_standalone_edit_and_controls(self):
         field = "ExtPicture.Picture.loadTransparent"
         for build, edition in BUILDS.items():
