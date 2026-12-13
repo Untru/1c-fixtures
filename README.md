@@ -30,3 +30,5 @@ python tools/coverage/combine.py --help
 Прикладные конфигурации и их данные в корпус не включены. Исходные материалы
 извлечены из ibcmd-rs, происхождение и сохранность отражены в `provenance/`.
 Лицензия собственного кода и самостоятельно созданных примеров — MIT.
+
+[Standalone lightweight XML trials](tools/coverage/model_trials.md#standalone-xml-inputs) cover configuration and extension inputs for 8.3.27.2214 and 8.5.1.1150.
