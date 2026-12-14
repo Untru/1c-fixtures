@@ -252,6 +252,7 @@ def form_cases():
         line = """<mxl:line width="1" gap="false">
             <v8ui:style xsi:type="v8ui:SpreadsheetDocumentCellLineType">Solid</v8ui:style>
         </mxl:line>""" if variant else ""
+        border = "<mxl:border>0</mxl:border>" if variant else ""
         attr = f"""<Attributes><Attribute name="Sheet" id="1">
         <Type><v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type></Type>
         <Settings xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet" xsi:type="mxl:SpreadsheetDocument">
@@ -269,7 +270,7 @@ def form_cases():
         <mxl:height>1</mxl:height><mxl:vgRows>1</mxl:vgRows>{line}
         <mxl:font faceName="Arial" height="10" bold="false" italic="false" underline="false"
           strikeout="false" kind="Absolute" scale="100"/>
-        <mxl:format><mxl:font>0</mxl:font><mxl:fillType>Text</mxl:fillType></mxl:format>
+        <mxl:format><mxl:font>0</mxl:font>{border}<mxl:fillType>Text</mxl:fillType></mxl:format>
         </Settings></Attribute></Attributes>"""
         yield "1117-sheet" if variant else "control-sheet", replace(base, FORM, b"<Attributes/>", attr.encode())
 
