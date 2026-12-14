@@ -26,6 +26,14 @@ def child(tree, path, kind, snippet):
     return replace(tree, path, end, snippet.encode() + b"\n" + end)
 
 
+def typed_values(tree, path, kind):
+    # The Linux MDO declares the value namespaces once on the object.
+    tag = f"<mdclass:{kind} ".encode()
+    return replace(tree, path, tag, tag +
+                   b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+                   b'xmlns:core="http://g5.1c.ru/v8/dt/mcore" ')
+
+
 def plain_cases():
     for kind in ["Catalog", "Document", "DataProcessor", "BusinessProcess", "ChartOfCharacteristicTypes"]:
         base = read_tree(INPUTS / kind)
@@ -73,18 +81,18 @@ def plain_cases():
         else:
             for probe in (False, True):
                 if kind == "DataProcessor":
-                    fragment = '<fillValue xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="core:UndefinedValue"/>' if probe else ""
+                    fragment = '<fillValue xsi:type="core:UndefinedValue"/>' if probe else ""
                     label = "1118-fill"
                 else:
-                    parameter = """<choiceParameters xmlns:core="http://g5.1c.ru/v8/dt/mcore"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><name>Filter.Kind</name>
+                    parameter = """<choiceParameters><name>Filter.Kind</name>
       <value xsi:type="core:ReferenceValue"><value>Enum.Kind.EnumValue.Test</value></value>
     </choiceParameters>""" if probe else ""
                     fragment = f"""<attributes uuid="b1000000-0000-4000-8000-000000001201">
       <name>Flag</name><type><types>Boolean</types></type>{parameter}
     </attributes>"""
                     label = "1112-choice"
-                yield label if probe else "control-" + label, child(base, path, kind, f"""
+                source = typed_values(base, path, kind) if probe else base
+                yield label if probe else "control-" + label, child(source, path, kind, f"""
   <tabularSections uuid="a1000000-0000-4000-8000-000000001201">
     <name>Rows</name>{fragment}
   </tabularSections>""")
@@ -94,11 +102,11 @@ def plain_cases():
     # consuming a default UndefinedValue from a sparse EDT descriptor.
     base = read_tree(INPUTS / "DataProcessor")
     path, = [s for s in base if s.endswith("/CovTemplate.mdo")]
+    base = typed_values(base, path, "DataProcessor")
     yield "1118-fill-nondefault", child(base, path, "DataProcessor", """
   <tabularSections uuid="a1000000-0000-4000-8000-000000001201">
     <name>Rows</name>
-    <fillValue xmlns:core="http://g5.1c.ru/v8/dt/mcore"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="core:BooleanValue">
+    <fillValue xsi:type="core:BooleanValue">
       <value>true</value>
     </fillValue>
   </tabularSections>""")
@@ -134,8 +142,18 @@ def extension_cases():
         src[path] = tree[file + ".mdo"]
         yield ("1116-sparse" if file == "Register" else "control-" + file + "-adopted"), src
         if kind == "CommonModule":
-            yield "1121-no-base", replace(src, path,
+            implicit = replace(src, path,
                 b' extendedConfigurationObject="22222222-2222-4222-8222-222222222222"', b'')
+            yield "1121-no-base", implicit
+            implicit = replace(implicit, path,
+                b"<extendedConfigurationObject>Checked</extendedConfigurationObject>",
+                b"<synonym>Extended</synonym><global>Checked</global><clientManagedApplication>Checked</clientManagedApplication>")
+            implicit = replace(implicit, path, b"<objectBelonging>",
+                b"<synonym><key>ru</key><value>Probe</value></synonym><objectBelonging>")
+            implicit = replace(implicit, path, b"</extension>",
+                b"<serverCall>Checked</serverCall><returnValuesReuse>Checked</returnValuesReuse></extension>")
+            yield "1121-implicit", replace(implicit, path, b"</mdclass:CommonModule>",
+                b"<returnValuesReuse>DuringSession</returnValuesReuse></mdclass:CommonModule>")
         elif kind == "Catalog":
             checked = replace(src, path, b"<predefined>Extended", b"<predefined>Checked")
             member = b"<name>ProbeMember</name>"
