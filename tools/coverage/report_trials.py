@@ -247,6 +247,10 @@ def form_cases(build=BUILD):
     yield "control-1117-bound-tree", bound_columns(build, tree=True)
     yield "control-1110-member", bound_columns(build, "Owner")
     yield "1110-alias", bound_columns(build, "EditorOwner")
+    nested = bound_columns(build, "EditorOwner")
+    nested = replace(nested, FORM, b'<Table name="Probe"',
+                     b'<UsualGroup name="Panel" id="30"><ChildItems><Table name="Probe"')
+    yield "1110-group", replace(nested, FORM, b"</Table>", b"</Table></ChildItems></UsualGroup>")
     yield "1110-foreign", bound_columns(build, "Unrelated")
     for label, element, path in [
         ("1110-input", "InputField", "Rows.RowsNumber"),
