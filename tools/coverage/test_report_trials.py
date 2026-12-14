@@ -27,6 +27,9 @@ class ReportInputs(unittest.TestCase):
         self.assertEqual(sum(x.count(b"e7000000-0022-4000-8000-000000000100")
                              for x in duplicate.values()), 2)
         self.assertIn(b'version="2.17"', pairs["1065-217"][1]["Configuration.xml"])
+        probe = pairs["1122-no-purpose"][1]["Configuration.xml"]
+        self.assertIn(b"<ObjectBelonging>Adopted", probe)
+        self.assertNotIn(b"ConfigurationExtensionPurpose", probe)
         register = trials.register_base()["InformationRegisters/ProbeSparseHistory.xml"]
         sparse = (trials.INPUTS / "extension/Register.mdo").read_bytes()
         for uid in re.findall(b'extendedConfigurationObject="([^"]+)"', sparse):

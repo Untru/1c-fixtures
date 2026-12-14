@@ -201,6 +201,10 @@ def context_cases():
     ext = read_tree(DONOR / "extensions/basic/native/CovTemplate")
     yield "control-context", owners(), ext
     yield "1119-duplicate", owners(True), ext
+    yield "1122-no-purpose", owners(), replace(
+        ext, "Configuration.xml",
+        b"<ConfigurationExtensionPurpose>AddOn</ConfigurationExtensionPurpose>", b"",
+    )
     yield "1122-ordinary", owners(), read_tree(DONOR / "externaldatasources/native")
     yield "1065-217", owners(), {
         k: v.replace(b'version="2.20"', b'version="2.17"') for k, v in ext.items()
