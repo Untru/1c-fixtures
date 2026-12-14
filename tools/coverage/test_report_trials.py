@@ -8,7 +8,8 @@ import report_trials as trials
 class ReportInputs(unittest.TestCase):
     def test_generated_documents_are_well_formed(self):
         seen = set()
-        for generate in (trials.plain_cases, trials.extension_cases, trials.form_cases, trials.sources):
+        for generate in (trials.plain_cases, trials.extension_cases, trials.implicit_adoption_cases,
+                         trials.form_cases, trials.sources):
             for label, tree in generate():
                 self.assertNotIn(label, seen)
                 seen.add(label)
@@ -16,6 +17,36 @@ class ReportInputs(unittest.TestCase):
                     if name.endswith((".xml", ".mdo", ".project")):
                         with self.subTest(label=label, name=name):
                             ET.fromstring(data)
+
+    def test_implicit_adoption_only_removes_the_owner_binding(self):
+        cases = dict(trials.implicit_adoption_cases())
+        self.assertEqual(len(cases), 6)
+        binding = "extendedConfigurationObject"
+        for kind in ("Catalog", "Document", "Report"):
+            with self.subTest(kind=kind):
+                label = "1121-" + kind.lower()
+                explicit = cases[label + "-explicit"]
+                implicit = cases[label + "-implicit"]
+                path = f"src/{kind}s/Probe{kind}/Probe{kind}.mdo"
+                self.assertEqual(explicit.keys(), implicit.keys())
+                self.assertEqual([key for key in explicit if explicit[key] != implicit[key]], [path])
+                config = ET.fromstring(explicit[trials.CONFIG])
+                self.assertEqual(config.findtext(kind.lower() + "s"), f"{kind}.Probe{kind}")
+                owner = ET.fromstring(explicit[path])
+                self.assertEqual(owner.findtext("objectBelonging"), "Adopted")
+                self.assertNotEqual(owner.attrib[binding], owner.attrib["uuid"])
+                self.assertEqual(owner.findtext("extension/" + binding), "Checked")
+                other = ET.fromstring(implicit[path])
+                self.assertNotIn(binding, other.attrib)
+                self.assertIsNone(other.find("extension/" + binding))
+                if kind != "Report":
+                    field = other.find("attributes")
+                    self.assertEqual(field.findtext("name"), "Ready")
+                    self.assertEqual(field.attrib[binding], owner.find("attributes").attrib[binding])
+                    self.assertEqual(field.findtext("extension/" + binding), "Checked")
+                expected = explicit[path].replace(f' {binding}="{owner.attrib[binding]}"'.encode(), b"")
+                expected = expected.replace(f"<{binding}>Checked</{binding}>".encode(), b"", 1)
+                self.assertEqual(implicit[path], expected)
 
     def test_bound_fields_use_declared_columns_on_both_platforms(self):
         for build in ("8.3.27.2214", "8.5.1.1150"):
