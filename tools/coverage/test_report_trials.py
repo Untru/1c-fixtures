@@ -17,6 +17,20 @@ class ReportInputs(unittest.TestCase):
                         with self.subTest(label=label, name=name):
                             ET.fromstring(data)
 
+    def test_bound_fields_use_declared_columns_on_both_platforms(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            forms = dict(trials.form_cases(build))
+            for label, kind in [("control-1110-bound-table", "ValueTable"),
+                                ("control-1117-bound-tree", "ValueTree")]:
+                form = ET.fromstring(forms[label][trials.FORM])
+                attr = form.find(".//{*}Attributes/{*}Attribute")
+                self.assertEqual(attr.findtext("{*}Type/{*}Type"), "v8:" + kind)
+                self.assertEqual([c.get("name") for c in attr.findall("{*}Columns/{*}Column")],
+                                 ["Owner", "Item"])
+                fields = form.findall(".//{*}Table/{*}ChildItems/{*}InputField")
+                self.assertEqual([(f.get("name"), f.findtext("{*}DataPath")) for f in fields],
+                                 [("RowsOwner", "Rows.Owner"), ("RowsOwnerItem", "Rows.Item")])
+
     def test_siblings_and_base_references(self):
         pairs = {key: (base, src) for key, base, src in trials.context_cases()}
         control, ext = pairs["control-context"]

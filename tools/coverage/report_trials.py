@@ -213,11 +213,13 @@ def containers():
 
 
 
-def column_link_case(column):
-    base = form_probe(BUILD, "Table")
-    field = form_probe(BUILD, "InputField")[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
+def bound_columns(build, column=None, *, tree=False):
+    base = form_probe(build, "Table")
+    field = form_probe(build, "InputField")[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
     fields = []
     for name, member, first in [("EditorOwner", "Owner", 14), ("EditorItem", "Item", 17)]:
+        if column is None:
+            name = "RowsOwner" if member == "Owner" else "RowsOwnerItem"
         control = field.replace("Probe", name)
         for offset in range(3):
             control = control.replace(f'id="{offset+1}"', f'id="{first+offset}"')
@@ -225,23 +227,27 @@ def column_link_case(column):
           <xr:Link><xr:Name>Filter.Owner</xr:Name>
             <xr:DataPath xsi:type="xs:string">Items.Probe.CurrentData.{column}</xr:DataPath>
             <xr:ValueChange>DontChange</xr:ValueChange></xr:Link>
-        </ChoiceParameterLinks>""" if member == "Item" else ""
+        </ChoiceParameterLinks>""" if column is not None and member == "Item" else ""
         fields.append(control.replace("<ContextMenu ", f"<DataPath>Rows.{member}</DataPath>{link}<ContextMenu "))
     tag = b'<Table name="Probe" id="1">'
-    base = replace(base, FORM, tag, tag + b"<DataPath>Rows</DataPath>")
+    representation = b"<Representation>Tree</Representation>" if tree else b""
+    base = replace(base, FORM, tag, tag + representation + b"<DataPath>Rows</DataPath>")
     base = replace(base, FORM, b"</Table>", ("<ChildItems>" + "".join(fields) + "</ChildItems></Table>").encode())
     columns = "".join(f"""<Column name="{member}" id="{i}">
         <Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length>
         <v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>"""
         for i, member in enumerate(("Owner", "Item"), 2))
+    kind = "ValueTree" if tree else "ValueTable"
     return replace(base, FORM, b"<Attributes/>", f"""<Attributes><Attribute name="Rows" id="1">
-      <Type><v8:Type>v8:ValueTable</v8:Type></Type><Columns>{columns}</Columns></Attribute></Attributes>""".encode())
+      <Type><v8:Type>v8:{kind}</v8:Type></Type><Columns>{columns}</Columns></Attribute></Attributes>""".encode())
 
 
-def form_cases():
-    yield "control-1110-member", column_link_case("Owner")
-    yield "1110-alias", column_link_case("EditorOwner")
-    yield "1110-foreign", column_link_case("Unrelated")
+def form_cases(build=BUILD):
+    yield "control-1110-bound-table", bound_columns(build)
+    yield "control-1117-bound-tree", bound_columns(build, tree=True)
+    yield "control-1110-member", bound_columns(build, "Owner")
+    yield "1110-alias", bound_columns(build, "EditorOwner")
+    yield "1110-foreign", bound_columns(build, "Unrelated")
     for label, element, path in [
         ("1110-input", "InputField", "Rows.RowsNumber"),
         ("1117-input", "InputField", "Rows.RowsParent"),
@@ -249,14 +255,14 @@ def form_cases():
         ("1117-active", "CheckBoxField", "RecordSet.RecordSetActive"),
         ("1117-picture", "PictureField", "Object.Rows.RowsImage"),
     ]:
-        base = form_probe(BUILD, element)
+        base = form_probe(build, element)
         root = path.split(".")[0]
         attribute = f'<Attributes><Attribute name="{root}" id="1"><Type><v8:Type>v8:ValueTable</v8:Type></Type></Attribute></Attributes>'
         base = replace(base, FORM, b"<Attributes/>", attribute.encode())
         yield "control-" + label, base
         yield label, replace(base, FORM, b"<ContextMenu ", f"<DataPath>{path}</DataPath><ContextMenu ".encode())
 
-    base = form_probe(BUILD, "InputField")
+    base = form_probe(build, "InputField")
     yield "control-link", base
     yield "1110-link", replace(base, FORM, b"<ContextMenu ", b"""<ChoiceParameterLinks>
     <xr:Link><xr:Name>Filter.Owner</xr:Name>
@@ -267,7 +273,7 @@ def form_cases():
         save = "<Save><Field>Object.Period</Field></Save>" if variant else ""
         attr = f'<Attributes><Attribute name="Object" id="1"><Type><v8:Type>v8:ValueTable</v8:Type></Type>{save}</Attribute></Attributes>'
         yield "1117-save" if variant else "control-save", replace(base, FORM, b"<Attributes/>", attr.encode())
-    html = form_probe(BUILD, "HTMLDocumentField", "DataPath", "Content")
+    html = form_probe(build, "HTMLDocumentField", "DataPath", "Content")
     html = replace(html, FORM, b"<Attributes/>", b"""<Attributes><Attribute name="Content" id="1">
     <Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length>
     <v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
