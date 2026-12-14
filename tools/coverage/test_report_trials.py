@@ -40,7 +40,12 @@ class ReportInputs(unittest.TestCase):
                 if kind == "Save":
                     kind = "DataProcessor"
                 config = ET.fromstring(src["Configuration.xml"])
-                self.assertEqual(config.findtext(f".//{{*}}ChildObjects/{{*}}{kind}"), "CovTemplate")
+                owner = config.findtext(f".//{{*}}ChildObjects/{{*}}{kind}")
+                if label == "Catalog-Parent":
+                    catalog = ET.fromstring(src[f"Catalogs/{owner}.xml"])
+                    self.assertEqual(catalog.findtext(".//{*}Hierarchical"), "true")
+                else:
+                    self.assertEqual(owner, "CovTemplate")
                 for name, data in src.items():
                     if name.endswith(".xml"):
                         ET.fromstring(data)

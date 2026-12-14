@@ -257,7 +257,8 @@ def declare_owner(src, kind, name):
 
 def reference_form(build, kind, member):
     src = bound_columns(build, tree=kind == "Catalog")
-    src = add_form_owner(src, build, kind)
+    owner = "CovHierarchical_true" if member == "Parent" else "CovTemplate"
+    src = add_form_owner(src, build, kind, owner)
     if kind == "BusinessProcess":
         donor = ROOT / ("8.5.1.1150" if build == "8.5.1.1150" else "8.3.27.2342")
         task = "Tasks/CovTask.xml"
@@ -266,7 +267,7 @@ def reference_form(build, kind, member):
     xml = src[FORM].decode()
     tag = '<Column name="Owner" id="2">'
     start = xml.index(tag) + len(tag)
-    typed = f"<Type><v8:Type>cfg:{kind}Ref.CovTemplate</v8:Type></Type>"
+    typed = f"<Type><v8:Type>cfg:{kind}Ref.{owner}</v8:Type></Type>"
     xml = xml[:start] + typed + xml[xml.index("</Column>", start):]
     xml = xml.replace("Rows.Owner</DataPath>", f"Rows.Owner.{member}</DataPath>")
     src[FORM] = xml.replace('RowsOwner"', f'RowsOwner{member}"').encode()
@@ -349,6 +350,13 @@ def register_form(build, member):
     kind = "InputField" if member == "LineNumber" else "CheckBoxField"
     name = "RowsНомерСтроки" if member == "LineNumber" else "RowsАктивность"
     src = table_field(src, build, kind, name, "Rows", member, "<Representation>List</Representation>")
+    # A second editor outside the table addresses the current row through Items.
+    current = src[FORM].decode().split("<ChildItems>")[2].split("</ChildItems>")[0]
+    current = current.replace("Rows." + member, "Items.Rows.CurrentData." + member)
+    current = current.replace(name, "Current" + member)
+    for offset in range(3):
+        current = current.replace(f'id="{21+offset}"', f'id="{51+offset}"')
+    src = replace(src, FORM, b"</Table>", b"</Table>" + current.encode())
     return replace(src, FORM, b"<Attributes/>", b"""<Attributes><Attribute name="Rows" id="1">
       <Type><v8:Type>cfg:InformationRegisterRecordSet.CovTemplate</v8:Type></Type>
       </Attribute></Attributes>""")
