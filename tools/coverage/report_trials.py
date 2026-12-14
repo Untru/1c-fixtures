@@ -213,7 +213,35 @@ def containers():
 
 
 
+def column_link_case(column):
+    base = form_probe(BUILD, "Table")
+    field = form_probe(BUILD, "InputField")[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
+    fields = []
+    for name, member, first in [("EditorOwner", "Owner", 14), ("EditorItem", "Item", 17)]:
+        control = field.replace("Probe", name)
+        for offset in range(3):
+            control = control.replace(f'id="{offset+1}"', f'id="{first+offset}"')
+        link = f"""<ChoiceParameterLinks>
+          <xr:Link><xr:Name>Filter.Owner</xr:Name>
+            <xr:DataPath xsi:type="xs:string">Items.Probe.CurrentData.{column}</xr:DataPath>
+            <xr:ValueChange>DontChange</xr:ValueChange></xr:Link>
+        </ChoiceParameterLinks>""" if member == "Item" else ""
+        fields.append(control.replace("<ContextMenu ", f"<DataPath>Rows.{member}</DataPath>{link}<ContextMenu "))
+    tag = b'<Table name="Probe" id="1">'
+    base = replace(base, FORM, tag, tag + b"<DataPath>Rows</DataPath>")
+    base = replace(base, FORM, b"</Table>", ("<ChildItems>" + "".join(fields) + "</ChildItems></Table>").encode())
+    columns = "".join(f"""<Column name="{member}" id="{i}">
+        <Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length>
+        <v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>"""
+        for i, member in enumerate(("Owner", "Item"), 2))
+    return replace(base, FORM, b"<Attributes/>", f"""<Attributes><Attribute name="Rows" id="1">
+      <Type><v8:Type>v8:ValueTable</v8:Type></Type><Columns>{columns}</Columns></Attribute></Attributes>""".encode())
+
+
 def form_cases():
+    yield "control-1110-member", column_link_case("Owner")
+    yield "1110-alias", column_link_case("EditorOwner")
+    yield "1110-foreign", column_link_case("Unrelated")
     for label, element, path in [
         ("1110-input", "InputField", "Rows.RowsNumber"),
         ("1117-input", "InputField", "Rows.RowsParent"),
