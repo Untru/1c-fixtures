@@ -38,9 +38,13 @@ def plain_cases():
                                        "<defaultSearchForm>CommonForm.Probe</defaultSearchForm>")
             yield "1112-characteristics", child(base, path, kind, """
   <characteristics>
-    <typeField>Ref</typeField><valueField>Value</valueField>
-    <multipleValuesKeyField>Key</multipleValuesKeyField>
-    <multipleValuesOrderField>Position</multipleValuesOrderField>
+    <characteristicTypes>Catalog.Source.TabularSection.Rows</characteristicTypes>
+    <keyField>Catalog.Source.TabularSection.Rows.Attribute.Key</keyField>
+    <characteristicValues>Catalog.Target.TabularSection.Rows</characteristicValues>
+    <typeField>Catalog.Target.TabularSection.Rows.Attribute.Key</typeField>
+    <valueField>Catalog.Target.TabularSection.Rows.Attribute.Value</valueField>
+    <multipleValuesKeyField>-1</multipleValuesKeyField>
+    <multipleValuesOrderField>-1</multipleValuesOrderField>
   </characteristics>""")
         elif kind == "Document":
             for probe in (False, True):
@@ -52,15 +56,21 @@ def plain_cases():
         elif kind == "ChartOfCharacteristicTypes":
             yield "1118-predefined", child(base, path, kind, """
   <predefined><items id="a1000000-0000-4000-8000-000000001200">
-    <name>Row</name><content><content>Probe</content></content>
+    <name>Row</name><isFolder>true</isFolder>
+    <content id="a1000000-0000-4000-8000-000000001211"><name>Group</name><isFolder>true</isFolder>
+      <content id="a1000000-0000-4000-8000-000000001212"><name>Entry</name>
+        <type><types>Boolean</types></type></content></content>
   </items></predefined>""")
         else:
             for probe in (False, True):
                 if kind == "DataProcessor":
-                    fragment = "<fillValue>true</fillValue>" if probe else ""
+                    fragment = '<fillValue xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="core:UndefinedValue"/>' if probe else ""
                     label = "1118-fill"
                 else:
-                    parameter = "<choiceParameters>Probe</choiceParameters>" if probe else ""
+                    parameter = """<choiceParameters xmlns:core="http://g5.1c.ru/v8/dt/mcore"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><name>Filter.Kind</name>
+      <value xsi:type="core:ReferenceValue"><value>Enum.Kind.EnumValue.Test</value></value>
+    </choiceParameters>""" if probe else ""
                     fragment = f"""<attributes uuid="b1000000-0000-4000-8000-000000001201">
       <name>Flag</name><type><types>Boolean</types></type>{parameter}
     </attributes>"""
@@ -76,11 +86,19 @@ def extension_cases():
     base = {".project": tree[".project"], "DT-INF/PROJECT.PMF": tree["PROJECT.PMF"],
             CONFIG: tree["Configuration.mdo"]}
     yield "control-extension", base
+    yield "1122-implicit", replace(base, CONFIG,
+        b"<configurationExtensionPurpose>Customization</configurationExtensionPurpose>", b"")
     for label, flag in [("1113", "commandInterface"), ("1114", "logo")]:
-        for state in ("Checked", "Extended"):
-            marker = b"<defaultRunMode>Checked</defaultRunMode>"
-            yield label + "-" + state, replace(base, CONFIG, marker, marker + (
-                f"\n    <{flag}>{state}</{flag}>").encode())
+        marker = b"<defaultRunMode>Checked</defaultRunMode>"
+        yield label + "-Extended", replace(base, CONFIG, marker, marker + (
+            f"\n    <{flag}>Extended</{flag}>").encode())
+    for label, flags in [
+        ("1113-interfaces", ["sessionModule", "commandInterface", "mainSectionCommandInterface"]),
+        ("1114-images", ["logo", "splash"]),
+    ]:
+        states = "".join(f"<{key}>Extended</{key}>" for key in flags)
+        yield label, replace(base, CONFIG, b"<defaultLanguage>Checked",
+            states.encode() + b"<defaultLanguage>Checked")
     for kind, name, file in [
         ("CommonModule", "ProbeModule", "Module"),
         ("Catalog", "ProbeCatalog", "Catalog"),
@@ -96,13 +114,29 @@ def extension_cases():
             yield "1121-no-base", replace(src, path,
                 b' extendedConfigurationObject="22222222-2222-4222-8222-222222222222"', b'')
         elif kind == "Catalog":
-            yield "1120-predefined", replace(src, path, b"<predefined>Extended",
-                                               b"<predefined>Checked")
+            checked = replace(src, path, b"<predefined>Extended", b"<predefined>Checked")
+            member = b"<name>ProbeMember</name>"
+            yield "1120-predefined", replace(checked, path, member, member + b"""
+        <extension xsi:type="mdclassExtension:PredefinedItemExtension">
+          <state>AdoptedCheck</state>
+        </extension>""")
         elif kind == "Document":
-            owned = replace(src, path,
-                b' extendedConfigurationObject="b1000000-0000-4000-8000-0000000000e7"', b'')
-            yield "1120-owned", replace(owned, path,
-                b'    <objectBelonging>Adopted</objectBelonging>\n', b'')
+            for controlled in (False, True):
+                flags = """<extension xsi:type="mdclassExtension:BasicFeatureExtension">
+        <synonym>Extended</synonym><choiceForm>Extended</choiceForm>
+      </extension>""" if controlled else ""
+                yield "1120-owned" if controlled else "control-1120-owned", child(src, path, kind, f"""
+  <tabularSections uuid="d1000000-0000-4000-8000-000000001231"
+      extendedConfigurationObject="b1000000-0000-4000-8000-000000001231">
+    <name>Rows</name><objectBelonging>Adopted</objectBelonging>
+    <extension xsi:type="mdclassExtension:MdObjectExtension">
+      <extendedConfigurationObject>Checked</extendedConfigurationObject>
+    </extension>
+    <attributes uuid="d1000000-0000-4000-8000-000000001232">
+      <name>ProbeAmount</name>{flags}
+      <type><types>Number</types><numberQualifiers><precision>10</precision></numberQualifiers></type>
+    </attributes>
+  </tabularSections>""")
 
 
 def containers():
@@ -120,8 +154,11 @@ def containers():
     if body.count(old) != 1 or raw[offset + 20:offset + 28] != b"7fffffff":
         raise ValueError("unexpected configinfo donor")
     yield "control-216", raw
+    feature = b"{544c1f2f-77ae-4cc4-ab6b-ce73c2b11176}"
     for name, field in [
-        ("1108-217", b"{217,0,\r\n{80327,1,{11111111-2222-4333-8444-555555555555}}"),
+        ("1108-217", b"{217,0,\r\n{80327,1," + feature + b"}"),
+        ("1108-80314", b"{217,0,\r\n{80314,1," + feature + b"}"),
+        ("1108-80317", b"{217,0,\r\n{80317,1," + feature + b"}"),
         ("1109-80317", b"{216,0,\r\n{80317,0}"),
     ]:
         codec = zlib.compressobj(9, wbits=-15)
@@ -160,24 +197,37 @@ def form_cases():
         save = "<Save><Field>Object.Period</Field></Save>" if variant else ""
         attr = f'<Attributes><Attribute name="Object" id="1"><Type><v8:Type>v8:ValueTable</v8:Type></Type>{save}</Attribute></Attributes>'
         yield "1117-save" if variant else "control-save", replace(base, FORM, b"<Attributes/>", attr.encode())
-    html = form_probe(BUILD, "HTMLDocumentField")
+    html = form_probe(BUILD, "HTMLDocumentField", "DataPath", "Content")
+    html = replace(html, FORM, b"<Attributes/>", b"""<Attributes><Attribute name="Content" id="1">
+    <Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length>
+    <v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+    </Attribute></Attributes>""")
     yield "control-html", html
     yield "1117-event", replace(html, FORM, b"</HTMLDocumentField>",
-        b'<Events><Event name="OnChange">ProbeClick</Event></Events></HTMLDocumentField>')
+        b'<Events><Event name="OnChange">ProbeChange</Event></Events></HTMLDocumentField>')
 
     for variant in (False, True):
-        ns = "urn:probe:foreign" if variant else "http://v8.1c.ru/8.2/data/spreadsheet"
-        attr = f"""<Attributes><Attribute name="Sheet" id="1" xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">
-        <Type><v8:Type>mxl:SpreadsheetDocument</v8:Type></Type>
-        <Settings xsi:type="mxl:SpreadsheetDocument">
-        <mxl:languageSettings xmlns:mxl="{ns}">
+        line = """<mxl:line width="1" gap="false">
+            <v8ui:style xsi:type="v8ui:SpreadsheetDocumentCellLineType">Solid</v8ui:style>
+        </mxl:line>""" if variant else ""
+        attr = f"""<Attributes><Attribute name="Sheet" id="1">
+        <Type><v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type></Type>
+        <Settings xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet" xsi:type="mxl:SpreadsheetDocument">
+        <mxl:languageSettings>
             <mxl:currentLanguage>en</mxl:currentLanguage>
             <mxl:defaultLanguage>en</mxl:defaultLanguage>
             <mxl:languageInfo><mxl:id>en</mxl:id><mxl:code>English</mxl:code><mxl:description>English</mxl:description></mxl:languageInfo>
         </mxl:languageSettings>
-        <mxl:columns><mxl:size>0</mxl:size></mxl:columns>
-        <mxl:rowsItem><mxl:index>0</mxl:index><mxl:row><mxl:empty>true</mxl:empty></mxl:row></mxl:rowsItem>
-        <mxl:vgRows>0</mxl:vgRows>
+        <mxl:columns><mxl:size>2</mxl:size></mxl:columns>
+        <mxl:rowsItem><mxl:index>0</mxl:index><mxl:row>
+          <mxl:c><mxl:c><mxl:f>1</mxl:f><mxl:tl><v8:item><v8:lang>en</v8:lang>
+          <v8:content>Probe</v8:content></v8:item></mxl:tl></mxl:c></mxl:c>
+        </mxl:row></mxl:rowsItem>
+        <mxl:templateMode>true</mxl:templateMode><mxl:defaultFormatIndex>1</mxl:defaultFormatIndex>
+        <mxl:height>1</mxl:height><mxl:vgRows>1</mxl:vgRows>{line}
+        <mxl:font faceName="Arial" height="10" bold="false" italic="false" underline="false"
+          strikeout="false" kind="Absolute" scale="100"/>
+        <mxl:format><mxl:font>0</mxl:font><mxl:fillType>Text</mxl:fillType></mxl:format>
         </Settings></Attribute></Attributes>"""
         yield "1117-sheet" if variant else "control-sheet", replace(base, FORM, b"<Attributes/>", attr.encode())
 

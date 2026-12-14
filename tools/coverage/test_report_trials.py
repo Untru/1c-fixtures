@@ -45,5 +45,19 @@ class ReportInputs(unittest.TestCase):
 
     def test_manifest_variants_are_distinct_and_fixed_length(self):
         blobs = dict(trials.containers())
-        self.assertEqual(len(set(blobs.values())), 3)
+        self.assertEqual(len(set(blobs.values())), 5)
         self.assertEqual(len(set(map(len, blobs.values()))), 1)
+
+    def test_reduced_linux_shapes(self):
+        extension = dict(trials.extension_cases())
+        config = extension["1122-implicit"][trials.CONFIG]
+        self.assertIn(b"<objectBelonging>Adopted", config)
+        self.assertNotIn(b"<configurationExtensionPurpose>", config)
+        controlled = extension["1120-owned"]["src/Documents/ProbeDocument/ProbeDocument.mdo"]
+        self.assertIn(b"<synonym>Extended", controlled)
+        self.assertEqual(extension["1120-predefined"]["src/Catalogs/ProbeCatalog/ProbeCatalog.mdo"]
+                         .count(b"<state>AdoptedCheck"), 2)
+        forms = dict(trials.form_cases())
+        xml = ET.fromstring(forms["1117-sheet"][trials.FORM])
+        self.assertIsNotNone(xml.find(".//{http://v8.1c.ru/8.1/data/ui}style"))
+        self.assertIn(b'<Event name="OnChange">', forms["1117-event"][trials.FORM])
