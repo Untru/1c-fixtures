@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="5afea5b3-d85b-5cba-9fc9-73ed182570a8">
+  <producedTypes>
+    <objectType typeId="cd8bc616-dca9-5127-9881-3ed0e9f62636" valueTypeId="10ee5b22-5c8f-555d-bd65-f825edac5da7"/>
+    <managerType typeId="376e627f-e56a-5888-b0b4-040e9d955e15" valueTypeId="d87336de-1d3f-5493-b606-a280a029bc72"/>
+  </producedTypes>
+  <name>CovTemplate</name>
+  <useStandardCommands>true</useStandardCommands>
+</mdclass:DataProcessor>

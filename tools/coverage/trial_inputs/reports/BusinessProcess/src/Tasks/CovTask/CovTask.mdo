@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Task xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="d6bee94d-a43b-50de-8302-91b0eac3191c">
+  <producedTypes>
+    <objectType typeId="69d1484b-2f74-5a41-bb7a-a4f8cf7b6f52" valueTypeId="65f5ef31-29c4-58c5-9f10-6bdca142df41"/>
+    <refType typeId="e381dfc3-8169-55b3-bb0d-b31a4f6449c5" valueTypeId="89932ab9-84b3-52d5-a792-617bc9bbc389"/>
+    <selectionType typeId="56242e99-e547-5e61-af51-a3f563017761" valueTypeId="7843e704-9f90-54ec-896d-b4d2ca94c7e5"/>
+    <listType typeId="14bec222-29a5-560e-b1f5-4bb05440e364" valueTypeId="7738babd-b0c8-513e-8c3f-69574efac796"/>
+    <managerType typeId="c0a53f7f-7322-58d0-953d-e113c9a06571" valueTypeId="54c8daaa-2912-5825-be8a-ada31d63af53"/>
+  </producedTypes>
+  <name>CovTask</name>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Task.CovTask.StandardAttribute.Description</inputByString>
+  <inputByString>Task.CovTask.StandardAttribute.Number</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>DontUse</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <numberType>String</numberType>
+  <numberLength>9</numberLength>
+  <numberAllowedLength>Variable</numberAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <taskNumberAutoPrefix>DontUse</taskNumberAutoPrefix>
+  <descriptionLength>25</descriptionLength>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+</mdclass:Task>

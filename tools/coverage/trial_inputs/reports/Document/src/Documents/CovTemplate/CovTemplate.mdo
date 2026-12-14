@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Document xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="56bacdb0-f66e-5b95-8b34-fa7e99a32298">
+  <producedTypes>
+    <objectType typeId="29ea277c-bef4-537c-98be-af19c8d16212" valueTypeId="49b1060f-68b4-53e1-aadb-3cd956ee578e"/>
+    <refType typeId="0fed1388-ea1b-538d-834a-b2b5b1b37620" valueTypeId="6fb0242a-a78e-5f97-bd0c-e64c5c72dd14"/>
+    <selectionType typeId="c13e086e-2f44-5936-9a5f-37bc701ae94c" valueTypeId="8a30ba43-a698-5783-a72d-c7dd4f05d2d6"/>
+    <listType typeId="dc591419-0923-5449-866c-6b810fa88fef" valueTypeId="49df86e2-6f72-5ca4-b34d-854711c2235d"/>
+    <managerType typeId="345883ff-6418-5f2f-8076-862b0812b640" valueTypeId="92b37282-6f14-5079-bc45-5d032ee663d7"/>
+  </producedTypes>
+  <name>CovTemplate</name>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Document.CovTemplate.StandardAttribute.Number</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <numberType>String</numberType>
+  <numberLength>9</numberLength>
+  <numberAllowedLength>Variable</numberAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <postInPrivilegedMode>true</postInPrivilegedMode>
+  <unpostInPrivilegedMode>true</unpostInPrivilegedMode>
+</mdclass:Document>
