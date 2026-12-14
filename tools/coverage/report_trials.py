@@ -1,0 +1,250 @@
+"""Synthetic issue inputs only. No converter diagnostics or expected output."""
+from pathlib import Path
+import base64
+import re
+import struct
+import uuid
+import zlib
+
+from model_trials import ROOT, form_probe, read_tree
+
+INPUTS = Path(__file__).resolve().parent / "trial_inputs" / "reports"
+CONFIG = "src/Configuration/Configuration.mdo"
+BUILD = "8.3.27.2214"
+FORM = "CommonForms/CovProbe/Ext/Form.xml"
+
+
+def replace(tree, path, old, new):
+    data = tree[path]
+    if data.count(old) != 1:
+        raise ValueError(f"expected one anchor in {path}")
+    return {**tree, path: data.replace(old, new)}
+
+
+def child(tree, path, kind, snippet):
+    end = f"</mdclass:{kind}>".encode()
+    return replace(tree, path, end, snippet.encode() + b"\n" + end)
+
+
+def plain_cases():
+    for kind in ["Catalog", "Document", "DataProcessor", "BusinessProcess", "ChartOfCharacteristicTypes"]:
+        base = read_tree(INPUTS / kind)
+        path, = [s for s in base if s.endswith("/CovTemplate.mdo")]
+        yield "control-" + kind, base
+        if kind == "Catalog":
+            yield "1111-formatter", {**base, ".settings/com.e1c.g5.v8.dt.formatter.bsl.prefs":
+                                      b"eclipse.preferences.version=1\n"}
+            yield "1112-search", child(base, CONFIG, "Configuration",
+                                       "<defaultSearchForm>CommonForm.Probe</defaultSearchForm>")
+            yield "1112-characteristics", child(base, path, kind, """
+  <characteristics>
+    <typeField>Ref</typeField><valueField>Value</valueField>
+    <multipleValuesKeyField>Key</multipleValuesKeyField>
+    <multipleValuesOrderField>Position</multipleValuesOrderField>
+  </characteristics>""")
+        elif kind == "Document":
+            for probe in (False, True):
+                value = "" if probe else "<valueField>Value</valueField>"
+                label = "1118-value-field" if probe else "control-value-field"
+                yield label, child(base, path, kind, f"""
+  <characteristics><keyField>Key</keyField><objectField>Ref</objectField>
+    <typeField>Property</typeField>{value}</characteristics>""")
+        elif kind == "ChartOfCharacteristicTypes":
+            yield "1118-predefined", child(base, path, kind, """
+  <predefined><items id="a1000000-0000-4000-8000-000000001200">
+    <name>Row</name><content><content>Probe</content></content>
+  </items></predefined>""")
+        else:
+            for probe in (False, True):
+                if kind == "DataProcessor":
+                    fragment = "<fillValue>true</fillValue>" if probe else ""
+                    label = "1118-fill"
+                else:
+                    parameter = "<choiceParameters>Probe</choiceParameters>" if probe else ""
+                    fragment = f"""<attributes uuid="b1000000-0000-4000-8000-000000001201">
+      <name>Flag</name><type><types>Boolean</types></type>{parameter}
+    </attributes>"""
+                    label = "1112-choice"
+                yield label if probe else "control-" + label, child(base, path, kind, f"""
+  <tabularSections uuid="a1000000-0000-4000-8000-000000001201">
+    <name>Rows</name>{fragment}
+  </tabularSections>""")
+
+
+def extension_cases():
+    tree = read_tree(INPUTS / "extension")
+    base = {".project": tree[".project"], "DT-INF/PROJECT.PMF": tree["PROJECT.PMF"],
+            CONFIG: tree["Configuration.mdo"]}
+    yield "control-extension", base
+    for label, flag in [("1113", "commandInterface"), ("1114", "logo")]:
+        for state in ("Checked", "Extended"):
+            marker = b"<defaultRunMode>Checked</defaultRunMode>"
+            yield label + "-" + state, replace(base, CONFIG, marker, marker + (
+                f"\n    <{flag}>{state}</{flag}>").encode())
+    for kind, name, file in [
+        ("CommonModule", "ProbeModule", "Module"),
+        ("Catalog", "ProbeCatalog", "Catalog"),
+        ("Document", "ProbeDocument", "Document"),
+        ("InformationRegister", "ProbeSparseHistory", "Register"),
+    ]:
+        tag = kind[0].lower() + kind[1:] + "s"
+        path = f"src/{kind}s/{name}/{name}.mdo"
+        src = child(base, CONFIG, "Configuration", f"  <{tag}>{kind}.{name}</{tag}>")
+        src[path] = tree[file + ".mdo"]
+        yield ("1116-sparse" if file == "Register" else "control-" + file + "-adopted"), src
+        if kind == "CommonModule":
+            yield "1121-no-base", replace(src, path,
+                b' extendedConfigurationObject="22222222-2222-4222-8222-222222222222"', b'')
+        elif kind == "Catalog":
+            yield "1120-predefined", replace(src, path, b"<predefined>Extended",
+                                               b"<predefined>Checked")
+        elif kind == "Document":
+            owned = replace(src, path,
+                b' extendedConfigurationObject="b1000000-0000-4000-8000-0000000000e7"', b'')
+            yield "1120-owned", replace(owned, path,
+                b'    <objectBelonging>Adopted</objectBelonging>\n', b'')
+
+
+def containers():
+    """Change only the configinfo header in the small fixed donor."""
+    path = ROOT / "8.3.27.2342/extensions/basic/variants/CovTemplate.cfe.b64"
+    raw = base64.b64decode(path.read_bytes())
+    index = raw[47:47 + int(raw[18:26], 16)]
+    offset, = [pos for name, pos, _ in struct.iter_unpack("<III", index)
+               if raw[name + 51:name + 71] == "configinfo".encode("utf-16-le")]
+    size = int(raw[offset + 2:offset + 10], 16)
+    capacity = int(raw[offset + 11:offset + 19], 16)
+    start = offset + 31
+    body = zlib.decompress(raw[start:start + size], -15)
+    old = b"{216,0,\r\n{80327,0}"
+    if body.count(old) != 1 or raw[offset + 20:offset + 28] != b"7fffffff":
+        raise ValueError("unexpected configinfo donor")
+    yield "control-216", raw
+    for name, field in [
+        ("1108-217", b"{217,0,\r\n{80327,1,{11111111-2222-4333-8444-555555555555}}"),
+        ("1109-80317", b"{216,0,\r\n{80317,0}"),
+    ]:
+        codec = zlib.compressobj(9, wbits=-15)
+        changed = codec.compress(body.replace(old, field)) + codec.flush()
+        if len(changed) > capacity:
+            raise ValueError("configinfo no longer fits a single page")
+        yield name, (raw[:offset+2] + f"{len(changed):08x}".encode()
+                     + raw[offset+10:start] + changed.ljust(capacity, b"\0")
+                     + raw[start + capacity:])
+
+
+
+def form_cases():
+    for label, element, path in [
+        ("1110-input", "InputField", "Rows.RowsNumber"),
+        ("1117-input", "InputField", "Rows.RowsParent"),
+        ("1117-check", "CheckBoxField", "Object.Rows.RowsPosted"),
+        ("1117-active", "CheckBoxField", "RecordSet.RecordSetActive"),
+        ("1117-picture", "PictureField", "Object.Rows.RowsImage"),
+    ]:
+        base = form_probe(BUILD, element)
+        root = path.split(".")[0]
+        attribute = f'<Attributes><Attribute name="{root}" id="1"><Type><v8:Type>v8:ValueTable</v8:Type></Type></Attribute></Attributes>'
+        base = replace(base, FORM, b"<Attributes/>", attribute.encode())
+        yield "control-" + label, base
+        yield label, replace(base, FORM, b"<ContextMenu ", f"<DataPath>{path}</DataPath><ContextMenu ".encode())
+
+    base = form_probe(BUILD, "InputField")
+    yield "control-link", base
+    yield "1110-link", replace(base, FORM, b"<ContextMenu ", b"""<ChoiceParameterLinks>
+    <xr:Link><xr:Name>Filter.Owner</xr:Name>
+      <xr:DataPath xsi:type="xs:string">Items.Rows.CurrentData.Owner</xr:DataPath>
+      <xr:ValueChange>DontChange</xr:ValueChange></xr:Link>
+    </ChoiceParameterLinks><ContextMenu """)
+    for variant in (False, True):
+        save = "<Save><Field>Object.Period</Field></Save>" if variant else ""
+        attr = f'<Attributes><Attribute name="Object" id="1"><Type><v8:Type>v8:ValueTable</v8:Type></Type>{save}</Attribute></Attributes>'
+        yield "1117-save" if variant else "control-save", replace(base, FORM, b"<Attributes/>", attr.encode())
+    html = form_probe(BUILD, "HTMLDocumentField")
+    yield "control-html", html
+    yield "1117-event", replace(html, FORM, b"</HTMLDocumentField>",
+        b'<Events><Event name="OnChange">ProbeClick</Event></Events></HTMLDocumentField>')
+
+    for variant in (False, True):
+        ns = "urn:probe:foreign" if variant else "http://v8.1c.ru/8.2/data/spreadsheet"
+        attr = f"""<Attributes><Attribute name="Sheet" id="1" xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">
+        <Type><v8:Type>mxl:SpreadsheetDocument</v8:Type></Type>
+        <Settings xsi:type="mxl:SpreadsheetDocument">
+        <mxl:languageSettings xmlns:mxl="{ns}">
+            <mxl:currentLanguage>en</mxl:currentLanguage>
+            <mxl:defaultLanguage>en</mxl:defaultLanguage>
+            <mxl:languageInfo><mxl:id>en</mxl:id><mxl:code>English</mxl:code><mxl:description>English</mxl:description></mxl:languageInfo>
+        </mxl:languageSettings>
+        <mxl:columns><mxl:size>0</mxl:size></mxl:columns>
+        <mxl:rowsItem><mxl:index>0</mxl:index><mxl:row><mxl:empty>true</mxl:empty></mxl:row></mxl:rowsItem>
+        <mxl:vgRows>0</mxl:vgRows>
+        </Settings></Attribute></Attributes>"""
+        yield "1117-sheet" if variant else "control-sheet", replace(base, FORM, b"<Attributes/>", attr.encode())
+
+
+DONOR = ROOT / "8.3.27.2342"
+
+
+def owners(duplicate=False):
+    base = read_tree(DONOR / "dataprocessors/native")
+    for i, name in enumerate(["CovTemplate", "CovExplanation_Cov"]):
+        path = f"DataProcessors/{name}.xml"
+        key = 0 if duplicate else i
+        member = f"""<ChildObjects><Attribute uuid="e7000000-0022-4000-8000-00000000010{key}">
+          <Properties><Name>ProbeValue</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
+          </Attribute></ChildObjects>"""
+        base = replace(base, path, b"<ChildObjects/>", member.encode())
+    return base
+
+
+def context_cases():
+    ext = read_tree(DONOR / "extensions/basic/native/CovTemplate")
+    yield "control-context", owners(), ext
+    yield "1119-duplicate", owners(True), ext
+    yield "1122-ordinary", owners(), read_tree(DONOR / "externaldatasources/native")
+    yield "1065-217", owners(), {
+        k: v.replace(b'version="2.20"', b'version="2.17"') for k, v in ext.items()
+    }
+
+
+def sources():
+    base = read_tree(DONOR / "externaldatasources/native")
+    yield "control-source", dict(base)
+    del base["ExternalDataSources/CovTemplate.xml"]
+    base = replace(base, "Configuration.xml", b">CovTemplate</ExternalDataSource>",
+                   b">CovNestedEDS_TableRecord</ExternalDataSource>")
+    one = {**base, **read_tree(INPUTS / "nested")}
+    yield "1117-source", one
+    root = "ExternalDataSources/CovNestedEDS_TableRecord"
+    table = one[root + "/Tables/CovTable.xml"].decode()
+    names = ["CovTable", "CovTable2", "CovTable3", "CovTable4"]
+    four = replace(one, root + ".xml", b"<Table>CovTable</Table>",
+                   "".join(f"<Table>{name}</Table>" for name in names).encode())
+    for name in names[1:]:
+        def remap(match):
+            return str(uuid.uuid5(uuid.NAMESPACE_URL, "urn:probe:" + name + ":" + match.group()))
+
+        xml = re.sub(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", remap, table)
+        four[f"{root}/Tables/{name}.xml"] = xml.replace("CovTable", name).encode()
+    yield "1110-source", four
+
+
+def register_base():
+    base = DONOR / "informationregisters/native"
+    tree = {"Languages/" + k: v for k, v in read_tree(base / "Languages").items()}
+    config = (base / "Configuration.xml").read_bytes()
+    tree["Configuration.xml"] = re.sub(
+        b"<InformationRegister>(?!CovTemplate<)[^<]+</InformationRegister>", b"", config
+    ).replace(b">CovTemplate<", b">ProbeSparseHistory<")
+    body = (base / "InformationRegisters/CovTemplate.xml").read_bytes()
+    for old, new in [
+        (b"CovTemplate", b"ProbeSparseHistory"), (b"CovDimension", b"Key"),
+        (b"d51b5ac1-39e5-5b6b-bcdb-1b801e89d2e9", b"b1000000-0000-4000-8000-0000000000e1"),
+        (b"f5f97d58-01a3-5428-81fd-08f5d70f69ed", b"b1000000-0000-4000-8000-0000000000e2"),
+        (b"<v8:Length>10", b"<v8:Length>50"),
+    ]:
+        if old not in body:
+            raise ValueError("unexpected register donor")
+        body = body.replace(old, new)
+    tree["InformationRegisters/ProbeSparseHistory.xml"] = body
+    return tree

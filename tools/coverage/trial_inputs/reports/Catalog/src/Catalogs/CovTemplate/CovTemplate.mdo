@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e2febc47-2d9f-5ec9-b443-4206d78615a7">
+  <producedTypes>
+    <objectType typeId="ceeaef55-3484-527d-bf12-228bad869b8d" valueTypeId="3a936743-80de-5905-8dd6-7f2a4b93c16a"/>
+    <refType typeId="0795208e-7918-505a-8148-d4e9c6bdd956" valueTypeId="d1e1e1d6-7e60-5a3b-9937-171c3434ef01"/>
+    <selectionType typeId="e65e4301-6e14-560f-9915-175f8b475cde" valueTypeId="30eb864e-4f77-5a30-b4d7-5b40f44f4fbc"/>
+    <listType typeId="3ddfc3da-1c94-583e-9b57-d21d25d3b9d4" valueTypeId="83cb0c5f-d706-5a55-adfb-226b6606db72"/>
+    <managerType typeId="c0f29a07-2d3e-5553-97f8-f2c2f10d4ad7" valueTypeId="4274649b-5a5b-5441-958f-3e686021a703"/>
+  </producedTypes>
+  <name>CovTemplate</name>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.CovTemplate.StandardAttribute.Description</inputByString>
+  <inputByString>Catalog.CovTemplate.StandardAttribute.Code</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>25</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+</mdclass:Catalog>
