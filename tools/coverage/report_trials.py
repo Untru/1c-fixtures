@@ -54,6 +54,15 @@ def plain_cases():
   <characteristics><keyField>Key</keyField><objectField>Ref</objectField>
     <typeField>Property</typeField>{value}</characteristics>""")
         elif kind == "ChartOfCharacteristicTypes":
+            yield "control-1118-typed-folders", child(base, path, kind, """
+  <predefined><items id="a1000000-0000-4000-8000-000000001200">
+    <name>Root</name><description>Root</description><isFolder>true</isFolder><code>01</code><type/>
+    <content id="a1000000-0000-4000-8000-000000001211">
+      <name>Group</name><description>Group</description><isFolder>true</isFolder><code>02</code><type/>
+      <content id="a1000000-0000-4000-8000-000000001212"><name>Leaf</name>
+        <description>Leaf</description><code>03</code><type><types>CatalogRef.Probe</types></type>
+      </content></content>
+  </items></predefined>""")
             yield "1118-predefined", child(base, path, kind, """
   <predefined><items id="a1000000-0000-4000-8000-000000001200">
     <name>Row</name><isFolder>true</isFolder>
@@ -78,6 +87,20 @@ def plain_cases():
                 yield label if probe else "control-" + label, child(base, path, kind, f"""
   <tabularSections uuid="a1000000-0000-4000-8000-000000001201">
     <name>Rows</name>{fragment}
+  </tabularSections>""")
+
+
+    # Explicit section-level data must never be silently dropped when
+    # consuming a default UndefinedValue from a sparse EDT descriptor.
+    base = read_tree(INPUTS / "DataProcessor")
+    path, = [s for s in base if s.endswith("/CovTemplate.mdo")]
+    yield "1118-fill-nondefault", child(base, path, "DataProcessor", """
+  <tabularSections uuid="a1000000-0000-4000-8000-000000001201">
+    <name>Rows</name>
+    <fillValue xmlns:core="http://g5.1c.ru/v8/dt/mcore"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="core:BooleanValue">
+      <value>true</value>
+    </fillValue>
   </tabularSections>""")
 
 

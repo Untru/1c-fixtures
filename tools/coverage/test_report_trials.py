@@ -49,6 +49,13 @@ class ReportInputs(unittest.TestCase):
         self.assertEqual(len(set(map(len, blobs.values()))), 1)
 
     def test_reduced_linux_shapes(self):
+        plain = dict(trials.plain_cases())
+        for label, typed in [("1118-predefined", False), ("control-1118-typed-folders", True)]:
+            descriptor, = [v for k, v in plain[label].items() if b"<predefined>" in v]
+            row = ET.fromstring(descriptor).find("predefined/items")
+            self.assertEqual(row.find("type") is not None, typed)
+            self.assertEqual(row.find("content/type") is not None, typed)
+            self.assertIsNotNone(row.find("content/content/type/types"))
         extension = dict(trials.extension_cases())
         config = extension["1122-implicit"][trials.CONFIG]
         self.assertIn(b"<objectBelonging>Adopted", config)
