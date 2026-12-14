@@ -92,6 +92,33 @@ class ReportInputs(unittest.TestCase):
                              "cfg:InformationRegisterRecordSet.CovTemplate")
             self.assertEqual(form.findtext(".//{*}CheckBoxField/{*}DataPath"), "Rows.Active")
 
+    def test_movement_form_binds_both_editors_to_the_document_register(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            for member, editor in (("Active", "CheckBoxField"), ("LineNumber", "InputField")):
+                with self.subTest(build=build, member=member):
+                    src = trials.movement_form(build, member)
+                    config = ET.fromstring(src["Configuration.xml"])
+                    self.assertEqual(config.findtext(".//{*}ChildObjects/{*}CommonForm"), "CovProbe")
+                    ET.fromstring(src["CommonForms/CovProbe.xml"])
+                    document = ET.fromstring(src["Documents/CovRsRecorder.xml"])
+                    self.assertIn("InformationRegister.CovRsBeta",
+                                  [e.text for e in document.findall(".//{*}RegisterRecords/{*}Item")])
+                    register = ET.fromstring(src["InformationRegisters/CovRsBeta.xml"])
+                    self.assertEqual(register.findtext(".//{*}WriteMode"), "RecorderSubordinate")
+                    form = ET.fromstring(src[trials.FORM])
+                    owner = form.find("{*}Attributes/{*}Attribute")
+                    self.assertEqual(owner.get("name"), "Object")
+                    self.assertEqual(owner.findtext("{*}Type/{*}Type"), "cfg:DocumentObject.CovRsRecorder")
+                    items = form.find("{*}ChildItems")
+                    table = items.find("{*}Table")
+                    path = "Object.RegisterRecords.CovRsBeta"
+                    self.assertEqual(table.get("name"), "Rows")
+                    self.assertEqual(table.findtext("{*}DataPath"), path)
+                    self.assertEqual(table.findtext(f"{{*}}ChildItems/{{*}}{editor}/{{*}}DataPath"),
+                                     f"{path}.{member}")
+                    self.assertEqual(items.findtext(f"{{*}}{editor}/{{*}}DataPath"),
+                                     f"Items.Rows.CurrentData.{member}")
+
     def test_siblings_and_base_references(self):
         pairs = {key: (base, src) for key, base, src in trials.context_cases()}
         control, ext = pairs["control-context"]

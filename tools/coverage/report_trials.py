@@ -407,6 +407,20 @@ def register_form(build, member):
       </Attribute></Attributes>""")
 
 
+def movement_form(build, member):
+    """Bind the table to a register reached through the recorder document."""
+    src = read_tree(ROOT / build / "corpus-recordset-references/native")
+    src.update((path, data) for path, data in register_form(build, member).items()
+               if path.startswith("CommonForms/"))
+    anchor = b"<Document>CovRecorder</Document>"
+    src = replace(src, "Configuration.xml", anchor, b"<CommonForm>CovProbe</CommonForm>\r\n\t\t\t" + anchor)
+    src = replace(src, FORM, b'<Attribute name="Rows"', b'<Attribute name="Object"')
+    src = replace(src, FORM, b"cfg:InformationRegisterRecordSet.CovTemplate",
+                  b"cfg:DocumentObject.CovRsRecorder")
+    src[FORM] = src[FORM].replace(b"<DataPath>Rows", b"<DataPath>Object.RegisterRecords.CovRsBeta")
+    return src
+
+
 def form_cases(build=BUILD):
     yield "control-1117-record-line", register_form(build, "LineNumber")
     yield "1117-record-active", register_form(build, "Active")
