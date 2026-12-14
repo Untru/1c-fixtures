@@ -135,10 +135,14 @@ def plain_cases():
   </tabularSections>""")
 
 
+def extension_base(tree):
+    return {".project": tree[".project"], "DT-INF/PROJECT.PMF": tree["PROJECT.PMF"],
+            CONFIG: tree["Configuration.mdo"]}
+
+
 def extension_cases():
     tree = read_tree(INPUTS / "extension")
-    base = {".project": tree[".project"], "DT-INF/PROJECT.PMF": tree["PROJECT.PMF"],
-            CONFIG: tree["Configuration.mdo"]}
+    base = extension_base(tree)
     yield "control-extension", base
     yield "1122-implicit", replace(base, CONFIG,
         b"<configurationExtensionPurpose>Customization</configurationExtensionPurpose>", b"")
@@ -202,6 +206,24 @@ def extension_cases():
       <type><types>Number</types><numberQualifiers><precision>10</precision></numberQualifiers></type>
     </attributes>
   </tabularSections>""")
+
+
+def implicit_adoption_cases():
+    """Vary the top-level binding only. Nested adopted attributes keep their own IDs."""
+    tree = read_tree(INPUTS / "extension")
+    base = extension_base(tree)
+    for kind in ("Catalog", "Document", "Report"):
+        name = "Probe" + kind
+        tag = kind.lower() + "s"
+        path = f"src/{kind}s/{name}/{name}.mdo"
+        src = child(base, CONFIG, "Configuration", f"  <{tag}>{kind}.{name}</{tag}>")
+        descriptor = tree[kind + ".mdo"]
+        label = "1121-" + kind.lower()
+        yield label + "-explicit", {**src, path: descriptor}
+        implicit = re.sub(rb' extendedConfigurationObject="[^"]+"', b"", descriptor, count=1)
+        implicit = implicit.replace(b"<extendedConfigurationObject>Checked</extendedConfigurationObject>",
+                                    b"", 1)
+        yield label + "-implicit", {**src, path: implicit}
 
 
 def containers():
