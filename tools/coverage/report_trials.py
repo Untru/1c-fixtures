@@ -34,6 +34,31 @@ def typed_values(tree, path, kind):
                    b'xmlns:core="http://g5.1c.ru/v8/dt/mcore" ')
 
 
+def predefined_trials(leaf_type, wide):
+    # Vary the first leaf independently of its valid siblings at three depths.
+    # UnknownType is synthetic. The original type is unknown.
+    def rows(tag, start, end):
+        return "".join(
+            f'<{tag} id="a1000000-0000-4000-8000-{3000+i:012d}"><name>Leaf{i}</name>'
+            f'<description>Leaf{i}</description><code>{100+i}</code>'
+            f'<type><types>CatalogRef.Probe</types></type></{tag}>'
+            for i in range(start, end)
+        ) if wide else ""
+
+    nested = rows("content", 0, 4)
+    siblings = rows("content", 4, 7)
+    items = rows("items", 7, 272)
+    return f"""
+  <predefined><items id="a1000000-0000-4000-8000-000000001200">
+    <name>Root</name><description>Root</description><isFolder>true</isFolder><code>01</code><type/>
+    <content id="a1000000-0000-4000-8000-000000001211">
+      <name>Group</name><description>Group</description><isFolder>true</isFolder><code>02</code><type/>
+      <content id="a1000000-0000-4000-8000-000000001212"><name>Leaf</name>
+        <description>Leaf</description><code>03</code><type><types>{leaf_type}</types></type>
+      </content>{nested}</content>{siblings}
+  </items>{items}</predefined>"""
+
+
 def plain_cases():
     for kind in ["Catalog", "Document", "DataProcessor", "BusinessProcess", "ChartOfCharacteristicTypes"]:
         base = read_tree(INPUTS / kind)
@@ -62,15 +87,13 @@ def plain_cases():
   <characteristics><keyField>Key</keyField><objectField>Ref</objectField>
     <typeField>Property</typeField>{value}</characteristics>""")
         elif kind == "ChartOfCharacteristicTypes":
-            yield "control-1118-typed-folders", child(base, path, kind, """
-  <predefined><items id="a1000000-0000-4000-8000-000000001200">
-    <name>Root</name><description>Root</description><isFolder>true</isFolder><code>01</code><type/>
-    <content id="a1000000-0000-4000-8000-000000001211">
-      <name>Group</name><description>Group</description><isFolder>true</isFolder><code>02</code><type/>
-      <content id="a1000000-0000-4000-8000-000000001212"><name>Leaf</name>
-        <description>Leaf</description><code>03</code><type><types>CatalogRef.Probe</types></type>
-      </content></content>
-  </items></predefined>""")
+            for label, leaf_type, wide in [
+                ("control-1118-typed-folders", "CatalogRef.Probe", False),
+                ("control-1118-typed-wide", "CatalogRef.Probe", True),
+                ("1118-unknown-type", "UnknownType", False),
+                ("1118-unknown-type-wide", "UnknownType", True),
+            ]:
+                yield label, child(base, path, kind, predefined_trials(leaf_type, wide))
             yield "1118-predefined", child(base, path, kind, """
   <predefined><items id="a1000000-0000-4000-8000-000000001200">
     <name>Row</name><isFolder>true</isFolder>

@@ -91,6 +91,17 @@ class ReportInputs(unittest.TestCase):
         self.assertEqual(len(set(blobs.values())), 5)
         self.assertEqual(len(set(map(len, blobs.values()))), 1)
 
+    def test_predefined_siblings_only_change_the_first_leaf_type(self):
+        cases = dict(trials.plain_cases())
+        for suffix, size in [("folders", 3), ("wide", 275)]:
+            good = cases["control-1118-typed-" + suffix]
+            bad = cases["1118-unknown-type" + ("-wide" if suffix == "wide" else "")]
+            path, = [key for key, value in good.items() if b"<predefined>" in value]
+            self.assertEqual(bad[path].count(b"UnknownType"), 1)
+            self.assertEqual(bad[path].replace(b"UnknownType", b"CatalogRef.Probe"), good[path])
+            entries = ET.fromstring(good[path]).find("predefined")
+            self.assertEqual(len({n.attrib["id"] for n in entries.iter() if "id" in n.attrib}), size)
+
     def test_reduced_linux_shapes(self):
         plain = dict(trials.plain_cases())
         for label, typed in [("1118-predefined", False), ("control-1118-typed-folders", True)]:
