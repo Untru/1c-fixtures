@@ -31,6 +31,17 @@ class ReportInputs(unittest.TestCase):
                 self.assertEqual([(f.get("name"), f.findtext("{*}DataPath")) for f in fields],
                                  [("RowsOwner", "Rows.Owner"), ("RowsOwnerItem", "Rows.Item")])
 
+    def test_record_set_binding_has_a_subordinate_register(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            src = trials.register_form(build, "Active")
+            register = ET.fromstring(src["InformationRegisters/CovTemplate.xml"])
+            self.assertEqual(register.findtext(".//{*}WriteMode"), "RecorderSubordinate")
+            self.assertEqual(register.findtext(".//{*}InformationRegisterPeriodicity"), "Nonperiodical")
+            form = ET.fromstring(src[trials.FORM])
+            self.assertEqual(form.findtext(".//{*}Attribute/{*}Type/{*}Type"),
+                             "cfg:InformationRegisterRecordSet.CovTemplate")
+            self.assertEqual(form.findtext(".//{*}CheckBoxField/{*}DataPath"), "Rows.Active")
+
     def test_siblings_and_base_references(self):
         pairs = {key: (base, src) for key, base, src in trials.context_cases()}
         control, ext = pairs["control-context"]

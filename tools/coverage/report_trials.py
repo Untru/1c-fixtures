@@ -242,7 +242,35 @@ def bound_columns(build, column=None, *, tree=False):
       <Type><v8:Type>v8:{kind}</v8:Type></Type><Columns>{columns}</Columns></Attribute></Attributes>""".encode())
 
 
+def register_form(build, member):
+    """A nonperiodic record set with a table and a localized field editor."""
+    src = form_probe(build, "Table")
+    reg = "InformationRegisters/CovTemplate.xml"
+    donor = ROOT / ("8.5.1.1150" if build == "8.5.1.1150" else "8.3.27.2342")
+    src[reg] = (donor / "informationregisters/native" / reg).read_bytes()
+    src = replace(src, reg, b"<WriteMode>Independent</WriteMode>",
+                  b"<WriteMode>RecorderSubordinate</WriteMode>")
+    src = replace(src, "Configuration.xml", b"</ChildObjects>",
+                  b"<InformationRegister>CovTemplate</InformationRegister></ChildObjects>")
+    kind = "InputField" if member == "LineNumber" else "CheckBoxField"
+    child = form_probe(build, kind)[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
+    for offset in range(3):
+        child = child.replace(f'id="{offset+1}"', f'id="{21+offset}"')
+    name = "RowsНомерСтроки" if member == "LineNumber" else "RowsАктивность"
+    child = child.replace("Probe", name).replace("<ContextMenu ",
+                                                f"<DataPath>Rows.{member}</DataPath><ContextMenu ")
+    src[FORM] = src[FORM].replace(b"Probe", b"Rows")
+    tag = b'<Table name="Rows" id="1">'
+    src = replace(src, FORM, tag, tag + b"<Representation>List</Representation><DataPath>Rows</DataPath>")
+    src = replace(src, FORM, b"</Table>", ("<ChildItems>" + child + "</ChildItems></Table>").encode())
+    return replace(src, FORM, b"<Attributes/>", b"""<Attributes><Attribute name="Rows" id="1">
+      <Type><v8:Type>cfg:InformationRegisterRecordSet.CovTemplate</v8:Type></Type>
+      </Attribute></Attributes>""")
+
+
 def form_cases(build=BUILD):
+    yield "control-1117-record-line", register_form(build, "LineNumber")
+    yield "1117-record-active", register_form(build, "Active")
     yield "control-1110-bound-table", bound_columns(build)
     yield "control-1117-bound-tree", bound_columns(build, tree=True)
     yield "control-1110-member", bound_columns(build, "Owner")
