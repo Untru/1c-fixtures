@@ -133,7 +133,8 @@ def extension_cases():
       <extendedConfigurationObject>Checked</extendedConfigurationObject>
     </extension>
     <attributes uuid="d1000000-0000-4000-8000-000000001232">
-      <name>ProbeAmount</name>{flags}
+      <name>ProbeAmount</name>
+      <synonym><key>ru</key><value>Probe amount</value></synonym>{flags}
       <type><types>Number</types><numberQualifiers><precision>10</precision></numberQualifiers></type>
     </attributes>
   </tabularSections>""")
