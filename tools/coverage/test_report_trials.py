@@ -31,6 +31,20 @@ class ReportInputs(unittest.TestCase):
                 self.assertEqual([(f.get("name"), f.findtext("{*}DataPath")) for f in fields],
                                  [("RowsOwner", "Rows.Owner"), ("RowsOwnerItem", "Rows.Item")])
 
+    def test_reference_cases_include_their_owners(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            cases = dict(trials.reference_cases(build))
+            self.assertEqual(len(cases), 10)
+            for label, src in cases.items():
+                kind = label.split("-")[0]
+                if kind == "Save":
+                    kind = "DataProcessor"
+                config = ET.fromstring(src["Configuration.xml"])
+                self.assertEqual(config.findtext(f".//{{*}}ChildObjects/{{*}}{kind}"), "CovTemplate")
+                for name, data in src.items():
+                    if name.endswith(".xml"):
+                        ET.fromstring(data)
+
     def test_record_set_binding_has_a_subordinate_register(self):
         for build in ("8.3.27.2214", "8.5.1.1150"):
             src = trials.register_form(build, "Active")
@@ -51,7 +65,6 @@ class ReportInputs(unittest.TestCase):
                          ["DataProcessors/CovExplanation_Cov.xml"])
         self.assertEqual(sum(x.count(b"e7000000-0022-4000-8000-000000000100")
                              for x in duplicate.values()), 2)
-        self.assertIn(b'version="2.17"', pairs["1065-217"][1]["Configuration.xml"])
         probe = pairs["1122-no-purpose"][1]["Configuration.xml"]
         self.assertIn(b"<ObjectBelonging>Adopted", probe)
         self.assertNotIn(b"ConfigurationExtensionPurpose", probe)

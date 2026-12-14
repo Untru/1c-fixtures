@@ -242,6 +242,100 @@ def bound_columns(build, column=None, *, tree=False):
       <Type><v8:Type>v8:{kind}</v8:Type></Type><Columns>{columns}</Columns></Attribute></Attributes>""".encode())
 
 
+def add_form_owner(src, build, kind, name="CovTemplate"):
+    donor = ROOT / ("8.5.1.1150" if build == "8.5.1.1150" else "8.3.27.2342")
+    folder = kind + ("es" if kind == "BusinessProcess" else "s")
+    path = f"{folder}/{name}.xml"
+    src = {**src, path: (donor / folder.lower() / "native" / path).read_bytes()}
+    return declare_owner(src, kind, name)
+
+
+def declare_owner(src, kind, name):
+    declaration = f"<{kind}>{name}</{kind}></ChildObjects>".encode()
+    return replace(src, "Configuration.xml", b"</ChildObjects>", declaration)
+
+
+def reference_form(build, kind, member):
+    src = bound_columns(build, tree=kind == "Catalog")
+    src = add_form_owner(src, build, kind)
+    if kind == "BusinessProcess":
+        donor = ROOT / ("8.5.1.1150" if build == "8.5.1.1150" else "8.3.27.2342")
+        task = "Tasks/CovTask.xml"
+        src[task] = (donor / "businessprocesses/native" / task).read_bytes()
+        src = declare_owner(src, "Task", "CovTask")
+    xml = src[FORM].decode()
+    tag = '<Column name="Owner" id="2">'
+    start = xml.index(tag) + len(tag)
+    typed = f"<Type><v8:Type>cfg:{kind}Ref.CovTemplate</v8:Type></Type>"
+    xml = xml[:start] + typed + xml[xml.index("</Column>", start):]
+    xml = xml.replace("Rows.Owner</DataPath>", f"Rows.Owner.{member}</DataPath>")
+    src[FORM] = xml.replace('RowsOwner"', f'RowsOwner{member}"').encode()
+    return src
+
+
+def document_field(build, member):
+    src = add_form_owner(form_probe(build, "Table"), build, "Document")
+    src = add_form_owner(src, build, "DataProcessor")
+    section = b"""<ChildObjects><TabularSection uuid="e7000000-0022-4000-8000-000000000101">
+      <InternalInfo>
+        <xr:GeneratedType name="DataProcessorTabularSection.CovTemplate.Rows" category="TabularSection">
+          <xr:TypeId>ec000000-0022-4000-8000-000000000101</xr:TypeId>
+          <xr:ValueId>ec000000-0022-4000-8000-000000000102</xr:ValueId></xr:GeneratedType>
+        <xr:GeneratedType name="DataProcessorTabularSectionRow.CovTemplate.Rows" category="TabularSectionRow">
+          <xr:TypeId>ec000000-0022-4000-8000-000000000103</xr:TypeId>
+          <xr:ValueId>ec000000-0022-4000-8000-000000000104</xr:ValueId></xr:GeneratedType>
+      </InternalInfo><Properties><Name>Rows</Name><FillChecking>DontCheck</FillChecking>
+        <LineNumberLength>5</LineNumberLength></Properties><ChildObjects>
+      <Attribute uuid="e7000000-0022-4000-8000-000000000102">
+      <Properties><Name>Doc</Name><Type><v8:Type>cfg:DocumentRef.CovTemplate</v8:Type></Type>
+        <FillChecking>DontCheck</FillChecking></Properties>
+      </Attribute></ChildObjects></TabularSection></ChildObjects>"""
+    src = replace(src, "DataProcessors/CovTemplate.xml", b"<ChildObjects/>", section)
+    src = table_field(src, build, "CheckBoxField", "RowsDoc" + member, "Object.Rows", "Doc." + member)
+    fields = b"""<Attributes><Attribute name="Object" id="1">
+      <Type><v8:Type>cfg:DataProcessorObject.CovTemplate</v8:Type></Type>
+      <MainAttribute>true</MainAttribute></Attribute></Attributes>"""
+    return replace(src, FORM, b"<Attributes/>", fields)
+
+
+def saved_processor_field(build):
+    src = add_form_owner(form_probe(build, "InputField"), build, "DataProcessor")
+    attrs = "".join(f"""<Attribute uuid="e7000000-0022-4000-8000-00000000010{i}">
+      <Properties><Name>{name}</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
+      </Attribute>""" for i, name in enumerate(("Период", "Flag")))
+    src = replace(src, "DataProcessors/CovTemplate.xml", b"<ChildObjects/>",
+                  ("<ChildObjects>" + attrs + "</ChildObjects>").encode())
+    typed = "<Type><v8:Type>cfg:DataProcessorObject.CovTemplate</v8:Type></Type>"
+    fields = f"""<Attributes><Attribute name="Объект" id="1">{typed}
+      <MainAttribute>true</MainAttribute><Save><Field>Объект.Период</Field>
+      <Field>Объект.Flag</Field></Save></Attribute><Attribute name="Другой" id="2">
+      {typed}</Attribute></Attributes>"""
+    src = replace(src, FORM, b"<ContextMenu ", "<DataPath>Другой.Период</DataPath><ContextMenu ".encode())
+    return replace(src, FORM, b"<Attributes/>", fields.encode())
+
+
+def table_field(src, build, kind, name, root, member, representation=""):
+    child = form_probe(build, kind)[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
+    for offset in range(3):
+        child = child.replace(f'id="{offset+1}"', f'id="{21+offset}"')
+    child = child.replace("Probe", name).replace("<ContextMenu ",
+                                                f"<DataPath>{root}.{member}</DataPath><ContextMenu ")
+    src[FORM] = src[FORM].replace(b"Probe", b"Rows")
+    tag = b'<Table name="Rows" id="1">'
+    src = replace(src, FORM, tag, tag + f"{representation}<DataPath>{root}</DataPath>".encode())
+    return replace(src, FORM, b"</Table>", ("<ChildItems>" + child + "</ChildItems></Table>").encode())
+
+
+def reference_cases(build):
+    for kind, members in [("BusinessProcess", ["Number", "Date", "Ref"]),
+                          ("Catalog", ["Ref", "Parent", "Predefined", "PredefinedDataName"])]:
+        for member in members:
+            yield f"{kind}-{member}", reference_form(build, kind, member)
+    for member in ("Posted", "DeletionMark"):
+        yield f"Document-{member}", document_field(build, member)
+    yield "Save-Owner", saved_processor_field(build)
+
+
 def register_form(build, member):
     """A nonperiodic record set with a table and a localized field editor."""
     src = form_probe(build, "Table")
@@ -253,16 +347,8 @@ def register_form(build, member):
     src = replace(src, "Configuration.xml", b"</ChildObjects>",
                   b"<InformationRegister>CovTemplate</InformationRegister></ChildObjects>")
     kind = "InputField" if member == "LineNumber" else "CheckBoxField"
-    child = form_probe(build, kind)[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
-    for offset in range(3):
-        child = child.replace(f'id="{offset+1}"', f'id="{21+offset}"')
     name = "RowsНомерСтроки" if member == "LineNumber" else "RowsАктивность"
-    child = child.replace("Probe", name).replace("<ContextMenu ",
-                                                f"<DataPath>Rows.{member}</DataPath><ContextMenu ")
-    src[FORM] = src[FORM].replace(b"Probe", b"Rows")
-    tag = b'<Table name="Rows" id="1">'
-    src = replace(src, FORM, tag, tag + b"<Representation>List</Representation><DataPath>Rows</DataPath>")
-    src = replace(src, FORM, b"</Table>", ("<ChildItems>" + child + "</ChildItems></Table>").encode())
+    src = table_field(src, build, kind, name, "Rows", member, "<Representation>List</Representation>")
     return replace(src, FORM, b"<Attributes/>", b"""<Attributes><Attribute name="Rows" id="1">
       <Type><v8:Type>cfg:InformationRegisterRecordSet.CovTemplate</v8:Type></Type>
       </Attribute></Attributes>""")
@@ -365,9 +451,6 @@ def context_cases():
         b"<ConfigurationExtensionPurpose>AddOn</ConfigurationExtensionPurpose>", b"",
     )
     yield "1122-ordinary", owners(), read_tree(DONOR / "externaldatasources/native")
-    yield "1065-217", owners(), {
-        k: v.replace(b'version="2.20"', b'version="2.17"') for k, v in ext.items()
-    }
 
 
 def sources():
