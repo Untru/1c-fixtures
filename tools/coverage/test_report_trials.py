@@ -78,6 +78,57 @@ class ReportInputs(unittest.TestCase):
             for field in fields:
                 self.assertRegex(field.text, r"^0:[a-f0-9-]{36}$")
 
+    def test_chart_bootstrap_only_changes_hierarchy_and_matching_types(self):
+        projects = dict(trials.bootstrap_cases())
+        charts = dict(trials.chart_bootstrap_cases())
+        self.assertEqual(list(charts), [
+            "control-1140-string-empty", "1140-string-folders", "1140-ref-folders", "1140-ref-wide",
+        ])
+        path = "src/ChartsOfCharacteristicTypes/CovTemplate/CovTemplate.mdo"
+        for label, original, size in [
+            ("control-1140-string-empty", "control-ChartOfCharacteristicTypes", 0),
+            ("1140-string-folders", "control-ChartOfCharacteristicTypes", 3),
+            ("1140-ref-folders", "control-1118-typed-folders", 3),
+            ("1140-ref-wide", "control-1118-typed-wide", 275),
+        ]:
+            with self.subTest(label=label):
+                tree, base = charts[label], projects[original]
+                self.assertEqual({**tree, path: base[path]}, base)
+                chart = ET.fromstring(tree[path])
+                self.assertEqual(chart.findtext("hierarchical"), "true")
+                self.assertEqual(chart.findtext("foldersOnTop"), "true")
+                owner = chart.find("type")
+                if "string" in label:
+                    self.assertEqual(owner.findtext("types"), "String")
+                    self.assertEqual(owner.findtext("stringQualifiers/length"), "10")
+                else:
+                    self.assertEqual([n.tag for n in owner], ["types"])
+                    self.assertEqual(owner.findtext("types"), "CatalogRef.Probe")
+                if not size:
+                    self.assertIsNone(chart.find("predefined"))
+                else:
+                    rows = chart.find("predefined")
+                    items = list(rows.iter("items")) + list(rows.iter("content"))
+                    self.assertEqual(len(items), size)
+                    self.assertEqual(len({n.attrib["id"] for n in items}), size)
+                    self.assertEqual([n.findtext("name") for n in items if n.findtext("isFolder") == "true"],
+                                     ["Root", "Group"])
+                    self.assertEqual(rows.findtext("items/content/content/name"), "Leaf")
+                    for item in items:
+                        if item.findtext("isFolder") == "true":
+                            self.assertEqual(len(item.find("type")), 0)
+                        else:
+                            self.assertEqual(ET.tostring(item.find("type")).strip(), ET.tostring(owner).strip())
+
+                # Undo only the intentional edits and check the remaining descriptor byte for byte.
+                xml = tree[path].replace(b"<hierarchical>true</hierarchical>\n  ", b"")
+                if label == "1140-string-folders":
+                    xml = re.sub(rb"\n  <predefined>.*?</predefined>\n", b"", xml, flags=re.DOTALL)
+                elif "ref" in label:
+                    original_type = re.search(rb"<type>.*?</type>", base[path], re.DOTALL)[0]
+                    xml = xml.replace(b"<type><types>CatalogRef.Probe</types></type>", original_type, 1)
+                self.assertEqual(xml, base[path])
+
     def test_implicit_adoption_only_removes_the_owner_binding(self):
         cases = dict(trials.implicit_adoption_cases())
         self.assertEqual(len(cases), 6)
