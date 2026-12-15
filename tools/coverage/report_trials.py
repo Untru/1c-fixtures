@@ -135,6 +135,88 @@ def plain_cases():
   </tabularSections>""")
 
 
+def _trial_id(key):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "urn:1c-fixtures:trials:" + key))
+
+
+def _produced_types(owner, tags=("objectType", "rowType")):
+    entries = "".join(
+        f'<{tag} typeId="{_trial_id(owner + tag)}" valueTypeId="{_trial_id(owner + tag + "-value")}"/>'
+        for tag in tags
+    )
+    return f"<producedTypes>{entries}</producedTypes>"
+
+
+def _add_edt_owner(tree, kind, name, descriptor, *, append=False):
+    collection = kind[0].lower() + kind[1:] + "s"
+    entry = f"<{collection}>{kind}.{name}</{collection}>".encode()
+    # Source and Target follow the existing catalog. Other dependencies
+    # precede the owner that refers to them in Configuration.mdo.
+    if append:
+        end = b"</mdclass:Configuration>"
+        tree = replace(tree, CONFIG, end, entry + end)
+    else:
+        end = b"</languages>"
+        tree = replace(tree, CONFIG, end, end + b"\n  " + entry)
+    tree[f"src/{kind}s/{name}/{name}.mdo"] = descriptor.encode()
+    return tree
+
+
+def _add_edt_catalog(tree, name, *, rows=False):
+    path = INPUTS / "Catalog/src/Catalogs/CovTemplate/CovTemplate.mdo"
+    descriptor = path.read_bytes().decode().replace("CovTemplate", name)
+    # Clone the catalog with separate object and generated type identities.
+    descriptor = re.sub(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}",
+                        lambda match: _trial_id(name + match[0]), descriptor)
+    if rows:
+        attributes = "".join(
+            f'<attributes uuid="{_trial_id(name + field)}"><name>{field}</name>'
+            '<type><types>Boolean</types></type></attributes>'
+            for field in ("Key", "Value")
+        )
+        section = (f'<tabularSections uuid="{_trial_id(name)}">{_produced_types(name)}'
+                   f'<name>Rows</name>{attributes}</tabularSections>')
+        descriptor = descriptor.replace("</mdclass:Catalog>", section + "</mdclass:Catalog>")
+    return _add_edt_owner(tree, "Catalog", name, descriptor, append=rows)
+
+
+def bootstrap_cases():
+    """Complete the standalone EDT projects while retaining the original PMF and case order."""
+    for label, tree in plain_cases():
+        if label in ("1118-unknown-type", "1118-unknown-type-wide",
+                     "1118-fill-nondefault", "1118-predefined"):
+            continue
+        path, = [p for p in tree if p.endswith("/CovTemplate.mdo")]
+        if label == "1112-search":
+            form = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<mdclass:CommonForm xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" '
+                    f'uuid="{_trial_id("commonform")}"><name>Probe</name>'
+                    '<formType>Managed</formType></mdclass:CommonForm>')
+            tree = _add_edt_owner(tree, "CommonForm", "Probe", form)
+        elif label == "1112-characteristics":
+            for name in ("Source", "Target"):
+                tree = _add_edt_catalog(tree, name, rows=True)
+        elif label in ("control-value-field", "1118-value-field"):
+            tree = dict(tree)
+            tree[path] = re.sub(
+                rb"(<(?:object|key|type|value)Field>)(Ref|Key|Property|Value)<",
+                lambda m: m[1] + f"0:{_trial_id(m[2].decode())}<".encode(), tree[path],
+            )
+        elif label in ("control-1118-fill", "1118-fill", "control-1112-choice", "1112-choice"):
+            rows = b"<name>Rows</name>"
+            tree = replace(tree, path, rows, _produced_types("trial").encode() + rows)
+            if label == "1112-choice":
+                types = _produced_types("Kind", ("refType", "managerType", "listType"))
+                enum = f"""<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="{_trial_id('Kind')}">
+{types}
+<name>Kind</name><enumValues uuid="{_trial_id('Test')}"><name>Test</name></enumValues></mdclass:Enum>"""
+                tree = _add_edt_owner(tree, "Enum", "Kind", enum)
+        elif label in ("control-1118-typed-folders", "control-1118-typed-wide"):
+            tree = _add_edt_catalog(tree, "Probe")
+        yield label, tree
+
+
 def extension_base(tree):
     return {".project": tree[".project"], "DT-INF/PROJECT.PMF": tree["PROJECT.PMF"],
             CONFIG: tree["Configuration.mdo"]}
