@@ -18,6 +18,66 @@ class ReportInputs(unittest.TestCase):
                         with self.subTest(label=label, name=name):
                             ET.fromstring(data)
 
+    def test_bootstrap_cases_preserve_controls_order_and_runtime(self):
+        plain = dict(trials.plain_cases())
+        incomplete = {"1118-unknown-type", "1118-unknown-type-wide",
+                      "1118-fill-nondefault", "1118-predefined"}
+        projects = list(trials.bootstrap_cases())
+        self.assertEqual([label for label, _ in projects], [k for k in plain if k not in incomplete])
+        self.assertEqual([k for k, tree in projects if tree == plain[k]], [
+            "control-Catalog", "1111-formatter", "control-Document", "control-DataProcessor",
+            "control-BusinessProcess", "control-ChartOfCharacteristicTypes",
+        ])
+        self.assertEqual(projects, list(trials.bootstrap_cases()))
+        for label, tree in projects:
+            with self.subTest(label=label):
+                pmf = "DT-INF/PROJECT.PMF"
+                self.assertEqual(tree[pmf], plain[label][pmf])
+                ids = []
+                for path, data in tree.items():
+                    if not path.endswith(".mdo"):
+                        continue
+                    obj = ET.fromstring(data)
+                    for section in obj.findall("tabularSections"):
+                        self.assertEqual([t.tag for t in section.find("producedTypes")],
+                                         ["objectType", "rowType"])
+                    for item in obj.findall(".//producedTypes/*"):
+                        ids.extend((item.attrib["typeId"], item.attrib["valueTypeId"]))
+                self.assertEqual(len(ids), len(set(ids)))
+
+    def test_bootstrap_projects_declare_dependencies_and_field_ids(self):
+        projects = dict(trials.bootstrap_cases())
+        for label, refs in [
+            ("1112-search", ["CommonForm.Probe", "Catalog.CovTemplate"]),
+            ("1112-characteristics", ["Catalog.CovTemplate", "Catalog.Source", "Catalog.Target"]),
+            ("1112-choice", ["Enum.Kind", "BusinessProcess.CovTemplate", "Task.CovTask"]),
+            ("control-1118-typed-folders", ["Catalog.Probe", "ChartOfCharacteristicTypes.CovTemplate"]),
+            ("control-1118-typed-wide", ["Catalog.Probe", "ChartOfCharacteristicTypes.CovTemplate"]),
+        ]:
+            with self.subTest(label=label):
+                tree = projects[label]
+                config = list(ET.fromstring(tree[trials.CONFIG]))
+                start = [n.tag for n in config].index("languages") + 1
+                owners = [n for n in config[start:] if n.tag != "defaultSearchForm"]
+                self.assertEqual([n.text for n in owners], refs)
+                for owner in owners:
+                    folder = owner.tag[0].upper() + owner.tag[1:]
+                    kind, name = owner.text.split(".")
+                    obj = ET.fromstring(tree[f"src/{folder}/{name}/{name}.mdo"])
+                    self.assertEqual(obj.tag.split("}")[-1], kind)
+                    self.assertEqual(obj.findtext("name"), name)
+                    if name in ("Source", "Target"):
+                        section = obj.find("tabularSections")
+                        self.assertEqual(section.findtext("name"), "Rows")
+                        self.assertEqual([n.text for n in section.findall("attributes/name")], ["Key", "Value"])
+
+        for label, count in [("control-value-field", 4), ("1118-value-field", 3)]:
+            doc = ET.fromstring(projects[label]["src/Documents/CovTemplate/CovTemplate.mdo"])
+            fields = doc.find("characteristics")
+            self.assertEqual(len(fields), count)
+            for field in fields:
+                self.assertRegex(field.text, r"^0:[a-f0-9-]{36}$")
+
     def test_implicit_adoption_only_removes_the_owner_binding(self):
         cases = dict(trials.implicit_adoption_cases())
         self.assertEqual(len(cases), 6)
