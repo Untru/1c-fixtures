@@ -9,7 +9,7 @@ class ReportInputs(unittest.TestCase):
     def test_generated_documents_are_well_formed(self):
         seen = set()
         for generate in (trials.plain_cases, trials.extension_cases, trials.implicit_adoption_cases,
-                         trials.form_cases, trials.sources):
+                         trials.form_cases, trials.fresh_form_cases, trials.sources):
             for label, tree in generate():
                 self.assertNotIn(label, seen)
                 seen.add(label)
@@ -370,6 +370,68 @@ class ReportInputs(unittest.TestCase):
                 for name, data in src.items():
                     if name.endswith(".xml"):
                         ET.fromstring(data)
+
+    def test_fresh_form_bindings_and_save_members(self):
+        paths = {
+            "1110-number": ["Rows", "Rows.Owner.Number", "Rows.Item"],
+            "1117-parent": ["Rows", "Rows.Owner.Parent", "Rows.Item"],
+            "1117-posted": ["Object.Rows", "Object.Rows.Doc.Posted"],
+            "1117-active-alone": ["Rows", "Rows.Active"],
+            "1117-period-save": ["Объект.Период"],
+        }
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            cases = dict(trials.fresh_form_cases(build))
+            self.assertEqual(list(cases), [*paths, "1117-picture-distinct", "1117-picture-shared",
+                                           "1117-picture-shadow"])
+            for label, expected in paths.items():
+                with self.subTest(build=build, label=label):
+                    form = ET.fromstring(cases[label][trials.FORM])
+                    self.assertEqual([p.text for p in form.findall(".//{*}DataPath")], expected)
+            active = ET.fromstring(cases["1117-active-alone"][trials.FORM])
+            editor, = active.findall(".//{*}CheckBoxField")
+            self.assertEqual(editor.get("name"), "RowsАктивность")
+            self.assertEqual(editor.findtext("{*}DataPath"), "Rows.Active")
+
+            saved = cases["1117-period-save"]
+            attr, = ET.fromstring(saved[trials.FORM]).findall("{*}Attributes/{*}Attribute")
+            self.assertEqual(attr.findtext("{*}Type/{*}Type"), "cfg:DataProcessorObject.CovExplanation_Cov")
+            self.assertEqual([p.text for p in attr.findall("{*}Save/{*}Field")],
+                             ["Объект.Период", "Объект.Flag"])
+            ids = []
+            for owner in ("CovTemplate", "CovExplanation_Cov"):
+                obj = ET.fromstring(saved[f"DataProcessors/{owner}.xml"])
+                members = obj.findall("{*}DataProcessor/{*}ChildObjects/{*}Attribute")
+                self.assertEqual([m.findtext("{*}Properties/{*}Name") for m in members], ["Период", "Flag"])
+                ids.append([m.get("uuid") for m in members])
+            self.assertEqual(ids[0][0], ids[1][0])
+            self.assertNotEqual(ids[0][1], ids[1][1])
+
+    def test_fresh_picture_controls_vary_only_column_id_or_foreign_name(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            with self.subTest(build=build):
+                cases = dict(trials.fresh_form_cases(build))
+                shared = cases["1117-picture-shared"]
+                first, other = "DataProcessors/CovTemplate.xml", "DataProcessors/CovExplanation_Cov.xml"
+                self.assertEqual(trials.replace(cases["1117-picture-distinct"], other,
+                                                b"e7000000-0022-4000-8000-000000000202",
+                                                b"e7000000-0022-4000-8000-000000000102"), shared)
+                self.assertEqual(trials.replace(shared, first, b"<Name>Doc</Name>", b"<Name>RowsOwner</Name>"),
+                                 cases["1117-picture-shadow"])
+                column = ".//{*}TabularSection/{*}ChildObjects/{*}Attribute"
+                local = ET.fromstring(shared[other]).find(column)
+                self.assertEqual(local.get("uuid"), ET.fromstring(shared[first]).find(column).get("uuid"))
+                self.assertEqual(local.findtext("{*}Properties/{*}Name"), "Owner")
+                self.assertEqual(local.findtext("{*}Properties/{*}Type/{*}Type"), "xs:decimal")
+                form = ET.fromstring(shared[trials.FORM])
+                self.assertEqual(form.findtext(".//{*}Attribute/{*}Type/{*}Type"),
+                                 "cfg:DataProcessorObject.CovExplanation_Cov")
+                picture, = form.findall(".//{*}Table/{*}ChildItems/{*}PictureField")
+                self.assertEqual(picture.get("name"), "RowsOwner")
+                self.assertEqual(picture.findtext("{*}DataPath"), "Object.Rows.Owner")
+                self.assertEqual(picture.findtext("{*}ValuesPicture/{*}Ref"), "CommonPicture.CovTemplate")
+                self.assertIn("CommonPictures/CovTemplate.xml", shared)
+                self.assertEqual(ET.fromstring(shared["Configuration.xml"]).findtext(".//{*}CommonPicture"),
+                                 "CovTemplate")
 
     def test_record_set_binding_has_a_subordinate_register(self):
         for build in ("8.3.27.2214", "8.5.1.1150"):

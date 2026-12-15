@@ -477,11 +477,15 @@ def document_field(build, member):
     return replace(src, FORM, b"<Attributes/>", fields)
 
 
+def _boolean_attribute(name, suffix):
+    return f"""<Attribute uuid="e7000000-0022-4000-8000-00000000010{suffix}">
+      <Properties><Name>{name}</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
+      </Attribute>"""
+
+
 def saved_processor_field(build):
     src = add_form_owner(form_probe(build, "InputField"), build, "DataProcessor")
-    attrs = "".join(f"""<Attribute uuid="e7000000-0022-4000-8000-00000000010{i}">
-      <Properties><Name>{name}</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
-      </Attribute>""" for i, name in enumerate(("Период", "Flag")))
+    attrs = _boolean_attribute("Период", 0) + _boolean_attribute("Flag", 1)
     src = replace(src, "DataProcessors/CovTemplate.xml", b"<ChildObjects/>",
                   ("<ChildObjects>" + attrs + "</ChildObjects>").encode())
     typed = "<Type><v8:Type>cfg:DataProcessorObject.CovTemplate</v8:Type></Type>"
@@ -593,12 +597,15 @@ def form_uppercase_owner_cases(build=BUILD):
             yield f"1147-uppercase-{mode}-{owner}", tree
 
 
-def table_field(src, build, kind, name, root, member, representation=""):
+def _table_editor(build, kind, name, path):
     child = form_probe(build, kind)[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
     for offset in range(3):
         child = child.replace(f'id="{offset+1}"', f'id="{21+offset}"')
-    child = child.replace("Probe", name).replace("<ContextMenu ",
-                                                f"<DataPath>{root}.{member}</DataPath><ContextMenu ")
+    return child.replace("Probe", name).replace("<ContextMenu ", f"<DataPath>{path}</DataPath><ContextMenu ")
+
+
+def table_field(src, build, kind, name, root, member, representation=""):
+    child = _table_editor(build, kind, name, f"{root}.{member}")
     src[FORM] = src[FORM].replace(b"Probe", b"Rows")
     tag = b'<Table name="Rows" id="1">'
     src = replace(src, FORM, tag, tag + f"{representation}<DataPath>{root}</DataPath>".encode())
@@ -615,7 +622,7 @@ def reference_cases(build):
     yield "Save-Owner", saved_processor_field(build)
 
 
-def register_form(build, member):
+def register_form(build, member, *, current_editor=True):
     """A nonperiodic record set with a table and a localized field editor."""
     src = form_probe(build, "Table")
     reg = "InformationRegisters/CovTemplate.xml"
@@ -628,16 +635,53 @@ def register_form(build, member):
     kind = "InputField" if member == "LineNumber" else "CheckBoxField"
     name = "RowsНомерСтроки" if member == "LineNumber" else "RowsАктивность"
     src = table_field(src, build, kind, name, "Rows", member, "<Representation>List</Representation>")
+    src = replace(src, FORM, b"<Attributes/>", b"""<Attributes><Attribute name="Rows" id="1">
+      <Type><v8:Type>cfg:InformationRegisterRecordSet.CovTemplate</v8:Type></Type>
+      </Attribute></Attributes>""")
+    if not current_editor:
+        return src
     # A second editor outside the table addresses the current row through Items.
     current = src[FORM].decode().split("<ChildItems>")[2].split("</ChildItems>")[0]
     current = current.replace("Rows." + member, "Items.Rows.CurrentData." + member)
     current = current.replace(name, "Current" + member)
     for offset in range(3):
         current = current.replace(f'id="{21+offset}"', f'id="{51+offset}"')
-    src = replace(src, FORM, b"</Table>", b"</Table>" + current.encode())
-    return replace(src, FORM, b"<Attributes/>", b"""<Attributes><Attribute name="Rows" id="1">
-      <Type><v8:Type>cfg:InformationRegisterRecordSet.CovTemplate</v8:Type></Type>
-      </Attribute></Attributes>""")
+    return replace(src, FORM, b"</Table>", b"</Table>" + current.encode())
+
+
+def fresh_form_cases(build=BUILD):
+    """Complete source trees for fresh builds of the #1110 and #1117 form bindings."""
+    yield "1110-number", reference_form(build, "BusinessProcess", "Number")
+    yield "1117-parent", reference_form(build, "Catalog", "Parent")
+    yield "1117-posted", document_field(build, "Posted")
+    yield "1117-active-alone", register_form(build, "Active", current_editor=False)
+
+    # Both processors share Период's UUID, but each has its own Flag.
+    owner = "DataProcessors/CovExplanation_Cov.xml"
+    src = dict(form_owner_cases(build))["1147-shared-CovExplanation_Cov"]
+    src = replace(src, owner, b"</ChildObjects>", _boolean_attribute("Flag", 9).encode() + b"</ChildObjects>")
+    yield "1117-period-save", replace(src, FORM, b"</Save>", "<Field>Объект.Flag</Field></Save>".encode())
+
+    picture = "CommonPictures/CovTemplate.xml"
+    editor = _table_editor(build, "PictureField", "RowsOwner", "Object.Rows.Owner")
+    editor = editor.replace("</DataPath>", "</DataPath><TitleLocation>None</TitleLocation>"
+                            "<EditMode>EnterOnInput</EditMode><ValuesPicture>"
+                            "<xr:Ref>CommonPicture.CovTemplate</xr:Ref>"
+                            "<xr:LoadTransparent>false</xr:LoadTransparent></ValuesPicture>")
+    for label, src in form_column_owner_cases(build):
+        old, = re.findall(rb"<CheckBoxField .*?</CheckBoxField>", src[FORM], re.DOTALL)
+        src = replace(src, FORM, old, editor.strip().encode())
+        src[picture] = (ROOT / build / "combined/native" / picture).read_bytes()
+        src = declare_owner(src, "CommonPicture", "CovTemplate")
+        src = replace(src, owner, b"<v8:Type>cfg:DocumentRef.CovTemplate</v8:Type>",
+                      b"<v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>3</v8:Digits>"
+                      b"<v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign>"
+                      b"</v8:NumberQualifiers>")
+        mode = label.removeprefix("1147-column-")
+        yield f"1117-picture-{mode}", src
+        if mode == "shared":
+            yield "1117-picture-shadow", replace(src, "DataProcessors/CovTemplate.xml",
+                                                 b"<Name>Doc</Name>", b"<Name>RowsOwner</Name>")
 
 
 def movement_form(build, member):
