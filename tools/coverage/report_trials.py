@@ -217,6 +217,29 @@ def bootstrap_cases():
         yield label, tree
 
 
+def chart_bootstrap_cases():
+    """Hierarchical charts with matching owner and leaf types for first application."""
+    projects = dict(bootstrap_cases())
+    kind = "ChartOfCharacteristicTypes"
+    path = "src/ChartsOfCharacteristicTypes/CovTemplate/CovTemplate.mdo"
+
+    def hierarchical(label):
+        anchor = b"<foldersOnTop>true</foldersOnTop>"
+        return replace(projects[label], path, anchor, b"<hierarchical>true</hierarchical>\n  " + anchor)
+
+    control = hierarchical("control-" + kind)
+    yield "control-1140-string-empty", control
+
+    # Copy the complete String(10) declaration, including its qualifiers, to the leaf.
+    string_type, = re.findall(rb"<type>.*?</type>", control[path], re.DOTALL)
+    tree = child(control, path, kind, predefined_trials("String", False))
+    yield "1140-string-folders", replace(tree, path, b"<type><types>String</types></type>", string_type)
+
+    for size in ("folders", "wide"):
+        tree = hierarchical("control-1118-typed-" + size)
+        yield "1140-ref-" + size, replace(tree, path, string_type, b"<type><types>CatalogRef.Probe</types></type>")
+
+
 def extension_base(tree):
     return {".project": tree[".project"], "DT-INF/PROJECT.PMF": tree["PROJECT.PMF"],
             CONFIG: tree["Configuration.mdo"]}
