@@ -192,6 +192,52 @@ class ReportInputs(unittest.TestCase):
                             )
                     self.assertEqual(normalized, shared)
 
+    def test_column_owner_varies_only_the_second_column_uuid(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            with self.subTest(build=build):
+                cases = dict(trials.form_column_owner_cases(build))
+                self.assertEqual(list(cases), ["1147-column-distinct", "1147-column-shared"])
+                shared = cases["1147-column-shared"]
+                distinct = cases["1147-column-distinct"]
+                other = "DataProcessors/CovExplanation_Cov.xml"
+                self.assertEqual(trials.replace(distinct, other, b"e7000000-0022-4000-8000-000000000202",
+                                                b"e7000000-0022-4000-8000-000000000102"), shared)
+                form = ET.fromstring(shared[trials.FORM])
+                attr, = form.findall("{*}Attributes/{*}Attribute")
+                self.assertEqual(attr.findtext("{*}Type/{*}Type"), "cfg:DataProcessorObject.CovExplanation_Cov")
+                self.assertEqual([n.text for n in form.iterfind(".//{*}DataPath")],
+                                 ["Object.Rows", "Object.Rows.Owner.Posted"])
+                ids = set()
+                for owner, column in (("CovTemplate", "Doc"), ("CovExplanation_Cov", "Owner")):
+                    xml = ET.fromstring(shared[f"DataProcessors/{owner}.xml"])
+                    section, = xml.findall("{*}DataProcessor/{*}ChildObjects/{*}TabularSection")
+                    ids.add(section.get("uuid"))
+                    for generated in section.findall("{*}InternalInfo/{*}GeneratedType"):
+                        self.assertEqual(generated.get("name"), f"DataProcessor{generated.get('category')}.{owner}.Rows")
+                        ids.update(n.text for n in generated)
+                    member, = section.findall("{*}ChildObjects/{*}Attribute")
+                    self.assertEqual(member.get("uuid"), "e7000000-0022-4000-8000-000000000102")
+                    self.assertEqual(member.findtext("{*}Properties/{*}Name"), column)
+                    self.assertEqual(member.findtext("{*}Properties/{*}Type/{*}Type"), "cfg:DocumentRef.CovTemplate")
+                self.assertEqual(len(ids), 10)
+
+    def test_composite_owner_retains_the_renamed_member_with_or_without_save(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            with self.subTest(build=build):
+                cases = dict(trials.form_composite_owner_cases(build))
+                self.assertEqual(list(cases), ["1147-composite-with-save", "1147-composite-no-save"])
+                saved = cases["1147-composite-with-save"]
+                base = dict(trials.form_owner_cases(build))["1147-shared-renamed-CovExplanation_Cov"]
+                self.assertEqual(trials.replace(saved, trials.FORM, b"<v8:Type>xs:string</v8:Type>", b""), base)
+                save = "<Save><Field>Объект.СвойПериод</Field></Save>".encode()
+                self.assertEqual(trials.replace(saved, trials.FORM, save, b""), cases["1147-composite-no-save"])
+                for tree in cases.values():
+                    form = ET.fromstring(tree[trials.FORM])
+                    attr, = form.findall("{*}Attributes/{*}Attribute")
+                    self.assertEqual([n.text for n in attr.findall("{*}Type/{*}Type")],
+                                     ["cfg:DataProcessorObject.CovExplanation_Cov", "xs:string"])
+                    self.assertEqual(form.findtext("{*}ChildItems/{*}InputField/{*}DataPath"), "Объект.СвойПериод")
+
     def test_implicit_adoption_only_removes_the_owner_binding(self):
         cases = dict(trials.implicit_adoption_cases())
         self.assertEqual(len(cases), 6)
