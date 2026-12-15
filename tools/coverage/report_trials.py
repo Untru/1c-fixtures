@@ -515,6 +515,41 @@ def form_owner_cases(build=BUILD):
             yield f"1147-{mode}-{owner}", replace(tree, FORM, attrs, fields.encode())
 
 
+def form_column_owner_cases(build=BUILD):
+    """Keep section and generated type IDs distinct while varying only the document column ID."""
+    other = "CovExplanation_Cov"
+    path = f"DataProcessors/{other}.xml"
+    src = add_form_owner(document_field(build, "Posted"), build, "DataProcessor", other)
+    section, = re.findall(rb"<ChildObjects><TabularSection .*?</TabularSection></ChildObjects>",
+                          src["DataProcessors/CovTemplate.xml"], re.DOTALL)
+    second = (section.replace(b".CovTemplate.Rows", f".{other}.Rows".encode())
+              .replace(b"ec000000-", b"ec111111-")
+              .replace(b"e7000000-0022-4000-8000-000000000101", b"e7000000-0022-4000-8000-000000000201")
+              .replace(b"<Name>Doc</Name>", b"<Name>Owner</Name>"))
+    src = replace(src, path, b"<ChildObjects/>", second)
+    src = replace(src, FORM, b"DataProcessorObject.CovTemplate", f"DataProcessorObject.{other}".encode())
+    src = replace(src, FORM, b"Object.Rows.Doc.Posted", b"Object.Rows.Owner.Posted")
+    yield "1147-column-distinct", replace(src, path, b"e7000000-0022-4000-8000-000000000102",
+                                          b"e7000000-0022-4000-8000-000000000202")
+    yield "1147-column-shared", src
+
+
+def form_composite_owner_cases(build=BUILD):
+    """Add a scalar alternative to the single processor type, with and without a saved field."""
+    src = dict(form_owner_cases(build))["1147-shared-renamed-CovExplanation_Cov"]
+    src = replace(src, FORM, b"</v8:Type>", b"</v8:Type><v8:Type>xs:string</v8:Type>")
+    yield "1147-composite-with-save", src
+    save = "<Save><Field>Объект.СвойПериод</Field></Save>".encode()
+    yield "1147-composite-no-save", replace(src, FORM, save, b"")
+
+
+def form_ambiguous_owner_cases(build=BUILD):
+    """Both candidate processors declare the same UUID under different member names."""
+    for label, tree in form_composite_owner_cases(build):
+        yield label.replace("composite", "ambiguous"), replace(
+            tree, FORM, b"xs:string", b"cfg:DataProcessorObject.CovTemplate")
+
+
 def table_field(src, build, kind, name, root, member, representation=""):
     child = form_probe(build, kind)[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
     for offset in range(3):
