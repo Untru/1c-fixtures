@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "collection": "CommonForms",
+  "corpus": "clean-room-corpus-regressions",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovEnglishSheetEmpty",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovEnglishSheetEmpty.xml"
+      },
+      "source": "generated:English embedded spreadsheet without cells"
+    },
+    {
+      "name": "CovEnglishSheetMerged",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovEnglishSheetMerged.xml"
+      },
+      "source": "generated:English embedded spreadsheet without cells"
+    },
+    {
+      "name": "CovEnglishSheetNamed",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovEnglishSheetNamed.xml"
+      },
+      "source": "generated:English embedded spreadsheet without cells"
+    }
+  ],
+  "template_files": {
+    "Ext/Form.xml": "bodies/empty.xml"
+  }
+}

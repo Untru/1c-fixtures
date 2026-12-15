@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "set": "8.5.1.1529-xml-2.21-corpus-empty-embedded-sheets",
+  "collection": "CommonForms",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-15",
+    "platform_version": "8.5.1.1529",
+    "source_version": "2.21",
+    "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "9935402c768b9a08db390a641a6b0938764f5f764c1e0911e5f0ef57dc0cece6",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 83564,
+    "decoded_sha256": "db6d3774937cd2f43f8c88773c6638330ceb7a00500a9f0aa82ed98467fe259c",
+    "encoded_sha256": "8306b91c7e1abefb21f89cd0307305735832ba4bb41eae2cba112ce5bcf02c8e"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 11265,
+          "sha256": "67e3e16af2da89d245ef27b1574edbd6a63f934be5094623dad3de1847987768"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1306,
+          "sha256": "9af5a667de5ea34622b685dad6625c6fb1acccd6c0972373d272b93ed227a6f8"
+        }
+      ]
+    },
+    {
+      "name": "CovEmptySheetTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEmptySheetTemplate/Ext/Form.xml",
+          "size": 1090,
+          "sha256": "2ec4f73b5ce4575ee6b49ff37548185055a3dff8c6dc079381cc90eae923e482"
+        },
+        {
+          "path": "CommonForms/CovEmptySheetTemplate.xml",
+          "size": 1635,
+          "sha256": "883205604a5926ddc6e1fcce71c0c981148a3084599c381083bf15d186017131"
+        }
+      ]
+    },
+    {
+      "name": "CovEnglishSheetEmpty",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:English embedded spreadsheet without cells",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEnglishSheetEmpty/Ext/Form.xml",
+          "size": 2251,
+          "sha256": "1b378df0a4c1cbd9543b0ca8c137452d765aa9d1c39d0b8f4d865b6af5b3bd5a"
+        },
+        {
+          "path": "CommonForms/CovEnglishSheetEmpty.xml",
+          "size": 1634,
+          "sha256": "c4e60778c1eddd03fd07944c07bb4961a79e4ea622aa13532985b690c56e292a"
+        }
+      ]
+    },
+    {
+      "name": "CovEnglishSheetMerged",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:English embedded spreadsheet without cells",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEnglishSheetMerged/Ext/Form.xml",
+          "size": 2560,
+          "sha256": "bb8994be2a0d2c2821498418f4f460f50ae4031646878e7c6545c38ac8c0f438"
+        },
+        {
+          "path": "CommonForms/CovEnglishSheetMerged.xml",
+          "size": 1635,
+          "sha256": "bba05fd95a495e149a1e606ecadb5e0d71e68e0887cf46a354ce904b91011c2c"
+        }
+      ]
+    },
+    {
+      "name": "CovEnglishSheetNamed",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:English embedded spreadsheet without cells",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEnglishSheetNamed/Ext/Form.xml",
+          "size": 2902,
+          "sha256": "b64d1166291769902cf8d70fec96c4c8b51137d9d5c8bc629697c0a12b470786"
+        },
+        {
+          "path": "CommonForms/CovEnglishSheetNamed.xml",
+          "size": 1634,
+          "sha256": "986d912f2cbdbea45b111bc2f2faf399dd4756c61756853f8b05574269f1f449"
+        }
+      ]
+    }
+  ]
+}

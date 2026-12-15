@@ -8235,6 +8235,30 @@
       "native_xml": "CommonForms/CovEmbeddedSpreadsheetCells/Ext/Form.xml"
     },
     {
+      "entry": "73bf4d76-9db6-53f4-93fa-6567d8001205.0",
+      "source_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a",
+      "stored_sha256": "badf84b43b988dcff8ee6af5a736cee07c2df12f0d7778904acc97f1fc0237d7",
+      "native_xml": "CommonForms/CovEmptySheetTemplate/Ext/Form.xml"
+    },
+    {
+      "entry": "c6b35966-3d8c-58b9-ba90-20ffcd3a11a3.0",
+      "source_sha256": "76b9d5b63b7c32ccbcefacd0316a21ea86c7538b12845b5cf04659abf3bc4657",
+      "stored_sha256": "ca432eb345502bc5672d3397766b9be6a7d2bcd434adebb48d01f8cfa99a275f",
+      "native_xml": "CommonForms/CovEnglishSheetEmpty/Ext/Form.xml"
+    },
+    {
+      "entry": "680236c1-dd0a-59b5-8250-0225a049c2cf.0",
+      "source_sha256": "384e9dab8e530932eca129f9075542bc9913e5df8a19b7f7b17593cdcf845fb6",
+      "stored_sha256": "6084e333c048952e96ce95a54b0ad2bbadd3c5facc88c97ce3af99278d4a9897",
+      "native_xml": "CommonForms/CovEnglishSheetMerged/Ext/Form.xml"
+    },
+    {
+      "entry": "1c9c76a7-caeb-5197-ab3d-70bdd9a29830.0",
+      "source_sha256": "31714045d7c5abd6607c48ae2c71fa64055cad746e52c64a661ee19eb606333b",
+      "stored_sha256": "bc98459a157bb8d2b81e3f0b38c6667d2491d25c959cd041754ac475a065648e",
+      "native_xml": "CommonForms/CovEnglishSheetNamed/Ext/Form.xml"
+    },
+    {
       "entry": "f5811835-0bbc-5c65-a8b1-a6b08e5160e5.0",
       "source_sha256": "e5074e32cb18c0518d9fe61fa946a7a3650b889be5c1d858acefa7692e6e2ab0",
       "stored_sha256": "c2fd00a3703aa785fde1ca86ca97213f64896f37461805c41b1e0ccf33f5fd5b",

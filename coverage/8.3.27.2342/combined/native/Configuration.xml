@@ -228,7 +228,7 @@
 			<MainClientApplicationWindowMode>Normal</MainClientApplicationWindowMode>
 			<DefaultInterface/>
 			<DefaultStyle/>
-			<DefaultLanguage/>
+			<DefaultLanguage>Language.Русский</DefaultLanguage>
 			<BriefInformation/>
 			<DetailedInformation/>
 			<Copyright/>
@@ -380,6 +380,10 @@
 			<CommonForm>CovIncludeHelpInContents_true</CommonForm>
 			<CommonForm>CovUseStandardCommands_false</CommonForm>
 			<CommonForm>CovExplanation_Cov</CommonForm>
+			<CommonForm>CovEmptySheetTemplate</CommonForm>
+			<CommonForm>CovEnglishSheetEmpty</CommonForm>
+			<CommonForm>CovEnglishSheetMerged</CommonForm>
+			<CommonForm>CovEnglishSheetNamed</CommonForm>
 			<Catalog>CovTemplate</Catalog>
 			<Catalog>CovHierarchical_true</Catalog>
 			<Catalog>CovHierarchyType_HierarchyOfItems</Catalog>

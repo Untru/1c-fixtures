@@ -1077,6 +1077,10 @@
 			<CommonForm>CovIncludeHelpInContents_true</CommonForm>
 			<CommonForm>CovUseStandardCommands_false</CommonForm>
 			<CommonForm>CovExplanation_Cov</CommonForm>
+			<CommonForm>CovEmptySheetTemplate</CommonForm>
+			<CommonForm>CovEnglishSheetEmpty</CommonForm>
+			<CommonForm>CovEnglishSheetMerged</CommonForm>
+			<CommonForm>CovEnglishSheetNamed</CommonForm>
 			<Catalog>CovBindingGoods</Catalog>
 			<Catalog>CovBindingProducts</Catalog>
 			<Catalog>CovBindingUnits</Catalog>
