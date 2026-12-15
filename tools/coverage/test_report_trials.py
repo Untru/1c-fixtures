@@ -148,13 +148,15 @@ class ReportInputs(unittest.TestCase):
         self.assertEqual(len({n.attrib["id"] for n in nodes}), len(nodes))
         self.assertEqual(len({n.findtext("code") for n in nodes}), len(nodes))
 
-    def test_saved_field_varies_only_its_owner_or_duplicate_member_id(self):
+    def test_saved_field_varies_only_its_owner_or_member_identity(self):
         first, other = "CovTemplate", "CovExplanation_Cov"
         second_path = f"DataProcessors/{other}.xml"
         shared_id = b"e7000000-0022-4000-8000-000000000100"
         for build in ("8.3.27.2214", "8.5.1.1150"):
             cases = dict(trials.form_owner_cases(build))
-            self.assertEqual(len(cases), 4)
+            self.assertEqual(list(cases), [f"1147-{mode}-{name}"
+                                           for mode in ("distinct", "shared", "shared-renamed")
+                                           for name in (first, other)])
             control = cases["1147-shared-CovTemplate"]
             for name in (first, other):
                 processor = ET.fromstring(control[f"DataProcessors/{name}.xml"])
@@ -178,6 +180,17 @@ class ReportInputs(unittest.TestCase):
                     self.assertNotEqual(distinct[second_path], shared[second_path])
                     self.assertEqual(trials.replace(distinct, second_path,
                                                     b"e7000000-0022-4000-8000-000000000105", shared_id), shared)
+                    renamed = cases[f"1147-shared-renamed-{owner}"]
+                    normalized = trials.replace(renamed, second_path, "<Name>СвойПериод</Name>".encode(),
+                                                "<Name>Период</Name>".encode())
+                    if owner == other:
+                        for tag in ("DataPath", "Field"):
+                            normalized = trials.replace(
+                                normalized, trials.FORM,
+                                f"<{tag}>Объект.СвойПериод</{tag}>".encode(),
+                                f"<{tag}>Объект.Период</{tag}>".encode(),
+                            )
+                    self.assertEqual(normalized, shared)
 
     def test_implicit_adoption_only_removes_the_owner_binding(self):
         cases = dict(trials.implicit_adoption_cases())

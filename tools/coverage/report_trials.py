@@ -494,23 +494,25 @@ def saved_processor_field(build):
 
 
 def form_owner_cases(build=BUILD):
-    """Vary only the form owner and whether two processors share an attribute UUID."""
+    """Vary the owner, attribute UUID and name independently of the editor name."""
     other = "CovExplanation_Cov"
     src = add_form_owner(saved_processor_field(build), build, "DataProcessor", other)
-    src = replace(src, FORM, "Другой.Период".encode(), "Объект.Период".encode())
     src[FORM] = src[FORM].replace(b"Probe", "Период".encode())
     attrs, = re.findall(rb"<Attributes>.*?</Attributes>", src[FORM], re.DOTALL)
-    for mode, suffix in (("distinct", 5), ("shared", 0)):
+    for mode, suffix, name in (("distinct", 5, "Период"), ("shared", 0, "Период"),
+                               ("shared-renamed", 0, "СвойПериод")):
         member = f"""<ChildObjects><Attribute uuid="e7000000-0022-4000-8000-00000000010{suffix}">
-          <Properties><Name>Период</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
+          <Properties><Name>{name}</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
         </Attribute></ChildObjects>"""
         pair = replace(src, f"DataProcessors/{other}.xml", b"<ChildObjects/>", member.encode())
         for owner in ("CovTemplate", other):
+            binding = "Объект." + (name if owner == other else "Период")
+            tree = replace(pair, FORM, "Другой.Период".encode(), binding.encode())
             fields = f"""<Attributes><Attribute name="Объект" id="1">
               <Type><v8:Type>cfg:DataProcessorObject.{owner}</v8:Type></Type>
-              <MainAttribute>true</MainAttribute><Save><Field>Объект.Период</Field></Save>
+              <MainAttribute>true</MainAttribute><Save><Field>{binding}</Field></Save>
             </Attribute></Attributes>"""
-            yield f"1147-{mode}-{owner}", replace(pair, FORM, attrs, fields.encode())
+            yield f"1147-{mode}-{owner}", replace(tree, FORM, attrs, fields.encode())
 
 
 def table_field(src, build, kind, name, root, member, representation=""):
