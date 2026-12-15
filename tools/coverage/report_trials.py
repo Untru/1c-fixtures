@@ -550,6 +550,49 @@ def form_ambiguous_owner_cases(build=BUILD):
             tree, FORM, b"xs:string", b"cfg:DataProcessorObject.CovTemplate")
 
 
+def form_linked_owner_cases(build=BUILD):
+    """Share the processor link ID, the target catalog field ID, or both."""
+    owners = {"CovTemplate": "Begin", "CovExplanation_Cov": "End"}
+    forms = dict(form_owner_cases(build))
+    src = forms["1147-shared-CovTemplate"]
+    donor = (ROOT / build / "combined/native/Catalogs/CovBindingProducts.xml").read_bytes()
+    children, = re.findall(rb"<ChildObjects>.*?</ChildObjects>", donor, re.DOTALL)
+    children = children.replace(b"cfg:CatalogRef.CovBindingUnits", b"xs:boolean")
+    for name, field in owners.items():
+        src = add_form_owner(src, build, "Catalog", name)
+        path = f"Catalogs/{name}.xml"
+        if name == "CovExplanation_Cov":
+            # The donors reuse the processor's object and generated type IDs.
+            src[path] = re.sub(rb"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",
+                               lambda m: _trial_id("catalog-" + m[0].decode()).encode(), src[path])
+        src = replace(src, path, b"<ChildObjects/>", children.replace(b"UnitOfMeasure", field.encode()))
+        processor = f"DataProcessors/{name}.xml"
+        src = replace(src, processor, "<Name>Период</Name>".encode(), b"<Name>Link</Name>")
+        src[processor] = src[processor].replace(b"xs:boolean", f"cfg:CatalogRef.{name}".encode(), 1)
+
+    first = replace(src, "Catalogs/CovExplanation_Cov.xml", b"70c725c6-", b"70c725d6-")
+    second = replace(src, "DataProcessors/CovExplanation_Cov.xml", b"e7000000-", b"e700000a-")
+    for mode, pair in (("both", src), ("first", first), ("second", second)):
+        for owner, field in owners.items():
+            form = forms[f"1147-shared-{owner}"][FORM]
+            tree = replace({**pair, FORM: form}, FORM, "<Save><Field>Объект.Период</Field></Save>".encode(), b"")
+            yield f"1147-linked-{mode}-{owner}", replace(
+                tree, FORM, "Объект.Период".encode(), f"Объект.Link.{field}".encode())
+
+
+def form_uppercase_owner_cases(build=BUILD):
+    """Keep both named bindings unchanged while uppercasing only the two field UUIDs."""
+    forms = dict(form_owner_cases(build))
+    owners = ("CovTemplate", "CovExplanation_Cov")
+    for mode, suffix in (("distinct", 5), ("shared-renamed", 0)):
+        for owner in owners:
+            tree = forms[f"1147-{mode}-{owner}"]
+            for name, digit in zip(owners, (0, suffix)):
+                uid = f"e7000000-0022-4000-8000-00000000010{digit}".encode()
+                tree = replace(tree, f"DataProcessors/{name}.xml", uid, uid.upper())
+            yield f"1147-uppercase-{mode}-{owner}", tree
+
+
 def table_field(src, build, kind, name, root, member, representation=""):
     child = form_probe(build, kind)[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
     for offset in range(3):

@@ -253,6 +253,61 @@ class ReportInputs(unittest.TestCase):
                     normalized = trials.replace(tree, trials.FORM, b"cfg:DataProcessorObject.CovTemplate", b"xs:string")
                     self.assertEqual(normalized, composite[label.replace("ambiguous", "composite")])
 
+    def test_linked_owner_separates_processor_and_catalog_member_ids(self):
+        owners = {"CovTemplate": "Begin", "CovExplanation_Cov": "End"}
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            cases = dict(trials.form_linked_owner_cases(build))
+            self.assertEqual(list(cases), [f"1147-linked-{mode}-{owner}" for mode in ("both", "first", "second")
+                                           for owner in owners])
+            for owner, leaf in owners.items():
+                with self.subTest(build=build, owner=owner):
+                    shared = cases[f"1147-linked-both-{owner}"]
+                    form = ET.fromstring(shared[trials.FORM])
+                    attr, = form.findall("{*}Attributes/{*}Attribute")
+                    self.assertEqual(attr.findtext("{*}Type/{*}Type"), f"cfg:DataProcessorObject.{owner}")
+                    self.assertIsNone(attr.find("{*}Save"))
+                    editor = form.find("{*}ChildItems/{*}InputField")
+                    self.assertEqual(editor.get("name"), "Период")
+                    self.assertEqual(editor.findtext("{*}DataPath"), f"Объект.Link.{leaf}")
+                    identities = []
+                    for name, field in owners.items():
+                        processor = ET.fromstring(shared[f"DataProcessors/{name}.xml"])[0]
+                        catalog = ET.fromstring(shared[f"Catalogs/{name}.xml"])[0]
+                        for obj in (processor, catalog):
+                            identities.append(obj.attrib["uuid"])
+                            identities.extend(n.text for n in obj.findall("{*}InternalInfo/{*}GeneratedType/*"))
+                        link = processor.find("{*}ChildObjects/{*}Attribute")
+                        self.assertEqual(link.get("uuid"), "e7000000-0022-4000-8000-000000000100")
+                        self.assertEqual(link.findtext("{*}Properties/{*}Name"), "Link")
+                        self.assertEqual(link.findtext("{*}Properties/{*}Type/{*}Type"), f"cfg:CatalogRef.{name}")
+                        child, = catalog.findall("{*}ChildObjects/{*}Attribute")
+                        self.assertEqual(child.get("uuid"), "70c725c6-f28c-5078-aa6a-9abe0eac6aae")
+                        self.assertEqual(child.findtext("{*}Properties/{*}Name"), field)
+                        self.assertEqual(child.findtext("{*}Properties/{*}Type/{*}Type"), "xs:boolean")
+                    self.assertEqual(len(identities), len(set(identities)))
+                    first = cases[f"1147-linked-first-{owner}"]
+                    second = cases[f"1147-linked-second-{owner}"]
+                    self.assertEqual(trials.replace(first, "Catalogs/CovExplanation_Cov.xml",
+                                                    b"70c725d6-", b"70c725c6-"), shared)
+                    self.assertEqual(trials.replace(second, "DataProcessors/CovExplanation_Cov.xml",
+                                                    b"e700000a-", b"e7000000-"), shared)
+
+    def test_uppercase_owner_changes_only_the_two_processor_attribute_uuids(self):
+        owners = ("CovTemplate", "CovExplanation_Cov")
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            base = dict(trials.form_owner_cases(build))
+            cases = dict(trials.form_uppercase_owner_cases(build))
+            self.assertEqual(list(cases), [f"1147-uppercase-{mode}-{owner}"
+                                           for mode in ("distinct", "shared-renamed") for owner in owners])
+            for mode, suffix in (("distinct", 5), ("shared-renamed", 0)):
+                for owner in owners:
+                    with self.subTest(build=build, mode=mode, owner=owner):
+                        tree = cases[f"1147-uppercase-{mode}-{owner}"]
+                        for name, digit in zip(owners, (0, suffix)):
+                            uid = f"E7000000-0022-4000-8000-00000000010{digit}".encode()
+                            tree = trials.replace(tree, f"DataProcessors/{name}.xml", uid, uid.lower())
+                        self.assertEqual(tree, base[f"1147-{mode}-{owner}"])
+
     def test_implicit_adoption_only_removes_the_owner_binding(self):
         cases = dict(trials.implicit_adoption_cases())
         self.assertEqual(len(cases), 6)
