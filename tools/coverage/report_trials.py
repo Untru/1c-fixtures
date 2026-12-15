@@ -543,6 +543,13 @@ def form_composite_owner_cases(build=BUILD):
     yield "1147-composite-no-save", replace(src, FORM, save, b"")
 
 
+def form_ambiguous_owner_cases(build=BUILD):
+    """Both candidate processors declare the same UUID under different member names."""
+    for label, tree in form_composite_owner_cases(build):
+        yield label.replace("composite", "ambiguous"), replace(
+            tree, FORM, b"xs:string", b"cfg:DataProcessorObject.CovTemplate")
+
+
 def table_field(src, build, kind, name, root, member, representation=""):
     child = form_probe(build, kind)[FORM].decode().split("<ChildItems>")[1].split("</ChildItems>")[0]
     for offset in range(3):

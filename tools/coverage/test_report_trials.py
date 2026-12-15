@@ -238,6 +238,21 @@ class ReportInputs(unittest.TestCase):
                                      ["cfg:DataProcessorObject.CovExplanation_Cov", "xs:string"])
                     self.assertEqual(form.findtext("{*}ChildItems/{*}InputField/{*}DataPath"), "Объект.СвойПериод")
 
+    def test_ambiguous_owner_replaces_only_the_scalar_type(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            with self.subTest(build=build):
+                composite = dict(trials.form_composite_owner_cases(build))
+                cases = dict(trials.form_ambiguous_owner_cases(build))
+                self.assertEqual(list(cases), ["1147-ambiguous-with-save", "1147-ambiguous-no-save"])
+                for label, tree in cases.items():
+                    form = ET.fromstring(tree[trials.FORM])
+                    attr, = form.findall("{*}Attributes/{*}Attribute")
+                    self.assertEqual([n.text for n in attr.findall("{*}Type/{*}Type")],
+                                     ["cfg:DataProcessorObject.CovExplanation_Cov",
+                                      "cfg:DataProcessorObject.CovTemplate"])
+                    normalized = trials.replace(tree, trials.FORM, b"cfg:DataProcessorObject.CovTemplate", b"xs:string")
+                    self.assertEqual(normalized, composite[label.replace("ambiguous", "composite")])
+
     def test_implicit_adoption_only_removes_the_owner_binding(self):
         cases = dict(trials.implicit_adoption_cases())
         self.assertEqual(len(cases), 6)
