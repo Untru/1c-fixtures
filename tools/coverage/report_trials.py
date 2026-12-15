@@ -240,6 +240,34 @@ def chart_bootstrap_cases():
         yield "1140-ref-" + size, replace(tree, path, string_type, b"<type><types>CatalogRef.Probe</types></type>")
 
 
+def mixed_chart_case():
+    """EDT conversion only: three reference kinds in one nested predefined folder."""
+    chart = dict(chart_bootstrap_cases())["control-1140-string-empty"]
+    kind = "ChartOfCharacteristicTypes"
+    path = "src/ChartsOfCharacteristicTypes/CovTemplate/CovTemplate.mdo"
+    members = (("Product", "CatalogRef.Product"),
+               ("Property", "ChartOfCharacteristicTypesRef.Property"),
+               ("Account", "ChartOfAccountsRef.Account"))
+    types = "".join(f"<types>{ref}</types>" for _, ref in members)
+    original, = re.findall(rb"<type>.*?</type>", chart[path], re.DOTALL)
+    chart = replace(chart, path, original, f"<type>{types}</type>".encode())
+    leaves = "".join(f"""
+        <content id="{_trial_id(name)}">
+          <name>{name}</name><description>{name}</description><code>0{i}</code>
+          <type><types>{ref}</types></type>
+        </content>""" for i, (name, ref) in enumerate(members, 3))
+    return child(chart, path, kind, f"""
+  <predefined>
+    <items id="{_trial_id("Root")}">
+      <name>Root</name><description>Root</description><isFolder>true</isFolder><code>01</code><type/>
+      <content id="{_trial_id("Group")}">
+        <name>Group</name><description>Group</description><isFolder>true</isFolder><code>02</code><type/>
+        {leaves}
+      </content>
+    </items>
+  </predefined>""")
+
+
 def extension_base(tree):
     return {".project": tree[".project"], "DT-INF/PROJECT.PMF": tree["PROJECT.PMF"],
             CONFIG: tree["Configuration.mdo"]}
@@ -463,6 +491,26 @@ def saved_processor_field(build):
       {typed}</Attribute></Attributes>"""
     src = replace(src, FORM, b"<ContextMenu ", "<DataPath>Другой.Период</DataPath><ContextMenu ".encode())
     return replace(src, FORM, b"<Attributes/>", fields.encode())
+
+
+def form_owner_cases(build=BUILD):
+    """Vary only the form owner and whether two processors share an attribute UUID."""
+    other = "CovExplanation_Cov"
+    src = add_form_owner(saved_processor_field(build), build, "DataProcessor", other)
+    src = replace(src, FORM, "Другой.Период".encode(), "Объект.Период".encode())
+    src[FORM] = src[FORM].replace(b"Probe", "Период".encode())
+    attrs, = re.findall(rb"<Attributes>.*?</Attributes>", src[FORM], re.DOTALL)
+    for mode, suffix in (("distinct", 5), ("shared", 0)):
+        member = f"""<ChildObjects><Attribute uuid="e7000000-0022-4000-8000-00000000010{suffix}">
+          <Properties><Name>Период</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
+        </Attribute></ChildObjects>"""
+        pair = replace(src, f"DataProcessors/{other}.xml", b"<ChildObjects/>", member.encode())
+        for owner in ("CovTemplate", other):
+            fields = f"""<Attributes><Attribute name="Объект" id="1">
+              <Type><v8:Type>cfg:DataProcessorObject.{owner}</v8:Type></Type>
+              <MainAttribute>true</MainAttribute><Save><Field>Объект.Период</Field></Save>
+            </Attribute></Attributes>"""
+            yield f"1147-{mode}-{owner}", replace(pair, FORM, attrs, fields.encode())
 
 
 def table_field(src, build, kind, name, root, member, representation=""):

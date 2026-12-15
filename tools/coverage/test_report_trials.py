@@ -129,6 +129,56 @@ class ReportInputs(unittest.TestCase):
                     xml = xml.replace(b"<type><types>CatalogRef.Probe</types></type>", original_type, 1)
                 self.assertEqual(xml, base[path])
 
+    def test_mixed_chart_leaf_types_match_owner(self):
+        src = trials.mixed_chart_case()
+        chart = ET.fromstring(src["src/ChartsOfCharacteristicTypes/CovTemplate/CovTemplate.mdo"])
+        self.assertEqual(chart.findtext("hierarchical"), "true")
+        types = ["CatalogRef.Product", "ChartOfCharacteristicTypesRef.Property", "ChartOfAccountsRef.Account"]
+        self.assertEqual([n.text for n in chart.findall("type/types")], types)
+        root = chart.find("predefined/items")
+        group = root.find("content")
+        for node, name in ((root, "Root"), (group, "Group")):
+            self.assertEqual(node.findtext("name"), name)
+            self.assertEqual(node.findtext("isFolder"), "true")
+            self.assertEqual(len(node.find("type")), 0)
+        leaves = group.findall("content")
+        self.assertEqual([n.findtext("name") for n in leaves], ["Product", "Property", "Account"])
+        self.assertEqual([n.findtext("type/types") for n in leaves], types)
+        nodes = [root, group, *leaves]
+        self.assertEqual(len({n.attrib["id"] for n in nodes}), len(nodes))
+        self.assertEqual(len({n.findtext("code") for n in nodes}), len(nodes))
+
+    def test_saved_field_varies_only_its_owner_or_duplicate_member_id(self):
+        first, other = "CovTemplate", "CovExplanation_Cov"
+        second_path = f"DataProcessors/{other}.xml"
+        shared_id = b"e7000000-0022-4000-8000-000000000100"
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            cases = dict(trials.form_owner_cases(build))
+            self.assertEqual(len(cases), 4)
+            control = cases["1147-shared-CovTemplate"]
+            for name in (first, other):
+                processor = ET.fromstring(control[f"DataProcessors/{name}.xml"])
+                member = processor.find("{*}DataProcessor/{*}ChildObjects/{*}Attribute")
+                self.assertEqual(member.attrib["uuid"], shared_id.decode())
+                self.assertEqual(member.findtext("{*}Properties/{*}Name"), "Период")
+            for owner in (first, other):
+                with self.subTest(build=build, owner=owner):
+                    shared = cases[f"1147-shared-{owner}"]
+                    form = ET.fromstring(shared[trials.FORM])
+                    editor = form.find("{*}ChildItems/{*}InputField")
+                    self.assertEqual(editor.get("name"), "Период")
+                    self.assertEqual(editor.findtext("{*}DataPath"), "Объект.Период")
+                    attr, = form.findall("{*}Attributes/{*}Attribute")
+                    self.assertEqual(attr.get("name"), "Объект")
+                    self.assertEqual(attr.findtext("{*}Save/{*}Field"), "Объект.Период")
+                    self.assertEqual(attr.findtext("{*}Type/{*}Type"), f"cfg:DataProcessorObject.{owner}")
+                    normalized = trials.replace(shared, trials.FORM, owner.encode(), first.encode())
+                    self.assertEqual(normalized, control)
+                    distinct = cases[f"1147-distinct-{owner}"]
+                    self.assertNotEqual(distinct[second_path], shared[second_path])
+                    self.assertEqual(trials.replace(distinct, second_path,
+                                                    b"e7000000-0022-4000-8000-000000000105", shared_id), shared)
+
     def test_implicit_adoption_only_removes_the_owner_binding(self):
         cases = dict(trials.implicit_adoption_cases())
         self.assertEqual(len(cases), 6)
