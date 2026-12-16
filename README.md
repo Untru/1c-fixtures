@@ -32,3 +32,32 @@ python tools/coverage/combine.py --help
 Лицензия собственного кода и самостоятельно созданных примеров — MIT.
 
 [Standalone lightweight XML trials](tools/coverage/model_trials.md#standalone-xml-inputs) cover configuration and extension inputs for 8.3.27.2214 and 8.5.1.1150.
+
+## Последовательные обновления CovCombined
+
+Для 8.3.27.2214, 8.5.1.1150 и 8.5.1.1529 генератор создаёт новый одноразовый
+каталог вне репозитория. После проверки удалите его целиком.
+
+```sh
+python -B tools/coverage/combined_update.py 8.3.27.2214 <new-directory>
+```
+
+| Версия | Исходники | Основная конфигурация | Состав |
+|---|---|---|---|
+| 1.2.0.7 | `before` и `before.cfe` | `base` | 55 файлов из штатного `extensions/combined-real-world` |
+| 1.2.0.8 | `update` | `base` | 57 файлов, добавлены справочник `Cov_VerifiedAddition`, регистр `Cov_VerifiedRegister` и реквизит `Cov_ExistingDoc.RegressionTag` |
+| 1.2.0.9 | `combined` | `combined-base` | 63 файла, добавлены заимствованная форма `Cov_Report`, роль `Cov_Access` с правами чтения двух документов основной конфигурации и СКД `Cov_Schema` с типом `CatalogRef.Cov_Own` |
+
+Первая пара воспроизводит [исходное изменение структуры](https://github.com/Untru/ibcmd-rs/commit/56c02f570).
+При сборке каждой следующей версии используйте CFE предыдущей версии и
+указанный в таблице контекст. Версии 1.2.0.8 и 1.2.0.9 остаются синтетическими
+входами без штатного доказательства. Отдельные варианты индексации регистра
+из [extension_transitions](tools/coverage/extension_transitions.md) используют
+собственную последовательность версий.
+
+Для проверки повторяющихся UUID вызовите `owner_case(combined_base, target,
+different_names=False)` из `combined_update` с путём к `combined-base` и новым
+путём назначения. Справочники `CovExternalCatalog` и `CovAdoptedType`
+получат по реквизиту `SharedTag` с одним UUID. При `different_names=True`
+второй реквизит называется `OtherTag`. Оба варианта используют одну
+и ту же версию расширения `combined`.

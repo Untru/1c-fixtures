@@ -73,12 +73,14 @@ def register(donor, mode, dimension=4):
     return text[:text.index(resources[0])] + block + text[text.index(dimensions[-1]) + len(dimensions[-1]):]
 
 
-def rights(tree, count):
+def rights(tree, count, edition=None):
     objects = "".join(
         f"\n\t<object><name>Document.Probe{i:02}</name><right><name>Read</name>"
         "<value>true</value></right></object>" for i in range(1, count+1))
+    header = (f' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Rights" version="{edition}"'
+              if edition else "")
     write(tree / "Roles/Cov_Access/Ext/Rights.xml",
-          '<?xml version="1.0" encoding="UTF-8"?>\n<Rights xmlns="http://v8.1c.ru/8.2/roles">'
+          f'<?xml version="1.0" encoding="UTF-8"?>\n<Rights xmlns="http://v8.1c.ru/8.2/roles"{header}>'
           "\n\t<setForNewObjects>false</setForNewObjects>"
           "\n\t<setForAttributesByDefault>false</setForAttributesByDefault>"
           "\n\t<independentRightsOfChildObjects>false</independentRightsOfChildObjects>"
@@ -125,17 +127,11 @@ def dimension_case(platform, tree, mode, dimension, version):
     write(path, conf)
 
 
-def generate(platform, root):
-    edition = BUILDS[platform]
-    seed = ROOT / "coverage" / platform / "extensions/restructuring/input"
-    root.mkdir(parents=True, exist_ok=False)
-    base, before = root / "base", root / "before"
-    shutil.copytree(seed / "base", base)
-    shutil.copytree(seed / "baseline", before)
+def add_report_members(base, before, edition, catalog, document_count):
     document = read(before / "Documents/Cov_ExistingDoc.xml")
     # All referenced documents belong to the main configuration.
     documents = []
-    for i in range(1, 47):
+    for i in range(1, document_count + 1):
         name = f"Probe{i:02}"
         documents.append(f"<Document>{name}</Document>")
         write(base / f"Documents/{name}.xml", clone(document, name).replace("Cov_ExistingDoc", name))
@@ -144,14 +140,13 @@ def generate(platform, root):
     write(base / "CommonForms/Cov_Report.xml", main_form.replace("Cov_ActivationForm", "Cov_Report"))
     write(base / "CommonForms/Cov_Report/Ext/Form.xml", form(edition, False))
     main = read(base / "Configuration.xml")
-    main = replace(main, "<Catalog>CovTemplate</Catalog>",
-                   "<CommonForm>Cov_Report</CommonForm>\n\t\t\t<Catalog>CovTemplate</Catalog>\n\t\t\t"
+    main = replace(main, f"<Catalog>{catalog}</Catalog>",
+                   f"<CommonForm>Cov_Report</CommonForm>\n\t\t\t<Catalog>{catalog}</Catalog>\n\t\t\t"
                    + "\n\t\t\t".join(documents))
     write(base / "Configuration.xml", main)
     role = clone(read(before / "Roles/ОсновнаяРоль.xml"), "role").replace("ОсновнаяРоль", "Cov_Access")
     write(before / "Roles/Cov_Access.xml", role)
     add_member(before, "<Role>ОсновнаяРоль</Role>", "Role", "Cov_Access")
-    rights(before, 44)
     descriptor = re.sub(r"<Properties>.*?</Properties>", f"""<InternalInfo/>
 		<Properties>
 			<ObjectBelonging>Adopted</ObjectBelonging>
@@ -161,6 +156,26 @@ def generate(platform, root):
 		</Properties>""", clone(main_form, "adoption"), flags=re.S)
     write(before / "CommonForms/Cov_Report.xml", descriptor)
     add_member(before, "<CommonForm>Cov_ActivationForm</CommonForm>", "CommonForm", "Cov_Report")
+
+
+def add_report_assets(tree, edition):
+    write(tree / "CommonForms/Cov_Report/Ext/Form.xml", form(edition, True))
+    template = clone(read(tree / "CommonTemplates/Cov_ActivationText.xml"), "schema")
+    write(tree / "CommonTemplates/Cov_Schema.xml",
+          template.replace("Cov_ActivationText", "Cov_Schema").replace("TextDocument", "DataCompositionSchema"))
+    write(tree / "CommonTemplates/Cov_Schema/Ext/Template.xml", schema())
+    add_member(tree, "<CommonTemplate>Cov_ActivationText</CommonTemplate>", "CommonTemplate", "Cov_Schema")
+
+
+def generate(platform, root):
+    edition = BUILDS[platform]
+    seed = ROOT / "coverage" / platform / "extensions/restructuring/input"
+    root.mkdir(parents=True, exist_ok=False)
+    base, before = root / "base", root / "before"
+    shutil.copytree(seed / "base", base)
+    shutil.copytree(seed / "baseline", before)
+    add_report_members(base, before, edition, "CovTemplate", 46)
+    rights(before, 44)
     conf = before / "Configuration.xml"
     write(conf, replace(read(conf), "<Version>1.2.0.0</Version>", f'<Version>{VERSIONS["before"]}</Version>'))
     for case in ("report", *INDEX_MODES):
@@ -171,12 +186,7 @@ def generate(platform, root):
                             f"<Version>{VERSIONS[case]}</Version>"))
         if case == "report":
             rights(tree, 46)
-            write(tree / "CommonForms/Cov_Report/Ext/Form.xml", form(edition, True))
-            template = clone(read(tree / "CommonTemplates/Cov_ActivationText.xml"), "schema")
-            write(tree / "CommonTemplates/Cov_Schema.xml",
-                  template.replace("Cov_ActivationText", "Cov_Schema").replace("TextDocument", "DataCompositionSchema"))
-            write(tree / "CommonTemplates/Cov_Schema/Ext/Template.xml", schema())
-            add_member(tree, "<CommonTemplate>Cov_ActivationText</CommonTemplate>", "CommonTemplate", "Cov_Schema")
+            add_report_assets(tree, edition)
         else:
             relative = "InformationRegisters/Cov_Delivery.xml"
             write(tree / relative, register(seed / "update" / relative, INDEX_MODES[case]))
