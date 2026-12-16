@@ -13,3 +13,6 @@ coverage/*/corpus-mxl-font-merge-values/input/bodies/CovMxlMerge*Cell.xml -text 
 coverage-records/table-marks-appearance/input-*.record -text -diff
 
 tools/coverage/trial_inputs/**/*.xml -text whitespace=cr-at-eol
+
+# Preserve the captured HTML, BSL and XML byte streams.
+coverage-records/epf-help-links/**/*.bsl -text whitespace=cr-at-eol,-blank-at-eof
