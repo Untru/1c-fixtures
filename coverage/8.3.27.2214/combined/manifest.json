@@ -4,10 +4,10 @@
   "set": "8.3.27.2214-xml-2.20-combined",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-02",
+    "created_on": "2026-12-15",
     "platform_version": "8.3.27.2214",
     "source_version": "2.20",
-    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "designer_sha256": "ca26ada2c7baaf97516c59ba10a2a4d30d7c509da062a8d09ad2b5a9528f8bac",
     "database_kind": "isolated_file_infobase",
     "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
   },
@@ -339,6 +339,11 @@
       "manifest_sha256": "25ebd6c19bce69559cc8311c896aa26fdbda589ea6cc5fd8ad76b91863ef6d77"
     },
     {
+      "set": "8.3.27.2342-xml-2.20-corpus-empty-embedded-sheets",
+      "path": "../8.3.27.2342/corpus-empty-embedded-sheets",
+      "manifest_sha256": "b27c8642b60cad42b45473a52b0799a9a49dea0fb1c651860a7f3987342326fd"
+    },
+    {
       "set": "8.3.27.2342-xml-2.20-dataprocessors",
       "path": "../8.3.27.2342/dataprocessors",
       "manifest_sha256": "9daa9ed8e30af81dae000b920c91b04459cdbbb1eb493ef5a00bd3241feaac67"
@@ -510,9 +515,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2494820,
-    "decoded_sha256": "b349e31e366a82906705878560c489d7283f69e94054c16c26940497ab2f3aa9",
-    "encoded_sha256": "1623a046d72cfddba01b9448442731fde7987539ace88cb11025cad1bae8df9e"
+    "decoded_size": 2502166,
+    "decoded_sha256": "05b66d881d962ccc5f4dba9eac545828e8dd6e94b519e30ba8c246460d45322a",
+    "encoded_sha256": "13c0943e38aa03a3da59fc61364ff2e03f4e121d7f623255aea9c05476e7fd85"
   },
   "variants": [
     {
@@ -11067,6 +11072,70 @@
       ]
     },
     {
+      "name": "CommonForms/CovEmptySheetTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEmptySheetTemplate/Ext/Form.xml",
+          "size": 1035,
+          "sha256": "a82109b8f8731a3c9cb039d555e848f9cbe50e10777e075035183ef93db1ca5b"
+        },
+        {
+          "path": "CommonForms/CovEmptySheetTemplate.xml",
+          "size": 1505,
+          "sha256": "88b4d3b855cd7dcdc45a6c57eeba004f165487b5ca253e55e52026fa5a6ad5a7"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovEnglishSheetEmpty",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEnglishSheetEmpty/Ext/Form.xml",
+          "size": 2152,
+          "sha256": "5e1673cdf5440bf6059ceadf6deb61d1f850f90e53d05c7b1b42ca74d0e514eb"
+        },
+        {
+          "path": "CommonForms/CovEnglishSheetEmpty.xml",
+          "size": 1504,
+          "sha256": "bc39bd7ab6e5e0ed034118eae28e22f9d4f5776156444077d4e28acddf16239b"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovEnglishSheetMerged",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEnglishSheetMerged/Ext/Form.xml",
+          "size": 2461,
+          "sha256": "4e872ab3577c6a323349491bfa48987224e867187d1a890fbd2a520256bee223"
+        },
+        {
+          "path": "CommonForms/CovEnglishSheetMerged.xml",
+          "size": 1505,
+          "sha256": "73d8a75ff6d810c8e458a057d1cd60fd841c2e91956462916a84396c383ef50c"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovEnglishSheetNamed",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovEnglishSheetNamed/Ext/Form.xml",
+          "size": 2803,
+          "sha256": "4fd1c2200faff85f4aa4dd0094d9206555e1ada4ea6e7cb3762c75cadcf91af4"
+        },
+        {
+          "path": "CommonForms/CovEnglishSheetNamed.xml",
+          "size": 1504,
+          "sha256": "576ccce823ca7a1e96521c391bf8638de34414d71884b69d26da1a9f197ed453"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovExplanation_Cov",
       "status": "platform_proven",
       "files": [
@@ -20081,8 +20150,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 76694,
-          "sha256": "4723f73c190734baf78edb82dc2554644df59aeaaae39c53a4f46195fc903ebd"
+          "size": 76896,
+          "sha256": "09c90988058ddee58f058739dec4b3c1d08434d517b3c192ad1a9155c235d127"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

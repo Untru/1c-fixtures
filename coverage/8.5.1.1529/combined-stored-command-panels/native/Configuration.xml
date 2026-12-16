@@ -597,6 +597,10 @@
 			<CommonForm>CovChartTypePie3D</CommonForm>
 			<CommonForm>CovChartSelectionMode</CommonForm>
 			<CommonForm>CovChartMissingSeries</CommonForm>
+			<CommonForm>CovEmptySheetTemplate</CommonForm>
+			<CommonForm>CovEnglishSheetEmpty</CommonForm>
+			<CommonForm>CovEnglishSheetMerged</CommonForm>
+			<CommonForm>CovEnglishSheetNamed</CommonForm>
 			<CommonForm>CovManagedFormTemplate</CommonForm>
 			<CommonForm>CovBoundButtonShowAsCard_true</CommonForm>
 			<CommonForm>CovBoundChartFieldMaxWidth_65</CommonForm>
