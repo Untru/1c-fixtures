@@ -66,3 +66,7 @@ python -m unittest discover -s tools/coverage -p test_*.py
 ```
 
 Converter suites and equality/refusal expectations remain in ibcmd-rs.
+
+[Managed form XML normalization](managed-form-xml-normalization/README.md)
+provides an offline source probe derived from a public 8.5.1.1150 form:
+standard-command fallback, omitted defaults, and property ordering.

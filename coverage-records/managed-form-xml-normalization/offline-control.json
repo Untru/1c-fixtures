@@ -1,0 +1,23 @@
+{
+  "kind": "generated_offline_control_not_native_oracle",
+  "platform_profile": "platform-8.5.1.1150",
+  "xml_version": "2.21",
+  "compiler": {
+    "name": "ibcmd-rs",
+    "version": "0.9.0",
+    "sha256": "99d292200f2578b6737d0c03fcd3aa78ab63821ae78bb37b6f9859bc0c6b85c3"
+  },
+  "source_recipe": "bundle.py materialize --canonical --output <source>",
+  "build_recipe": "ibcmd-rs cf bootstrap --base-free --platform 8.5.1.1150 <source> <output.cf>",
+  "archive": {
+    "path": "offline-control.cf.b64",
+    "decoded_size": 29166,
+    "decoded_sha256": "225876830527af9cd54c28c6272d44221c4829953918a80c24f2c7a904508151"
+  },
+  "readback": {
+    "route": "ibcmd-rs cf export",
+    "source_form_count": 9,
+    "matching_form_count": 9,
+    "independent_build_count": 2
+  }
+}
