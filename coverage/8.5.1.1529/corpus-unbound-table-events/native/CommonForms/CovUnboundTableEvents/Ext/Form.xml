@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<ChildItems>
+		<Table name="FirstGrid" id="1">
+			<ContextMenu name="FirstGridКонтекстноеМеню" id="3"/>
+			<AutoCommandBar name="FirstGridКоманднаяПанель" id="4"/>
+			<ExtendedTooltip name="FirstGridРасширеннаяПодсказка" id="5"/>
+			<SearchStringAddition name="FirstGridСтрокаПоиска" id="6">
+				<AdditionSource>
+					<Item>FirstGrid</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="FirstGridСтрокаПоискаКонтекстноеМеню" id="7"/>
+				<ExtendedTooltip name="FirstGridСтрокаПоискаРасширеннаяПодсказка" id="8"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="FirstGridСостояниеПросмотра" id="9">
+				<AdditionSource>
+					<Item>FirstGrid</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="FirstGridСостояниеПросмотраКонтекстноеМеню" id="10"/>
+				<ExtendedTooltip name="FirstGridСостояниеПросмотраРасширеннаяПодсказка" id="11"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="FirstGridУправлениеПоиском" id="12">
+				<AdditionSource>
+					<Item>FirstGrid</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="FirstGridУправлениеПоискомКонтекстноеМеню" id="13"/>
+				<ExtendedTooltip name="FirstGridУправлениеПоискомРасширеннаяПодсказка" id="14"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="2391e7b8-7235-45d7-ab7e-6ff3dc086396">GridBeforeAdd</Event>
+				<Event name="OnChange">GridChanged</Event>
+			</Events>
+		</Table>
+		<Table name="SecondGrid" id="2">
+			<ContextMenu name="SecondGridКонтекстноеМеню" id="23"/>
+			<AutoCommandBar name="SecondGridКоманднаяПанель" id="24"/>
+			<ExtendedTooltip name="SecondGridРасширеннаяПодсказка" id="25"/>
+			<SearchStringAddition name="SecondGridСтрокаПоиска" id="26">
+				<AdditionSource>
+					<Item>SecondGrid</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="SecondGridСтрокаПоискаКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="SecondGridСтрокаПоискаРасширеннаяПодсказка" id="28"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="SecondGridСостояниеПросмотра" id="29">
+				<AdditionSource>
+					<Item>SecondGrid</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="SecondGridСостояниеПросмотраКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="SecondGridСостояниеПросмотраРасширеннаяПодсказка" id="31"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="SecondGridУправлениеПоиском" id="32">
+				<AdditionSource>
+					<Item>SecondGrid</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="SecondGridУправлениеПоискомКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="SecondGridУправлениеПоискомРасширеннаяПодсказка" id="34"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnChange">OtherChanged</Event>
+			</Events>
+		</Table>
+	</ChildItems>
+	<Attributes/>
+</Form>

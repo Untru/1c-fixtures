@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "collection": "CommonForms",
+  "corpus": "clean-room-corpus-regressions",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovUnboundTableEvents",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/table.xml"
+      },
+      "source": "generated:unbound table change and row editing events"
+    }
+  ],
+  "template_files": {
+    "Ext/Form.xml": "bodies/empty.xml"
+  }
+}

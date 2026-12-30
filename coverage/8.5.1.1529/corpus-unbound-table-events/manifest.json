@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "set": "8.5.1.1529-xml-2.21-corpus-unbound-table-events",
+  "collection": "CommonForms",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-30",
+    "platform_version": "8.5.1.1529",
+    "source_version": "2.21",
+    "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "d334eb375f9b15869275ac6fe27c46aa7cd71b706b77a301842c73e440fbef7b",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 79495,
+    "decoded_sha256": "50a070d95b2230be38daf202b85ca4fcbf1525a4e43d255e4d0c957a78c60694",
+    "encoded_sha256": "f06073ded06004681acc4050cbfd96fcde6cc711aada2fc3a5e4a0a524c07c5c"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 11165,
+          "sha256": "3796afd7ffb3be5ecf8baeac774b4eaa0d18ca5d3a391c4106ac61b89eb158e3"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1306,
+          "sha256": "9af5a667de5ea34622b685dad6625c6fb1acccd6c0972373d272b93ed227a6f8"
+        }
+      ]
+    },
+    {
+      "name": "CovTableEventTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovTableEventTemplate/Ext/Form.xml",
+          "size": 1090,
+          "sha256": "2ec4f73b5ce4575ee6b49ff37548185055a3dff8c6dc079381cc90eae923e482"
+        },
+        {
+          "path": "CommonForms/CovTableEventTemplate.xml",
+          "size": 1635,
+          "sha256": "b2248525ab89fd4023948db2e9f19c7a8b22d656002f6ad866a508af04e579f7"
+        }
+      ]
+    },
+    {
+      "name": "CovUnboundTableEvents",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:unbound table change and row editing events",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovUnboundTableEvents/Ext/Form.xml",
+          "size": 4645,
+          "sha256": "35293508bbbf51a360765a980a4ea9092b188a17fa1e30af3277c25c1f8055d2"
+        },
+        {
+          "path": "CommonForms/CovUnboundTableEvents.xml",
+          "size": 1635,
+          "sha256": "ca8d0559cb73dcba00d4095db54336f9989c83259bee5088b674c23a9b4d7753"
+        }
+      ]
+    }
+  ]
+}

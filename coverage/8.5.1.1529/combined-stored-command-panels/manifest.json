@@ -4,7 +4,7 @@
   "set": "8.5.1.1529-xml-2.21-combined-stored-command-panels",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-15",
+    "created_on": "2026-12-30",
     "platform_version": "8.5.1.1529",
     "source_version": "2.21",
     "ibcmd_sha256": "4dde71c1d061cc14c619255ec524b4ca8aca1f9bc38a92d1d766eb7d57721d20",
@@ -13,24 +13,24 @@
     "origin": "synthetic stored profile, not a native XML writer fixture",
     "xml_normalization": "native XML export/import/export is identical; all three stored generated command bars disappear on native XML reconstruction",
     "storage_assembler": {
-      "sha256": "716a59ce1c3bbceba137bee145e04138ca9ff81bf6946e4a4ab5fae46b25d3c6",
-      "source_commit": "a0fcf9fefbe7b5cbc6a810b83e8728ca08bc49dd",
+      "sha256": "fd03f05178d1497fc1055027e24ecf6f8e98e8d8121b5dfa76dd807f15fbd6c8",
+      "source_commit": "2b7e1088e10b3d2305cb1c016cba7d3bfa710982",
       "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
     }
   },
-  "inputs_sha256": "9d3464a45123a87ab3413a561a29060267432061600b556278d2564bde1533bc",
+  "inputs_sha256": "3a77c180237e0eadd008ae84cd9d2878f55a619c2ab48491658a88ca0848c75b",
   "sources": [
     {
       "set": "8.5.1.1529-xml-2.21-combined",
       "path": "combined",
-      "manifest_sha256": "1dafc3e49c8d2dee375b299df04a42c2ccff47994edf24b1c15a23c213498f80"
+      "manifest_sha256": "0507d034a7e33ac2fab423105027c5bcc3785c22861ff2e6ea4966a8e07f01e2"
     }
   ],
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 4515248,
-    "decoded_sha256": "2309778f08909247c4a3fb6a1ffbc08d993662f6a03cadc14ee485f65a6cd604",
-    "encoded_sha256": "cb291bedcb38d24529677a29f07295626c3462e7f644ddbefc501ea50c8466a7"
+    "decoded_size": 4519296,
+    "decoded_sha256": "3e98ddbea287fcd96f2858a62bad9a7dfe2eeee5c54e1970e307c2fccd37da03",
+    "encoded_sha256": "bcf25319f80c25e163271b1a9210295bcd8b3782c73cab5d24f9f1860d145459"
   },
   "variants": [
     {
@@ -24221,6 +24221,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovTableEventTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovTableEventTemplate/Ext/Form.xml",
+          "size": 1090,
+          "sha256": "2ec4f73b5ce4575ee6b49ff37548185055a3dff8c6dc079381cc90eae923e482"
+        },
+        {
+          "path": "CommonForms/CovTableEventTemplate.xml",
+          "size": 1635,
+          "sha256": "fe3a0c9af85d1ba4ad91f00e78dd0407959a9159d7689d1f566d20c8b2ab61cb"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovTableFooter_true",
       "status": "platform_proven",
       "files": [
@@ -24596,6 +24612,22 @@
           "path": "CommonForms/CovTemplate.xml",
           "size": 1626,
           "sha256": "2be1feaafa8175dc46e089f2dbdac91ab423c21dc82c0d4ca5ecd60fcaf0d3f5"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovUnboundTableEvents",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovUnboundTableEvents/Ext/Form.xml",
+          "size": 3899,
+          "sha256": "83fc05da18da4f6f22a36ae30d5922e36ce56b8356ab5d51cafac78e988330b1"
+        },
+        {
+          "path": "CommonForms/CovUnboundTableEvents.xml",
+          "size": 1635,
+          "sha256": "0c555e7b64aa2d6101ba931afbb0132923afa6d8a003f0f88b78e057af1357cc"
         }
       ]
     },
@@ -31181,8 +31213,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 105496,
-          "sha256": "f668f7bf86df7e7a380d8937c2827138d9d902dd81d28a821aee92a63f3635aa"
+          "size": 105598,
+          "sha256": "2885e6ca5197498e845ea0f35f35845190385654f3a4bec2f0a6f69478e97e56"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",

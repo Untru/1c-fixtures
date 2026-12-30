@@ -1186,6 +1186,8 @@
 			<CommonForm>CovReleaseListTemplate</CommonForm>
 			<CommonForm>CovReleaseRestrictedList</CommonForm>
 			<CommonForm>CovReleaseDeselect</CommonForm>
+			<CommonForm>CovTableEventTemplate</CommonForm>
+			<CommonForm>CovUnboundTableEvents</CommonForm>
 			<CommonForm>CovTemplate</CommonForm>
 			<CommonForm>CovFormType_Managed</CommonForm>
 			<CommonForm>CovIncludeHelpInContents_true</CommonForm>
