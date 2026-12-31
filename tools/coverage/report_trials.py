@@ -519,6 +519,25 @@ def form_owner_cases(build=BUILD):
             yield f"1147-{mode}-{owner}", replace(tree, FORM, attrs, fields.encode())
 
 
+def form_command_bar_owner_cases(build=BUILD):
+    """Bind the root command bar and the editor to the same processor member."""
+    forms = dict(form_owner_cases(build))
+    for owner in ("CovTemplate", "CovExplanation_Cov"):
+        src = forms[f"1147-shared-renamed-{owner}"]
+        binding, = re.findall(rb"<DataPath>(.*?)</DataPath>", src[FORM])
+        bar = f"""<AutoCommandBar name="FormCommandBar" id="-1"><ChildItems>
+          <Button name="Bind" id="4"><Type>CommandBarButton</Type>
+            <DataPath>{binding.decode()}</DataPath>
+            <ExtendedTooltip name="BindExtendedTooltip" id="5"/>
+          </Button>
+        </ChildItems></AutoCommandBar>"""
+        shared = replace(src, FORM, b'<AutoCommandBar name="FormCommandBar" id="-1"/>', bar.encode())
+        yield f"1172-shared-renamed-{owner}", shared
+        yield f"1172-distinct-{owner}", replace(
+            shared, "DataProcessors/CovExplanation_Cov.xml",
+            b"e7000000-0022-4000-8000-000000000100", b"e7000000-0022-4000-8000-000000000105")
+
+
 def form_column_owner_cases(build=BUILD):
     """Keep section and generated type IDs distinct while varying only the document column ID."""
     other = "CovExplanation_Cov"

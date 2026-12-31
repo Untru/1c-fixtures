@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "profile": "absent-common-attribute-content",
+  "origin": "the stored UUID of one live generated catalog is replaced with a UUID of no object; XML import drops such an entry before storing it",
+  "records": [
+    {
+      "native_xml": "CommonAttributes/CovCommonContentLiveFirst.xml",
+      "target": "Catalogs/CovSecondCatalog.xml",
+      "absent": "4b7a8ef3-e624-523e-9ca0-bbab1fa5996e",
+      "entry": "a39f7752-edf8-5cfa-af49-95afe7baf229",
+      "source_sha256": "7805222af176d6f4fa0153a129d4ff36a2ae051346c17348e5bc9f68ee9ddf27",
+      "stored_sha256": "e33198791f655114ae9c0c9fcd8b014fdb6388cd8841d87396f7510741dd6e0a"
+    },
+    {
+      "native_xml": "CommonAttributes/CovCommonContentLiveLast.xml",
+      "target": "Catalogs/CovSecondCatalog.xml",
+      "absent": "4b7a8ef3-e624-523e-9ca0-bbab1fa5996e",
+      "entry": "5c522e9e-0f65-5d7b-a13e-ba5327fa2541",
+      "source_sha256": "3880104ffdb7de701a5cee0711f01884c5db26c186b42395480d85f909a94dc1",
+      "stored_sha256": "af3e3680a6da25f350f7c269b489e303263a56f16334df4029b72655280c6dc7"
+    },
+    {
+      "native_xml": "CommonAttributes/CovCommonContentLiveOnly.xml",
+      "target": "Catalogs/CovSecondCatalog.xml",
+      "absent": "4b7a8ef3-e624-523e-9ca0-bbab1fa5996e",
+      "entry": "17f6c977-fbef-5cb0-b2b3-19f7054a0257",
+      "source_sha256": "39d9a7a74c75d178bf92a42287339f7b6934b4e84c78c340146182d93e9f6cce",
+      "stored_sha256": "4c9de3a680a93e5d804e7383ba317f17f808ea193dd949ba7a7c1fe6d052b847"
+    }
+  ]
+}

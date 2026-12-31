@@ -10155,6 +10155,12 @@
       "native_xml": "CommonForms/CovTableEnableStartDrag_true/Ext/Form.xml"
     },
     {
+      "entry": "3a3e9152-8a30-5569-b6b6-dd4a778f610c.0",
+      "source_sha256": "fb147c5e995a88dfd0486f43810b1cf7a1fd31958245db914683420e8619740a",
+      "stored_sha256": "badf84b43b988dcff8ee6af5a736cee07c2df12f0d7778904acc97f1fc0237d7",
+      "native_xml": "CommonForms/CovTableEventTemplate/Ext/Form.xml"
+    },
+    {
       "entry": "76a1bc4c-109a-53ca-ad02-577c0ea1845b.0",
       "source_sha256": "ecb80e044de2b4c70d54f6575cc6a45229c9511f52853d487dc4b0ec0568d02e",
       "stored_sha256": "a73adeff3f0bc31327bb8b6fc07032271a6f84d55057af715da045d3ed187627",
@@ -10291,6 +10297,12 @@
       "source_sha256": "070179cb9b042a98f7486ab5a9e26137500ba967f5b6bbf7171176716b95b14f",
       "stored_sha256": "644e5e6a468e805d66800d8b3e362666f537d2f7126ca1083858bc0ca618aa8c",
       "native_xml": "CommonForms/CovTableWidth_51/Ext/Form.xml"
+    },
+    {
+      "entry": "21d401e4-a236-5caa-b527-d18cbf26fd26.0",
+      "source_sha256": "e4e7cb0cb99a709f863aee54dd95f4fd67bd3b5d07b16f1a8561b96ac806e911",
+      "stored_sha256": "43ecb84c84d521e549b4581409f8df8039685bcf63bad3399facbb93f42eb38b",
+      "native_xml": "CommonForms/CovUnboundTableEvents/Ext/Form.xml"
     },
     {
       "entry": "8bcf215d-34f9-53d6-befa-023a4bd014c8.0",

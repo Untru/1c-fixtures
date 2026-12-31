@@ -148,6 +148,18 @@ class ReportInputs(unittest.TestCase):
         self.assertEqual(len({n.attrib["id"] for n in nodes}), len(nodes))
         self.assertEqual(len({n.findtext("code") for n in nodes}), len(nodes))
 
+    def test_root_button_and_editor_share_the_owner_binding(self):
+        for build in ("8.3.27.2214", "8.5.1.1150"):
+            cases = dict(trials.form_command_bar_owner_cases(build))
+            for owner, name in (("CovTemplate", "Период"), ("CovExplanation_Cov", "СвойПериод")):
+                shared = cases[f"1172-shared-renamed-{owner}"]
+                form = ET.fromstring(shared[trials.FORM])
+                for path in ("{*}AutoCommandBar/{*}ChildItems/{*}Button", "{*}ChildItems/{*}InputField"):
+                    self.assertEqual(form.findtext(path + "/{*}DataPath"), f"Объект.{name}")
+                self.assertEqual(cases[f"1172-distinct-{owner}"], trials.replace(
+                    shared, "DataProcessors/CovExplanation_Cov.xml",
+                    b"e7000000-0022-4000-8000-000000000100", b"e7000000-0022-4000-8000-000000000105"))
+
     def test_saved_field_varies_only_its_owner_or_member_identity(self):
         first, other = "CovTemplate", "CovExplanation_Cov"
         second_path = f"DataProcessors/{other}.xml"

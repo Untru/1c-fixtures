@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-mxl-font-default-scale",
+  "collection": "CommonTemplates",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-31",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "00dd30cc2e3d702100375e11cc224f5784a4e24706d3ed0197aae48406a87966",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 81253,
+    "decoded_sha256": "f33cd40db687996a942e76b39df33d33f811ff5e8108b25ec8e17a0f39234f34",
+    "encoded_sha256": "75172d5487469c37a684a9460e7c724ac6dc30944280540efe4e212f862ef7ff"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 10534,
+          "sha256": "0cf44bb29b3098ca36c20f3c8b045bc865f17bd8645950bae1c1177dac02f91e"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "f4e4c369619839b860cf6ec35016e4b1d61f44fd1e2b24611d2cde2a27b9bab1"
+        }
+      ]
+    },
+    {
+      "name": "CovFontScaleTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleTemplate/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "aa1e5e0317226179b06f63a80631125845affeac1fa78ba6562c7667c4d3b926"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleTemplate.xml",
+          "size": 1167,
+          "sha256": "229bfe60a1ef1d0d0a4fcdb8786e7c976867a458f561f8488b961d3efcca96f0"
+        }
+      ]
+    },
+    {
+      "name": "CovFontScaleOmitted",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleOmitted/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "aa1e5e0317226179b06f63a80631125845affeac1fa78ba6562c7667c4d3b926"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleOmitted.xml",
+          "size": 1166,
+          "sha256": "5f7f2abcedcd579f68195f36e9b3bda3386fac3e52906c3d87c3186c52a68f7b"
+        }
+      ]
+    },
+    {
+      "name": "CovFontScaleEnlarged",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleEnlarged/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "820a22c764d0e3855169a1d687f49540cf9d7cd25e1480688504fc05a2fe656a"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleEnlarged.xml",
+          "size": 1167,
+          "sha256": "2adafba00f561bb992eb940d36ad3ed56dd06fb3e0df405d01b50b790d8c461f"
+        }
+      ]
+    },
+    {
+      "name": "CovFontScaleMixed",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleMixed/Ext/Template.xml",
+          "size": 1273,
+          "sha256": "b557c4ad46d5da3adc3682177d1d3f0db15e51f5389ca9113f2cf1d89838c9be"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleMixed.xml",
+          "size": 1164,
+          "sha256": "a20483b35e4df846282449d322a36394239037e4d34317e9678ce2601856053a"
+        }
+      ]
+    }
+  ]
+}

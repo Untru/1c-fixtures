@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "stored_layout",
+  "set": "8.3.27.2214-xml-2.20-corpus-stored-common-attribute-content",
+  "collection": "CommonAttributes",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-31",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "synthetic public storage overlay -> native load/export -> native save -> native load/export; identical outside ConfigDumpInfo.xml; every altered record retained byte-for-byte by native save",
+    "origin": "synthetic stored profile, not a native XML writer fixture",
+    "storage_assembler": {
+      "sha256": "f89ebc3f94fe97d6a1641574b61c60bc131e8827a46af6db9c65aab61da7f71a",
+      "source_commit": "5a6ae471b6f3df837c56f1d1e881aa89663c7ccf",
+      "scope": "CF extraction/container assembly only; native ibcmd provides all expected XML"
+    }
+  },
+  "inputs_sha256": "035aab64fced76feb6931d282407c0721dce57b5a99163feaea8faf13fc71fcc",
+  "sources": [
+    {
+      "set": "8.3.27.2214-xml-2.20-corpus-common-attribute-content",
+      "path": "corpus-common-attribute-content",
+      "manifest_sha256": "bd6fe05f8304a101f0a19dae94129b4eceb0b27247e360e49b62af2b76e16948"
+    }
+  ],
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 82195,
+    "decoded_sha256": "6ab6e4d242dd223778371b9cfea4f2c453a3b458479c6d05af6ce00f6acb7983",
+    "encoded_sha256": "a74f01200a24063fafd57d06f1fa542b31d69f38ac14106668e41c8254aae626"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovReferencedCatalog.xml",
+          "size": 4562,
+          "sha256": "d7d6147bc0a5d8e938b6d649b6d1b437a72a1c79e376ebfdcdf7bd34bce6ed88"
+        },
+        {
+          "path": "Catalogs/CovSecondCatalog.xml",
+          "size": 4530,
+          "sha256": "f71f05581fd3dba7283e40f19183e7a085169039a6375781075c0556afaee02e"
+        },
+        {
+          "path": "CommonAttributes/CovCommonContentAbsentFirst.xml",
+          "size": 2704,
+          "sha256": "0233e90c83759d0af1e27296362d2f7e3da2d432249146c38cc31ce9e10e60fa"
+        },
+        {
+          "path": "CommonAttributes/CovCommonContentAbsentLast.xml",
+          "size": 2703,
+          "sha256": "4287ff12073a23d9d213630983656bd81fb1df5516c4e719e748a00c5267843c"
+        },
+        {
+          "path": "CommonAttributes/CovCommonContentAbsentOnly.xml",
+          "size": 2535,
+          "sha256": "bf1f6d57fb8f31ad522ba435d7f22101b99e997b95f6224cf92364f87db0d205"
+        },
+        {
+          "path": "CommonAttributes/CovCommonContentTemplate.xml",
+          "size": 2701,
+          "sha256": "d887ae1ad76272412a1e9504892eba5807112d8b0bf68f1b6a80fae78cdb0234"
+        },
+        {
+          "path": "Configuration.xml",
+          "size": 10846,
+          "sha256": "8a967e15a09aee9cfdc06366519102b91f6cdd75022bbc3d02081e9d45f0da83"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "f4e4c369619839b860cf6ec35016e4b1d61f44fd1e2b24611d2cde2a27b9bab1"
+        }
+      ]
+    },
+    {
+      "name": "CovCommonContentLiveFirst",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentLiveFirst.xml",
+          "size": 2702,
+          "sha256": "1dae633eec76833292c9839e9d1e347f339c93853463550dd3c361bfd607a23f"
+        }
+      ]
+    },
+    {
+      "name": "CovCommonContentLiveLast",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentLiveLast.xml",
+          "size": 2701,
+          "sha256": "216fb5ac3abd8ecb848448c9d3b9f0a81999d6f52a8af76a3104aae06616caa2"
+        }
+      ]
+    },
+    {
+      "name": "CovCommonContentLiveOnly",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentLiveOnly.xml",
+          "size": 2533,
+          "sha256": "a9c22d886259323db4908e54616832a6b29b7f98abbabe9a4f337777fc7b1130"
+        }
+      ]
+    }
+  ]
+}

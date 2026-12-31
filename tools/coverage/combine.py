@@ -26,7 +26,7 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
-from generate import rename  # noqa: E402
+from generate import fixed_identifiers, rename  # noqa: E402
 from native_round_trip import (  # noqa: E402
     create_from_tree, export, first_error, prune_references, run_ibcmd, sha256, tree_files,
 )  # noqa: E402
@@ -161,6 +161,7 @@ def assemble_tree(args, work, selected_sets=None):
         proven = [v["name"] for v in manifest["variants"]
                   if v["status"] == "platform_proven" and v["name"] != "configuration"]
         suffix = SHARED_NAMESPACE_SUFFIX.get(collection, "")
+        fixed = fixed_identifiers(json.loads((set_dir / "input" / "values.json").read_text(encoding="utf-8")))
         for name in proven:
             source = generated / collection / f"{name}.xml"
             text = source.read_text(encoding="utf-8-sig")
@@ -170,7 +171,7 @@ def assemble_tree(args, work, selected_sets=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             # Variant names repeat across classes, so are their identifiers:
             # reissue them with the class in the seed.
-            metadata = ("\ufeff" + rename(text, name, new_name, seed=f"{collection}/{name}")).replace("\n", os.linesep).encode("utf-8")
+            metadata = ("\ufeff" + rename(text, name, new_name, seed=f"{collection}/{name}", fixed=fixed)).replace("\n", os.linesep).encode("utf-8")
             merge_object_inputs(metadata, generated / collection / name, target)
             declaration = (collection, new_name, tag)
             if declaration not in objects:

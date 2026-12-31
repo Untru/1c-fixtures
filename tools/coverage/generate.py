@@ -95,7 +95,17 @@ def combination_template(inputs, base, combination):
     return xml
 
 
-def write_body_files(inputs, output, files, template_name, name, collection):
+def fixed_identifiers(space):
+    """Identifiers a set states literally: the null one, the type of an
+    auxiliary object, or a target that is deliberately absent. Every other
+    identifier of a variant is its own and is derived again from its name."""
+    values = space.get("fixed_identifiers", [])
+    if not isinstance(values, list) or any(not isinstance(value, str) or not UUID.fullmatch(value) for value in values):
+        raise SystemExit("fixed_identifiers must be a list of lower-case UUIDs")
+    return frozenset(values)
+
+
+def write_body_files(inputs, output, files, template_name, name, collection, fixed=frozenset()):
     """A structural variant owns its descriptor and its associated source files.
 
     Values name committed inputs, not XML copied out of an application. This
@@ -115,16 +125,16 @@ def write_body_files(inputs, output, files, template_name, name, collection):
             target.write_bytes(input_file(inputs, source["path"]).read_bytes())
         else:
             data = input_file(inputs, source).read_text(encoding="utf-8-sig")
-            data = rename(data, template_name, name, seed=f"{collection}/{name}/{relative}")
+            data = rename(data, template_name, name, seed=f"{collection}/{name}/{relative}", fixed=fixed)
             target.write_text("\ufeff" + data, encoding="utf-8")
 
 
-def rename(xml, template_name, name, seed=None):
+def rename(xml, template_name, name, seed=None, fixed=frozenset()):
     """Gives the copy its own name and its own identifiers, derived from `seed`
     (the name by default). Class ids are constants of the platform, not of the
-    object, and stay."""
+    object, and stay; so do the identifiers in `fixed`."""
     xml = xml.replace(f">{template_name}<", f">{name}<").replace(f".{template_name}", f".{name}")
-    constants = set(CLASS_ID.findall(xml))
+    constants = fixed | set(CLASS_ID.findall(xml))
     seen = {}
 
     def fresh(match):
@@ -154,12 +164,13 @@ def main():
     shutil.copytree(inputs / "base", output)
     (output / collection).mkdir()
 
+    fixed = fixed_identifiers(space)
     variants = [(template_name, template)]
     for prop in space["properties"]:
         for entry in prop["values"]:
             name = variant_name(prop["name"], entry["value"])
             xml = set_property(template, prop["name"], prop["kind"], entry["value"])
-            variants.append((name, rename(xml, template_name, name)))
+            variants.append((name, rename(xml, template_name, name, fixed=fixed)))
     # Values that only work together: one variant sets them all.
     kinds = {prop["name"]: prop["kind"] for prop in space["properties"]}
     for combination in space.get("combinations", []):
@@ -168,7 +179,7 @@ def main():
         xml = combination_template(inputs, template, combination)
         for prop, value in values.items():
             xml = set_property(xml, prop, combination.get("kinds", {}).get(prop, kinds.get(prop, "enum")), value)
-        variants.append((name, rename(xml, template_name, name)))
+        variants.append((name, rename(xml, template_name, name, fixed=fixed)))
     names = [name for name, _ in variants]
     if len(set(names)) != len(names):
         raise SystemExit("two variants share a name")
@@ -179,7 +190,7 @@ def main():
         for combination in space.get("combinations", []):
             if combination_name(combination) == name:
                 files.update(combination.get("files", {}))
-        write_body_files(inputs, output, files, template_name, name, collection)
+        write_body_files(inputs, output, files, template_name, name, collection, fixed)
     recorder = space.get("recorder")
     if recorder:
         # A register needs a document that records into it: the base's recorder

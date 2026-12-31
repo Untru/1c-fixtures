@@ -259,6 +259,9 @@
 			<Subsystem>CovRightsTree</Subsystem>
 			<Subsystem>CovNetworkSubsystem</Subsystem>
 			<Subsystem>CovSubsystemContentTemplate</Subsystem>
+			<Subsystem>CovSubsystemAbsentLast</Subsystem>
+			<Subsystem>CovSubsystemAbsentFirst</Subsystem>
+			<Subsystem>CovSubsystemAbsentOnly</Subsystem>
 			<Subsystem>CovTemplate</Subsystem>
 			<Subsystem>CovIncludeHelpInContents_false</Subsystem>
 			<Subsystem>CovIncludeInCommandInterface_false</Subsystem>
@@ -294,6 +297,10 @@
 			<CommonTemplate>CovGraphicalSchemaImage</CommonTemplate>
 			<CommonTemplate>CovGraphicalSchemaPng</CommonTemplate>
 			<CommonTemplate>CovGraphicalSchemaGif</CommonTemplate>
+			<CommonTemplate>CovFontScaleTemplate</CommonTemplate>
+			<CommonTemplate>CovFontScaleOmitted</CommonTemplate>
+			<CommonTemplate>CovFontScaleEnlarged</CommonTemplate>
+			<CommonTemplate>CovFontScaleMixed</CommonTemplate>
 			<CommonTemplate>CovMxlRulesTemplate</CommonTemplate>
 			<CommonTemplate>CovMxlFontValue00</CommonTemplate>
 			<CommonTemplate>CovMxlFontValue01</CommonTemplate>
@@ -459,6 +466,13 @@
 			<CommonModule>CovPrivileged_true</CommonModule>
 			<CommonModule>CovReturnValuesReuse_DuringRequest</CommonModule>
 			<CommonModule>CovReturnValuesReuse_DuringSession</CommonModule>
+			<CommonAttribute>CovCommonContentTemplate</CommonAttribute>
+			<CommonAttribute>CovCommonContentLiveOnly</CommonAttribute>
+			<CommonAttribute>CovCommonContentLiveFirst</CommonAttribute>
+			<CommonAttribute>CovCommonContentLiveLast</CommonAttribute>
+			<CommonAttribute>CovCommonContentAbsentLast</CommonAttribute>
+			<CommonAttribute>CovCommonContentAbsentFirst</CommonAttribute>
+			<CommonAttribute>CovCommonContentAbsentOnly</CommonAttribute>
 			<CommonAttribute>CovTemplate</CommonAttribute>
 			<CommonAttribute>CovPasswordMode_true</CommonAttribute>
 			<CommonAttribute>CovMarkNegatives_true</CommonAttribute>
@@ -808,6 +822,27 @@
 			<CommonForm>CovFacetCommandSpace</CommonForm>
 			<CommonForm>CovFacetTableExcludesAddAutoSelectedField</CommonForm>
 			<CommonForm>CovFacetTableExcludesSelectAll</CommonForm>
+			<CommonForm>CovFacetRootBeforeReopenFromOtherServer</CommonForm>
+			<CommonForm>CovFacetRootOnReopenFromOtherServer</CommonForm>
+			<CommonForm>CovFacetSheetAfterWrite</CommonForm>
+			<CommonForm>CovFacetSheetOtherEvents</CommonForm>
+			<CommonForm>CovFacetSheetAllEvents</CommonForm>
+			<CommonForm>CovFacetGanttOnActivateValue</CommonForm>
+			<CommonForm>CovFacetGanttBeforeExpand</CommonForm>
+			<CommonForm>CovFacetGanttSettings</CommonForm>
+			<CommonForm>CovFacetGanttLevelFormat</CommonForm>
+			<CommonForm>CovFacetGanttMonthDay</CommonForm>
+			<CommonForm>CovFacetGanttColumns</CommonForm>
+			<CommonForm>CovFacetComposerExcludesGroup</CommonForm>
+			<CommonForm>CovFacetComposerExcludesUngroup</CommonForm>
+			<CommonForm>CovFacetComposerExcludesLoadSettings</CommonForm>
+			<CommonForm>CovFacetComposerExcludesSaveSettings</CommonForm>
+			<CommonForm>CovFacetComposerExcludesTogether</CommonForm>
+			<CommonForm>CovFacetSelectionExcludesSetTitle</CommonForm>
+			<CommonForm>CovFacetChoiceParameterBooleanArray</CommonForm>
+			<CommonForm>CovFacetChoiceParameterMixedArray</CommonForm>
+			<CommonForm>CovFacetTooltipTitleHeight</CommonForm>
+			<CommonForm>CovFacetCommandTwoActions</CommonForm>
 			<CommonForm>CovButtonCheck_true</CommonForm>
 			<CommonForm>CovButtonEnabled_false</CommonForm>
 			<CommonForm>CovButtonGroupVerticalAlign_Bottom</CommonForm>
@@ -1081,6 +1116,8 @@
 			<CommonForm>CovEnglishSheetEmpty</CommonForm>
 			<CommonForm>CovEnglishSheetMerged</CommonForm>
 			<CommonForm>CovEnglishSheetNamed</CommonForm>
+			<Catalog>CovReferencedCatalog</Catalog>
+			<Catalog>CovSecondCatalog</Catalog>
 			<Catalog>CovBindingGoods</Catalog>
 			<Catalog>CovBindingProducts</Catalog>
 			<Catalog>CovBindingUnits</Catalog>
@@ -1090,7 +1127,6 @@
 			<Catalog>CovNetworkConsumer</Catalog>
 			<Catalog>CovNetworkGamma</Catalog>
 			<Catalog>CovRightsCatalog</Catalog>
-			<Catalog>CovReferencedCatalog</Catalog>
 			<Catalog>CovIndexedCatalog</Catalog>
 			<Catalog>CovCatalogPictureTemplate</Catalog>
 			<Catalog>CovErpParityTemplate</Catalog>
@@ -1101,6 +1137,16 @@
 			<Catalog>CovErpParityUseAlways</Catalog>
 			<Catalog>CovOrphanCatalogTemplate</Catalog>
 			<Catalog>CovOrphanCharacteristics</Catalog>
+			<Catalog>CovAbsentValueTemplate</Catalog>
+			<Catalog>CovAbsentTypeEmpty</Catalog>
+			<Catalog>CovAbsentTypeValue</Catalog>
+			<Catalog>CovAbsentTypeStandard</Catalog>
+			<Catalog>CovAbsentTypeParameter</Catalog>
+			<Catalog>CovAbsentEnumValue</Catalog>
+			<Catalog>CovAbsentEnumParameter</Catalog>
+			<Catalog>CovAbsentPredefined</Catalog>
+			<Catalog>CovForeignEnumValue</Catalog>
+			<Catalog>CovForeignValueOfCatalog</Catalog>
 			<Catalog>CovOwnedCatalogTemplate</Catalog>
 			<Catalog>CovOwnedUnits</Catalog>
 			<Catalog>CovOwnedProducts</Catalog>
@@ -1196,6 +1242,8 @@
 			<DocumentJournal>CovIncludeHelpInContents_true</DocumentJournal>
 			<DocumentJournal>CovListPresentation_Cov</DocumentJournal>
 			<DocumentJournal>CovExtendedListPresentation_Cov</DocumentJournal>
+			<Enum>CovValueOwner</Enum>
+			<Enum>CovValueStranger</Enum>
 			<Enum>CovTemplate</Enum>
 			<Enum>CovUseStandardCommands_true</Enum>
 			<Enum>CovQuickChoice_false</Enum>

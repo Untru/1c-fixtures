@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "method": "regenerate original input recipes; promote only XML format attributes; native 8.5 import/save; target native load/export/save/load/export",
-  "producer_platform": "8.5.1.1150",
-  "producer_sha256": "61abac6d105bdcf7b3f5ffbdb9f83eaf7decc9dc457203d7a90c105c1ee57e1a",
-  "promoted_format_headers": 2467,
-  "generated_input_tree_sha256": "c47b519b3dc8f3281d2fbe3e7b426226407a8cbffd64c6051129a9d2a83b9e85"
+  "producer_platform": "8.5.1.1343",
+  "producer_sha256": "be9216e6f4214683cf4c9597c133fe64c1181c5a6f2a28ad9c738340bb7d8ab4",
+  "promoted_format_headers": 2536,
+  "generated_input_tree_sha256": "c038664b6405eb8ea063782ffb129545bc0719a48c717affbfe881703251664b"
 }

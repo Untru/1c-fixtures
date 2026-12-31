@@ -6,6 +6,7 @@ import json
 import pathlib
 import sys
 import subprocess
+import unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).parent / 'coverage'))
 from native_round_trip import inputs_digest
 
@@ -31,7 +32,9 @@ def inventory(root):
             if path.is_file():
                 if path.name in ('baseline.json', 'storage-baseline.json'):
                     raise ValueError('converter baselines belong in the consumer repository')
-                files[path.relative_to(root).as_posix()] = digest(path.read_bytes())
+                # macOS can hand out decomposed names; git stores composed ones.
+                name_in_git = unicodedata.normalize('NFC', path.relative_to(root).as_posix())
+                files[name_in_git] = digest(path.read_bytes())
     if not files:
         raise ValueError('empty corpus')
     return files

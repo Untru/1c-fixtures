@@ -146,6 +146,174 @@
         "Ext/Form.xml": "bodies/CovFacetTableExcludesDeselectAll.xml"
       },
       "source": "generated:platform-form-facet"
+    },
+    {
+      "name": "CovFacetRootBeforeReopenFromOtherServer",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetRootBeforeReopenFromOtherServer.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetRootOnReopenFromOtherServer",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetRootOnReopenFromOtherServer.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetSheetAfterWrite",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetSheetAfterWrite.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetSheetOtherEvents",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetSheetOtherEvents.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetSheetAllEvents",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetSheetAllEvents.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetGanttOnActivateValue",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetGanttOnActivateValue.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetGanttBeforeExpand",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetGanttBeforeExpand.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetGanttSettings",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetGanttSettings.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetGanttLevelFormat",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetGanttLevelFormat.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetGanttMonthDay",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetGanttMonthDay.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetGanttColumns",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetGanttColumns.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetComposerExcludesGroup",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetComposerExcludesGroup.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetComposerExcludesUngroup",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetComposerExcludesUngroup.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetComposerExcludesLoadSettings",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetComposerExcludesLoadSettings.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetComposerExcludesSaveSettings",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetComposerExcludesSaveSettings.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetComposerExcludesTogether",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetComposerExcludesTogether.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetSelectionExcludesSetTitle",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetSelectionExcludesSetTitle.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetChoiceParameterBooleanArray",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetChoiceParameterBooleanArray.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetChoiceParameterMixedArray",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetChoiceParameterMixedArray.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetTooltipTitleHeight",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetTooltipTitleHeight.xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovFacetCommandTwoActions",
+      "set": {},
+      "files": {
+        "Ext/Form.xml": "bodies/CovFacetCommandTwoActions.xml"
+      },
+      "source": "generated:issue-1646"
     }
   ],
   "template_files": {

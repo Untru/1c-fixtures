@@ -2,6 +2,37 @@
   "schema_version": 1,
   "collection": "Subsystems",
   "properties": [],
-  "combinations": [],
+  "combinations": [
+    {
+      "name": "CovSubsystemAbsentLast",
+      "set": {
+        "Content": "<xr:Item xsi:type=\"xr:MDObjectRef\">Catalog.CovReferencedCatalog</xr:Item><xr:Item xsi:type=\"xr:MDObjectRef\">4b7a8ef3-e624-523e-9ca0-bbab1fa5996e</xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovSubsystemAbsentFirst",
+      "set": {
+        "Content": "<xr:Item xsi:type=\"xr:MDObjectRef\">4b7a8ef3-e624-523e-9ca0-bbab1fa5996e</xr:Item><xr:Item xsi:type=\"xr:MDObjectRef\">Catalog.CovReferencedCatalog</xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovSubsystemAbsentOnly",
+      "set": {
+        "Content": "<xr:Item xsi:type=\"xr:MDObjectRef\">4b7a8ef3-e624-523e-9ca0-bbab1fa5996e</xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    }
+  ],
   "corpus": "clean-room-structural-regressions"
 }
