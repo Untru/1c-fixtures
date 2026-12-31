@@ -4,15 +4,20 @@
   "set": "8.3.27.2214-xml-2.20-combined",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-12-15",
+    "created_on": "2026-12-31",
     "platform_version": "8.3.27.2214",
     "source_version": "2.20",
-    "designer_sha256": "ca26ada2c7baaf97516c59ba10a2a4d30d7c509da062a8d09ad2b5a9528f8bac",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
     "database_kind": "isolated_file_infobase",
     "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
   },
   "inputs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "sources": [
+    {
+      "set": "8.3.27.2214-xml-2.20-corpus-absent-values",
+      "path": "corpus-absent-values",
+      "manifest_sha256": "11b5fc2ecb96b80769799effa8ab84c59a77c8f918f233fdd78a11080625b2a1"
+    },
     {
       "set": "8.3.27.2214-xml-2.20-corpus-business-process-flowchart",
       "path": "corpus-business-process-flowchart",
@@ -32,6 +37,11 @@
       "set": "8.3.27.2214-xml-2.20-corpus-client-application-interface",
       "path": "corpus-client-application-interface",
       "manifest_sha256": "0eae666dd0aa08ff0bee4904e656f3251d863e685658508ffcc4f1b5889fdcd6"
+    },
+    {
+      "set": "8.3.27.2214-xml-2.20-corpus-common-attribute-content",
+      "path": "corpus-common-attribute-content",
+      "manifest_sha256": "bd6fe05f8304a101f0a19dae94129b4eceb0b27247e360e49b62af2b76e16948"
     },
     {
       "set": "8.3.27.2214-xml-2.20-corpus-context-property-combinations",
@@ -81,7 +91,7 @@
     {
       "set": "8.3.27.2214-xml-2.20-corpus-form-facets",
       "path": "corpus-form-facets",
-      "manifest_sha256": "a94d944be5534be67ea08b804bbda889b3f92a2e438e4628fd41b8adfcd53d0c"
+      "manifest_sha256": "c0bf3cf3c5e7acf66d58f989757764dc143f5cd16fd61321c5514dad6ce5579a"
     },
     {
       "set": "8.3.27.2214-xml-2.20-corpus-form-observed-scalars",
@@ -117,6 +127,11 @@
       "set": "8.3.27.2214-xml-2.20-corpus-mobile-permission-messages",
       "path": "corpus-mobile-permission-messages",
       "manifest_sha256": "7a883c4d544b56570bce4631beba4922503c6dc0474269e153bcb10c51f81705"
+    },
+    {
+      "set": "8.3.27.2214-xml-2.20-corpus-mxl-font-default-scale",
+      "path": "corpus-mxl-font-default-scale",
+      "manifest_sha256": "0c8dbdcd5522fbc244187ecf2720350816dae9609b731040304001047630846b"
     },
     {
       "set": "8.3.27.2214-xml-2.20-corpus-mxl-font-merge-values",
@@ -236,7 +251,7 @@
     {
       "set": "8.3.27.2214-xml-2.20-corpus-subsystem-references",
       "path": "corpus-subsystem-references",
-      "manifest_sha256": "b3c50e2f44f2951522b02de906756372118f5b157fd9351239705542aa77d04c"
+      "manifest_sha256": "9419ae437f0b4b28ad6b600f94c7048b30d91373d84027364a749baa5e923535"
     },
     {
       "set": "8.3.27.2214-xml-2.20-corpus-task-addressing",
@@ -515,9 +530,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2502166,
-    "decoded_sha256": "05b66d881d962ccc5f4dba9eac545828e8dd6e94b519e30ba8c246460d45322a",
-    "encoded_sha256": "13c0943e38aa03a3da59fc61364ff2e03f4e121d7f623255aea9c05476e7fd85"
+    "decoded_size": 2577608,
+    "decoded_sha256": "98a9456835c0aa5d0172e26aee83429fb4ce69cec8f4b0af740f509fec15f23a",
+    "encoded_sha256": "291a45ef9b2cd7cdd9f54904ae8643f6b21ce318ba308b05a7f096548551a711"
   },
   "variants": [
     {
@@ -926,6 +941,94 @@
           "path": "CalculationRegisters/CovUseStandardCommands_false_Calc.xml",
           "size": 3654,
           "sha256": "5350cadbf367a77d687139f484cb323570dd4ffc5bf6bc6bad2c40430e9e6e12"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentEnumParameter",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentEnumParameter.xml",
+          "size": 5936,
+          "sha256": "592843122effb6fddad09415335b6e31c74ad61d126e9f16a76a7fb67124bec9"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentEnumValue",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentEnumValue.xml",
+          "size": 5775,
+          "sha256": "11f314e8515dd3485e42ae6a3dbdee0009a4cb6f54fd030d048c5d5f05c791ca"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentPredefined",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentPredefined.xml",
+          "size": 5792,
+          "sha256": "44aa021f22ba05ddac43258c80c3cc2017d703cb61e2ae367e74c12fcfaeda92"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentTypeEmpty",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeEmpty.xml",
+          "size": 5790,
+          "sha256": "39afb42d5d5b42a2c7db9df5f54d33f5d6ea661a8ecabb00d2f6afd1a6fd9aae"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentTypeParameter",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeParameter.xml",
+          "size": 5936,
+          "sha256": "6035226e497db214503da9f539bc53d9c3c6b5add19d2d6dda30709297a7c338"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentTypeStandard",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeStandard.xml",
+          "size": 15036,
+          "sha256": "aa710fe98d524f646fb2f09a4cea45728ab75830417b71079e45d0806026e482"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentTypeValue",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeValue.xml",
+          "size": 5790,
+          "sha256": "67a27582fe06b88ecba3aff41e165d81029004c6040c5e5f85793f2b9598241e"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovAbsentValueTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentValueTemplate.xml",
+          "size": 5781,
+          "sha256": "0669418a8c4769f43363e44e575101b9bc44d677bd2a9a90591b28f512d07438"
         }
       ]
     },
@@ -1388,6 +1491,28 @@
           "path": "Catalogs/CovFoldersOnTop_false.xml",
           "size": 4571,
           "sha256": "06641f8d18b6af10ec78481baf06236afcec5e6b4b4f80d1fc1f999e1433edf9"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovForeignEnumValue",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovForeignEnumValue.xml",
+          "size": 5783,
+          "sha256": "c35118f50727acdddae4984458769e6a89fee3ff9f76ca66b86ea92c34e50129"
+        }
+      ]
+    },
+    {
+      "name": "Catalogs/CovForeignValueOfCatalog",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovForeignValueOfCatalog.xml",
+          "size": 5837,
+          "sha256": "bb796e5abca1f7118e95e5297e0a4d3b982a4fcb00d9ca0ef893875d9bcac64c"
         }
       ]
     },
@@ -5989,6 +6114,17 @@
       ]
     },
     {
+      "name": "Catalogs/CovSecondCatalog",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovSecondCatalog.xml",
+          "size": 4530,
+          "sha256": "f71f05581fd3dba7283e40f19183e7a085169039a6375781075c0556afaee02e"
+        }
+      ]
+    },
+    {
       "name": "Catalogs/CovStandardBindingsTemplate",
       "status": "platform_proven",
       "files": [
@@ -6632,6 +6768,83 @@
           "path": "CommonAttributes/CovAutoUse_Use.xml",
           "size": 2519,
           "sha256": "ba407ccfcdc108ee2aa617ae46a02fd9d669bcc6e1b1efc8cae2676e28ad8016"
+        }
+      ]
+    },
+    {
+      "name": "CommonAttributes/CovCommonContentAbsentFirst",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentAbsentFirst.xml",
+          "size": 2704,
+          "sha256": "ce7bd738e61729a32b398ed29a59c9f8140b141f6f3b94d3d546f00ce253042a"
+        }
+      ]
+    },
+    {
+      "name": "CommonAttributes/CovCommonContentAbsentLast",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentAbsentLast.xml",
+          "size": 2703,
+          "sha256": "35e883c3d6082c1628e6e1503361a6f802d3fd9436d937a398fff01883ff8b87"
+        }
+      ]
+    },
+    {
+      "name": "CommonAttributes/CovCommonContentAbsentOnly",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentAbsentOnly.xml",
+          "size": 2535,
+          "sha256": "c91c07233312ccd9346d7513c057fc4b857a8cf00939eff2d6b171551836935a"
+        }
+      ]
+    },
+    {
+      "name": "CommonAttributes/CovCommonContentLiveFirst",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentLiveFirst.xml",
+          "size": 2852,
+          "sha256": "c48264b79b8e68800a2f8dd699c7e43366523d0c6bcee7cbf7c32a85754dc617"
+        }
+      ]
+    },
+    {
+      "name": "CommonAttributes/CovCommonContentLiveLast",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentLiveLast.xml",
+          "size": 2851,
+          "sha256": "7b2ee2ad0b83f4aebc687af25b57475f7a0b5cefcbb4c2b35e858c56611d67c9"
+        }
+      ]
+    },
+    {
+      "name": "CommonAttributes/CovCommonContentLiveOnly",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentLiveOnly.xml",
+          "size": 2697,
+          "sha256": "5168fc66fd2a43ab35f638c8b1ff877bc956be3ecebcbe54b86d8ed4882d04c9"
+        }
+      ]
+    },
+    {
+      "name": "CommonAttributes/CovCommonContentTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonAttributes/CovCommonContentTemplate.xml",
+          "size": 2701,
+          "sha256": "026f4907d2730314054086e1977019178ee7593ece166b71825a931e6f86c938"
         }
       ]
     },
@@ -11211,6 +11424,38 @@
       ]
     },
     {
+      "name": "CommonForms/CovFacetChoiceParameterBooleanArray",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetChoiceParameterBooleanArray/Ext/Form.xml",
+          "size": 1924,
+          "sha256": "d20005b554f47799685caa28374f6ea9d26350d8e470f2d592bb03541062ae85"
+        },
+        {
+          "path": "CommonForms/CovFacetChoiceParameterBooleanArray.xml",
+          "size": 1519,
+          "sha256": "41d8ae7393c63ddf57fdaf6f12b0cd3639b3bbfa1fd16cb92458812b3a7008fb"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetChoiceParameterMixedArray",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetChoiceParameterMixedArray/Ext/Form.xml",
+          "size": 2225,
+          "sha256": "ef02e9d86c1fce5b66ef94be697213edac38fd77a7398e5ccf62db3679f3a1e5"
+        },
+        {
+          "path": "CommonForms/CovFacetChoiceParameterMixedArray.xml",
+          "size": 1517,
+          "sha256": "69abee566e3620d94b3fc6093ea17a5978a7e21262ba54f90d25c71f07b67a89"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovFacetCollapseItemsByImportanceVariant",
       "status": "platform_proven",
       "files": [
@@ -11243,6 +11488,102 @@
       ]
     },
     {
+      "name": "CommonForms/CovFacetCommandTwoActions",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetCommandTwoActions/Ext/Form.xml",
+          "size": 1142,
+          "sha256": "4ecd192278a9dba085521ded33068640c98292190c9a5fa25cb8db5bf746258d"
+        },
+        {
+          "path": "CommonForms/CovFacetCommandTwoActions.xml",
+          "size": 1509,
+          "sha256": "9c2864632ccce02886f5ac5d792b8c3998615a71e79138e12345e4460b0855da"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetComposerExcludesGroup",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesGroup/Ext/Form.xml",
+          "size": 2733,
+          "sha256": "7d869fe52c95f8c092d7902f3478a9ca89526bad17faa5cf7e4d4fd5137663cd"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesGroup.xml",
+          "size": 1513,
+          "sha256": "b26dcddb545475422b7d837573f49d4dac1e49d12b1ba4e20f9a1128f35f4dbc"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetComposerExcludesLoadSettings",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesLoadSettings/Ext/Form.xml",
+          "size": 2740,
+          "sha256": "34a2e9510d707973e8b40bc248b44ed943e3584c533ff4ca52445537e026b535"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesLoadSettings.xml",
+          "size": 1520,
+          "sha256": "2842df1744bd8da1540d838e061cc4f0751d21c2f0a3718c754725946fc0b701"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetComposerExcludesSaveSettings",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesSaveSettings/Ext/Form.xml",
+          "size": 2740,
+          "sha256": "bcf39a4cda812fb2516fbbd666f6d626288532a03bd44e9a689e992223ff5992"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesSaveSettings.xml",
+          "size": 1520,
+          "sha256": "cc2c07c6c10315666d5ac936c8b591fcbe3fcbb5487ace99ea5e8acac6c5fdb1"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetComposerExcludesTogether",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesTogether/Ext/Form.xml",
+          "size": 2887,
+          "sha256": "74ec2866751c5e932ffb07070a3f854ed22be9af6783f942113823045be26c14"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesTogether.xml",
+          "size": 1516,
+          "sha256": "a2b56e1c1b3f4acfff5a4a448b9f085010a92edc24385f4b94e1233cf978a253"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetComposerExcludesUngroup",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesUngroup/Ext/Form.xml",
+          "size": 2735,
+          "sha256": "559b8c2d5660baf8d59f84b3a27b9762bc02462ef98e30f17e3a73c681ce42d8"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesUngroup.xml",
+          "size": 1515,
+          "sha256": "638120199683cb5606ffcfac6e844e7a9355a3811735ca0c08f9dc353b141cc3"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovFacetConversationsRepresentation",
       "status": "platform_proven",
       "files": [
@@ -11255,6 +11596,102 @@
           "path": "CommonForms/CovFacetConversationsRepresentation.xml",
           "size": 1519,
           "sha256": "ef8934e41dcc6ef51108a12c5b25d1a20772ef39d4d706b8d216c7716af4097d"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetGanttBeforeExpand",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttBeforeExpand/Ext/Form.xml",
+          "size": 1532,
+          "sha256": "87c03426eeee783181d03370d9eec6883d07bc4a4def9858d0304b3179b03325"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttBeforeExpand.xml",
+          "size": 1509,
+          "sha256": "7b7476c220771497180cc7cf49f68ad857f72a73dbf199810e738507eb39aba0"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetGanttColumns",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttColumns/Ext/Form.xml",
+          "size": 13086,
+          "sha256": "abea1014647994e0242f0043d4664c385758acf9573413ea355a9bba2c09a286"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttColumns.xml",
+          "size": 1504,
+          "sha256": "e1343cae16f62cc939331c691a9e38c270e0f454688f476172891a2c5d30bde8"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetGanttLevelFormat",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttLevelFormat/Ext/Form.xml",
+          "size": 12932,
+          "sha256": "cc0f6e454016c2c7bf4b987b0a066f3fb3f177bbada6d3cc17c1f811525cf4b8"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttLevelFormat.xml",
+          "size": 1508,
+          "sha256": "9a4cb2069f13fab016de311a06ef2a60b66d77408ffdfd966379cf88a96c4567"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetGanttMonthDay",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttMonthDay/Ext/Form.xml",
+          "size": 12792,
+          "sha256": "60e9f89f6ca7a04bc882775f95cc7c7b7bf93a2f77f82a2e2a96dbefb4cf361c"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttMonthDay.xml",
+          "size": 1505,
+          "sha256": "91e756d2fc2273dda936d71bc241bd507951230dfc55683d9dc21b8a2fdf71bb"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetGanttOnActivateValue",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttOnActivateValue/Ext/Form.xml",
+          "size": 1538,
+          "sha256": "26bbdf7d1171e995768056820f512fd256d6274e02264602c84ca4150798a116"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttOnActivateValue.xml",
+          "size": 1512,
+          "sha256": "9cd046783d9d4d529d91acb26ff14af077c510af93c48b7da131415da9e1e9f9"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetGanttSettings",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttSettings/Ext/Form.xml",
+          "size": 12799,
+          "sha256": "6cc742dabb71f4f92626382ed3711fa645a33d6bb520089d8e9ec6660c4a2647"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttSettings.xml",
+          "size": 1505,
+          "sha256": "e5ee8c8e50fb1688bb8dd7a5c8ea6aac04d02cc0df9506db2f5737d8d566c23c"
         }
       ]
     },
@@ -11323,6 +11760,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovFacetRootBeforeReopenFromOtherServer",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetRootBeforeReopenFromOtherServer/Ext/Form.xml",
+          "size": 1144,
+          "sha256": "a642ebcb98ab0245f22e00748ae33434efa3eed527bcdac35fe1a3f5d55fbf39"
+        },
+        {
+          "path": "CommonForms/CovFacetRootBeforeReopenFromOtherServer.xml",
+          "size": 1523,
+          "sha256": "fcab02d19af6a6df4debb2461336978e3a9237fa73892f41a39c6e95ac51c673"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovFacetRootFillCheckProcessingAtServer",
       "status": "platform_proven",
       "files": [
@@ -11371,6 +11824,22 @@
       ]
     },
     {
+      "name": "CommonForms/CovFacetRootOnReopenFromOtherServer",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetRootOnReopenFromOtherServer/Ext/Form.xml",
+          "size": 1136,
+          "sha256": "d30b744b83017cbd83cc28ef9c009e37797ccdf3952f2e7c70fad5e750cca875"
+        },
+        {
+          "path": "CommonForms/CovFacetRootOnReopenFromOtherServer.xml",
+          "size": 1519,
+          "sha256": "272e22a75c331d09fbee6981766c059f2344be1c162525d5ca57d3ca8f7f99f4"
+        }
+      ]
+    },
+    {
       "name": "CommonForms/CovFacetRootURLProcessing",
       "status": "platform_proven",
       "files": [
@@ -11383,6 +11852,70 @@
           "path": "CommonForms/CovFacetRootURLProcessing.xml",
           "size": 1509,
           "sha256": "a08c7ffd9c394478a1fc98a522b0da53ede4774885eaa1866fc70931966d135d"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetSelectionExcludesSetTitle",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSelectionExcludesSetTitle/Ext/Form.xml",
+          "size": 2746,
+          "sha256": "0d2e1667c32277d44fcd077b99c2883290a957cfb7a67d13a684f91b006d1539"
+        },
+        {
+          "path": "CommonForms/CovFacetSelectionExcludesSetTitle.xml",
+          "size": 1517,
+          "sha256": "989066db4075c68ecca620b2d8abedc14f621d47a80fa4637527a56607fc7a40"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetSheetAfterWrite",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSheetAfterWrite/Ext/Form.xml",
+          "size": 1553,
+          "sha256": "b8c4967d12bf99c7f9e6722689c7cace7bba64aeca63ede5f18975bf92b55256"
+        },
+        {
+          "path": "CommonForms/CovFacetSheetAfterWrite.xml",
+          "size": 1507,
+          "sha256": "a242ac59578b94bfc62f1bae4993e09c184bb9d70c0de4953641893f7a57815d"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetSheetAllEvents",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSheetAllEvents/Ext/Form.xml",
+          "size": 1731,
+          "sha256": "93ffbbc8bf008512dae5daf4e67a399ec8624d2d0863acbd6b803116a2871686"
+        },
+        {
+          "path": "CommonForms/CovFacetSheetAllEvents.xml",
+          "size": 1506,
+          "sha256": "c77f95b48300a5a8c5b1d4fbaf1046b98d268894874304c3059d62246c2da44b"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetSheetOtherEvents",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSheetOtherEvents/Ext/Form.xml",
+          "size": 1677,
+          "sha256": "c28b0a5ff09952bdc2229a2e3249c3fb482326bbee9f513240b4c8a28e77cf9a"
+        },
+        {
+          "path": "CommonForms/CovFacetSheetOtherEvents.xml",
+          "size": 1508,
+          "sha256": "1af4466310ef22d31790595a4bce7fe6028b41e328cbc1df630d7d018125643a"
         }
       ]
     },
@@ -11431,6 +11964,22 @@
           "path": "CommonForms/CovFacetTemplate.xml",
           "size": 1500,
           "sha256": "079bd553e0f43f46285160b0a667409e1f666b051ca890eb19c4f055b8a7db2b"
+        }
+      ]
+    },
+    {
+      "name": "CommonForms/CovFacetTooltipTitleHeight",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetTooltipTitleHeight/Ext/Form.xml",
+          "size": 1762,
+          "sha256": "b40c5aaeda13b08d36214757973cf1fb0f54ceea56361a8cab27fc848a22d8ea"
+        },
+        {
+          "path": "CommonForms/CovFacetTooltipTitleHeight.xml",
+          "size": 1510,
+          "sha256": "7a3e724cb345f2e856ad89c1339019f26612529efef63821c4af8fbcfc402a13"
         }
       ]
     },
@@ -15730,6 +16279,70 @@
       ]
     },
     {
+      "name": "CommonTemplates/CovFontScaleEnlarged",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleEnlarged/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "820a22c764d0e3855169a1d687f49540cf9d7cd25e1480688504fc05a2fe656a"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleEnlarged.xml",
+          "size": 1167,
+          "sha256": "ce3215cae994b63e640fcf54d5b4b237e2501bd2a8066c1942a6d1cfa355dd39"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovFontScaleMixed",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleMixed/Ext/Template.xml",
+          "size": 1273,
+          "sha256": "b557c4ad46d5da3adc3682177d1d3f0db15e51f5389ca9113f2cf1d89838c9be"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleMixed.xml",
+          "size": 1164,
+          "sha256": "d2fcf7f0ee7b5d5601d4ddfadc34c01dbe5c122f85f38a6413fabc0619403180"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovFontScaleOmitted",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleOmitted/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "aa1e5e0317226179b06f63a80631125845affeac1fa78ba6562c7667c4d3b926"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleOmitted.xml",
+          "size": 1166,
+          "sha256": "d734aa5ec315d32aacc0582de1ae333e488b639cd7b918a441e9e23d0ff2a447"
+        }
+      ]
+    },
+    {
+      "name": "CommonTemplates/CovFontScaleTemplate",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonTemplates/CovFontScaleTemplate/Ext/Template.xml",
+          "size": 1024,
+          "sha256": "aa1e5e0317226179b06f63a80631125845affeac1fa78ba6562c7667c4d3b926"
+        },
+        {
+          "path": "CommonTemplates/CovFontScaleTemplate.xml",
+          "size": 1167,
+          "sha256": "2fff21964c522b7ffeeb4fd826b43c3bd1a76656c7e08178cc6db81fdb7a7bd3"
+        }
+      ]
+    },
+    {
       "name": "CommonTemplates/CovGraphicalSchemaBody",
       "status": "platform_proven",
       "files": [
@@ -18635,6 +19248,28 @@
       ]
     },
     {
+      "name": "Enums/CovValueOwner",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Enums/CovValueOwner.xml",
+          "size": 2405,
+          "sha256": "54f9252159a3ebed206e87c0b2b54fc9f6e643425228b42d630164b151ba973e"
+        }
+      ]
+    },
+    {
+      "name": "Enums/CovValueStranger",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Enums/CovValueStranger.xml",
+          "size": 2420,
+          "sha256": "9dece701169f4cd454a709f6091bb8ff3efebfc16c5d20e68b96c67b13bba589"
+        }
+      ]
+    },
+    {
       "name": "EventSubscriptions/CovEvent_BeforeDelete",
       "status": "platform_proven",
       "files": [
@@ -19855,6 +20490,39 @@
       ]
     },
     {
+      "name": "Subsystems/CovSubsystemAbsentFirst",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Subsystems/CovSubsystemAbsentFirst.xml",
+          "size": 1516,
+          "sha256": "16981ef5a05025b8aa81c6e1068fd99b076ef24206f4311c7c5d78c3d1f95a65"
+        }
+      ]
+    },
+    {
+      "name": "Subsystems/CovSubsystemAbsentLast",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Subsystems/CovSubsystemAbsentLast.xml",
+          "size": 1515,
+          "sha256": "09bef557fde76590bf0d39882da1f1e07f130c10cb72b6279ea1a61212964c0d"
+        }
+      ]
+    },
+    {
+      "name": "Subsystems/CovSubsystemAbsentOnly",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Subsystems/CovSubsystemAbsentOnly.xml",
+          "size": 1436,
+          "sha256": "52ee9b5883f29a3d49c691acbb46ec68573bd81f149b574bff460d88d3366673"
+        }
+      ]
+    },
+    {
       "name": "Subsystems/CovSubsystemContentTemplate",
       "status": "platform_proven",
       "files": [
@@ -20150,8 +20818,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 76896,
-          "sha256": "09c90988058ddee58f058739dec4b3c1d08434d517b3c192ad1a9155c235d127"
+          "size": 79507,
+          "sha256": "7120826abcf5de4b495683e11b41bd4f4b2a3ebbe8a649ea4267b709a0949886"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",
@@ -20166,7 +20834,7 @@
         {
           "path": "Languages/Русский.xml",
           "size": 1251,
-          "sha256": "6f208844fb8e6c69b2a264b365a76fa8507ad22caedc79ccb6ab65b876251c2c"
+          "sha256": "f4e4c369619839b860cf6ec35016e4b1d61f44fd1e2b24611d2cde2a27b9bab1"
         }
       ]
     }

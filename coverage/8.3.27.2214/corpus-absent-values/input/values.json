@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "collection": "Catalogs",
+  "fixed_identifiers": [
+    "00000000-0000-0000-0000-000000000000",
+    "f1043780-6ac0-5805-adcb-0abe09fe3630",
+    "0cb1176b-2e4b-5b1c-8225-a07107614d6d",
+    "b76f11c9-77e6-5eec-a9ac-72e6046e7d60",
+    "6ded18c5-0242-51df-8ff5-7e1262d6707e"
+  ],
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovAbsentTypeEmpty",
+      "template": "metadata/CovAbsentTypeEmpty.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovAbsentTypeValue",
+      "template": "metadata/CovAbsentTypeValue.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovAbsentTypeStandard",
+      "template": "metadata/CovAbsentTypeStandard.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovAbsentTypeParameter",
+      "template": "metadata/CovAbsentTypeParameter.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovAbsentEnumValue",
+      "template": "metadata/CovAbsentEnumValue.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovAbsentEnumParameter",
+      "template": "metadata/CovAbsentEnumParameter.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovAbsentPredefined",
+      "template": "metadata/CovAbsentPredefined.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovForeignEnumValue",
+      "template": "metadata/CovForeignEnumValue.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovForeignValueOfCatalog",
+      "template": "metadata/CovForeignValueOfCatalog.xml",
+      "set": {},
+      "source": "generated:issue-1646"
+    }
+  ]
+}

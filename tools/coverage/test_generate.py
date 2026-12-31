@@ -1,6 +1,6 @@
 """Deterministic generation must include structural and typed property inputs."""
 import pathlib, tempfile, unittest
-from generate import input_file, set_property, write_body_files, combination_template
+from generate import input_file, set_property, write_body_files, combination_template, fixed_identifiers, rename
 
 class StructuralInputs(unittest.TestCase):
     def test_structural_template_keeps_the_class_and_owner(self):
@@ -43,5 +43,17 @@ class StructuralInputs(unittest.TestCase):
             (inputs/'pixel.png').write_bytes(data)
             write_body_files(inputs,root/'tree',{'Ext/Template/Pixel.png':{'path':'pixel.png','binary':True}},'T','N','CommonTemplates')
             self.assertEqual((root/'tree/CommonTemplates/N/Ext/Template/Pixel.png').read_bytes(),data)
+
+    def test_only_the_stated_identifiers_survive_renaming(self):
+        own,stated=('aaaaaaaa-0000-4000-8000-000000000001','aaaaaaaa-0000-4000-8000-000000000002')
+        xml=f'<Catalog uuid="{own}"><Name>T</Name><FillValue>{stated}.{own}</FillValue></Catalog>'
+        fixed=fixed_identifiers({'fixed_identifiers':[stated]})
+        renamed=rename(xml,'T','N',fixed=fixed)
+        self.assertIn(f'<FillValue>{stated}.',renamed)
+        self.assertNotIn(own,renamed)
+        self.assertNotIn(stated,rename(xml,'T','N'))
+        self.assertEqual(fixed_identifiers({}),frozenset())
+        for wrong in ('text',[stated.upper()],[1]):
+            with self.subTest(wrong=wrong),self.assertRaises(SystemExit):fixed_identifiers({'fixed_identifiers':wrong})
 
 if __name__=='__main__':unittest.main()

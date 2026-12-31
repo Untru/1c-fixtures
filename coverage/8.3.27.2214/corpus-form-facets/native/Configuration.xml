@@ -263,6 +263,27 @@
 			<CommonForm>CovFacetCommandSpace</CommonForm>
 			<CommonForm>CovFacetTableExcludesAddAutoSelectedField</CommonForm>
 			<CommonForm>CovFacetTableExcludesSelectAll</CommonForm>
+			<CommonForm>CovFacetRootBeforeReopenFromOtherServer</CommonForm>
+			<CommonForm>CovFacetRootOnReopenFromOtherServer</CommonForm>
+			<CommonForm>CovFacetSheetAfterWrite</CommonForm>
+			<CommonForm>CovFacetSheetOtherEvents</CommonForm>
+			<CommonForm>CovFacetSheetAllEvents</CommonForm>
+			<CommonForm>CovFacetGanttOnActivateValue</CommonForm>
+			<CommonForm>CovFacetGanttBeforeExpand</CommonForm>
+			<CommonForm>CovFacetGanttSettings</CommonForm>
+			<CommonForm>CovFacetGanttLevelFormat</CommonForm>
+			<CommonForm>CovFacetGanttMonthDay</CommonForm>
+			<CommonForm>CovFacetGanttColumns</CommonForm>
+			<CommonForm>CovFacetComposerExcludesGroup</CommonForm>
+			<CommonForm>CovFacetComposerExcludesUngroup</CommonForm>
+			<CommonForm>CovFacetComposerExcludesLoadSettings</CommonForm>
+			<CommonForm>CovFacetComposerExcludesSaveSettings</CommonForm>
+			<CommonForm>CovFacetComposerExcludesTogether</CommonForm>
+			<CommonForm>CovFacetSelectionExcludesSetTitle</CommonForm>
+			<CommonForm>CovFacetChoiceParameterBooleanArray</CommonForm>
+			<CommonForm>CovFacetChoiceParameterMixedArray</CommonForm>
+			<CommonForm>CovFacetTooltipTitleHeight</CommonForm>
+			<CommonForm>CovFacetCommandTwoActions</CommonForm>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

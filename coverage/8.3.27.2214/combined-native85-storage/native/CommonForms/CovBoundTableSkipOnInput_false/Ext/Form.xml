@@ -4,8 +4,8 @@
 	<ChildItems>
 		<Table name="Probe" id="1">
 			<SkipOnInput>false</SkipOnInput>
-			<HorizontalLines>false</HorizontalLines>
 			<VerticalLines>false</VerticalLines>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
 			<DataPath>Rows</DataPath>
 			<Title>
 				<v8:item>

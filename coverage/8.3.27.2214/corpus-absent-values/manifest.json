@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "set": "8.3.27.2214-xml-2.20-corpus-absent-values",
+  "collection": "Catalogs",
+  "evidence": {
+    "status": "platform_proven",
+    "created_on": "2026-12-31",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
+    "database_kind": "isolated_file_infobase",
+    "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
+  },
+  "inputs_sha256": "08905222bf3254b1d65eeb59bd034a9859d05ecb0ee3ef22064d086d7be9bf59",
+  "configuration_cf": {
+    "path": "configuration.cf.b64",
+    "decoded_size": 87641,
+    "decoded_sha256": "4750a8731cbb900d09ada1f4ae1cc3170fa235277637cbb5664d8c4116e6ac2a",
+    "encoded_sha256": "296b52881e006e4e8049cc620d35a1e7f641722051b0605517cb582b657fbf0a"
+  },
+  "variants": [
+    {
+      "name": "configuration",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Configuration.xml",
+          "size": 10814,
+          "sha256": "5f83dec94057ff27f2b0af700dcf9e16b755ada6cf70f49345f1f1f3659f6396"
+        },
+        {
+          "path": "Enums/CovValueOwner.xml",
+          "size": 2405,
+          "sha256": "54f9252159a3ebed206e87c0b2b54fc9f6e643425228b42d630164b151ba973e"
+        },
+        {
+          "path": "Enums/CovValueStranger.xml",
+          "size": 2420,
+          "sha256": "9dece701169f4cd454a709f6091bb8ff3efebfc16c5d20e68b96c67b13bba589"
+        },
+        {
+          "path": "Languages/Русский.xml",
+          "size": 1251,
+          "sha256": "f4e4c369619839b860cf6ec35016e4b1d61f44fd1e2b24611d2cde2a27b9bab1"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentValueTemplate",
+      "property": null,
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentValueTemplate.xml",
+          "size": 5781,
+          "sha256": "4c6514e339afed29d7a6a91dd2a1c9445874018a8dc782aef22b564f766f06f2"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentTypeEmpty",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeEmpty.xml",
+          "size": 5790,
+          "sha256": "a99273b9380ad21373a590d6d4632b652443813f24643785e6650be55fac40d2"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentTypeValue",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeValue.xml",
+          "size": 5790,
+          "sha256": "eb9d659bcfabede168d363cd9eef4ef8a34cfb30b9014f24ef7d815b07ac0388"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentTypeStandard",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeStandard.xml",
+          "size": 15036,
+          "sha256": "459c8cf9e4734e4cd623ecf3e1d005d5b636441e694f97ed7e1655250141392e"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentTypeParameter",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentTypeParameter.xml",
+          "size": 5936,
+          "sha256": "72775dd5c2b5926d5b308278ce42426369d2e63572f64dc5ae15889cbcb7832e"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentEnumValue",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentEnumValue.xml",
+          "size": 5775,
+          "sha256": "17e1c50b603fb8a4aa8e7c346a1a3a19fe80d8e82cf11b8df2359feb8d74f69a"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentEnumParameter",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentEnumParameter.xml",
+          "size": 5936,
+          "sha256": "a3dc17ab61708389e48c79374da5c6dcb6df69f6ef131caeb1d9e7fa305120fb"
+        }
+      ]
+    },
+    {
+      "name": "CovAbsentPredefined",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovAbsentPredefined.xml",
+          "size": 5792,
+          "sha256": "90ad557233fba75f28493236b638984a9a403a4405763a752b669ccbdf6efb10"
+        }
+      ]
+    },
+    {
+      "name": "CovForeignEnumValue",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovForeignEnumValue.xml",
+          "size": 5783,
+          "sha256": "8a7f7530d1fd868b23c28538f0f13f72175e56a7e7bb108dacb6f98e173a83dc"
+        }
+      ]
+    },
+    {
+      "name": "CovForeignValueOfCatalog",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "Catalogs/CovForeignValueOfCatalog.xml",
+          "size": 5837,
+          "sha256": "fdf49eff3ae3ffcf553e1d6ecabbb8cf91062cc8cdfcf4936c79a901c089c336"
+        }
+      ]
+    }
+  ]
+}

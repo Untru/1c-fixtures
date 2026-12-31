@@ -3,8 +3,8 @@
 	<AutoCommandBar name="FormCommandBar" id="-1"/>
 	<ChildItems>
 		<Table name="Probe" id="1">
-			<HorizontalLines>false</HorizontalLines>
 			<VerticalLines>false</VerticalLines>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
 			<DataPath>Rows</DataPath>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>

@@ -4,19 +4,19 @@
   "collection": "CommonForms",
   "evidence": {
     "status": "platform_proven",
-    "created_on": "2026-10-25",
+    "created_on": "2026-12-31",
     "platform_version": "8.3.27.2214",
     "source_version": "2.20",
     "ibcmd_sha256": "11c77778927faef858fa4ab544ed627b9b6824a623ee7e5d6e6d5a0cf732d02b",
     "database_kind": "isolated_file_infobase",
     "rounds": "import -> export (1) -> config save -> load -> export (2); identical outside ConfigDumpInfo.xml"
   },
-  "inputs_sha256": "0f7102830214aac90f4ec62ed20671164072f6054f494044dc043f437c30e204",
+  "inputs_sha256": "0e7e42f3009d97e1666da0487e9bb387b722ab991222ea23fa47fbb2462c5732",
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 108980,
-    "decoded_sha256": "eb5623ee0c8c8e3119c1631eb69017fd24a940b22a640f8b8cccf800a8255652",
-    "encoded_sha256": "8fbcf118847e3081df5411dd63735c4b4aabbd8ed0b3a8aa0e554305a3e38177"
+    "decoded_size": 158330,
+    "decoded_sha256": "9a77c66228f0c14b04748f4b932ef9d760028eadb62b13ae89391f571a6a38d5",
+    "encoded_sha256": "758372b8e51f70f5c6b99431ece2624b58ac5e3f1459f629eab955a696d5bf63"
   },
   "variants": [
     {
@@ -25,8 +25,8 @@
       "files": [
         {
           "path": "Configuration.xml",
-          "size": 11389,
-          "sha256": "644f056fb57e00b8506084b4d7394c5bbfcf9252baf25f6afa06a6701a9989af"
+          "size": 12617,
+          "sha256": "5e0a1af4c6b1d125deab4216c36e3807fa6e971cd57d462f1760a497740ca2c3"
         },
         {
           "path": "Languages/Русский.xml",
@@ -401,6 +401,426 @@
       "status": "platform_refused",
       "message": "[ERROR] Импорт конфигурации из XML завершен с ошибкой",
       "files": []
+    },
+    {
+      "name": "CovFacetRootBeforeReopenFromOtherServer",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetRootBeforeReopenFromOtherServer/Ext/Form.xml",
+          "size": 1144,
+          "sha256": "a642ebcb98ab0245f22e00748ae33434efa3eed527bcdac35fe1a3f5d55fbf39"
+        },
+        {
+          "path": "CommonForms/CovFacetRootBeforeReopenFromOtherServer.xml",
+          "size": 1523,
+          "sha256": "a2dd8d22e130517cf4453c179dd213c65ae321a1bfa2e1d2e415c35373a0bef2"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetRootOnReopenFromOtherServer",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetRootOnReopenFromOtherServer/Ext/Form.xml",
+          "size": 1136,
+          "sha256": "d30b744b83017cbd83cc28ef9c009e37797ccdf3952f2e7c70fad5e750cca875"
+        },
+        {
+          "path": "CommonForms/CovFacetRootOnReopenFromOtherServer.xml",
+          "size": 1519,
+          "sha256": "38c04362338c127e12d4af7b9d0b46ea762b3c62d7b950c54c6a260b391c566c"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetSheetAfterWrite",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSheetAfterWrite/Ext/Form.xml",
+          "size": 1597,
+          "sha256": "2a4711984f9edcd24f36352896c1929e7d9b2321fcd9b350521fa0aa7755e251"
+        },
+        {
+          "path": "CommonForms/CovFacetSheetAfterWrite.xml",
+          "size": 1507,
+          "sha256": "57b0aa5598b35e0a2238f51e0ec9cfdde12215764e45e646fc24774142357e45"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetSheetOtherEvents",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSheetOtherEvents/Ext/Form.xml",
+          "size": 1721,
+          "sha256": "0a754888ee39b2942be9a3757b8bb180e4fea1e18310a812786df1f7560a3743"
+        },
+        {
+          "path": "CommonForms/CovFacetSheetOtherEvents.xml",
+          "size": 1508,
+          "sha256": "defbee8ae5d6c69903020b55b5e56550d6c5043598a0c84e72cfbaef4805a110"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetSheetAllEvents",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSheetAllEvents/Ext/Form.xml",
+          "size": 1775,
+          "sha256": "b064cdd607cf0f18d2f8ca6cf69f07c26aa04d1221fd62325ece094ea70afccf"
+        },
+        {
+          "path": "CommonForms/CovFacetSheetAllEvents.xml",
+          "size": 1506,
+          "sha256": "910cc67984b81472565c1c6a38e0e52b79da8cfe22d6e26a906395f446be1ede"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetGanttOnActivateValue",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttOnActivateValue/Ext/Form.xml",
+          "size": 1582,
+          "sha256": "4ba26832c883ff6d8d88c591ddfcc03d6cc7d19a375dd40f52832ddee1c983b1"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttOnActivateValue.xml",
+          "size": 1512,
+          "sha256": "3089658f5910489e68e5f55ba4cac9f54bc8226fbc57c4fb66ba48506689d03d"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetGanttBeforeExpand",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttBeforeExpand/Ext/Form.xml",
+          "size": 1576,
+          "sha256": "dc87ef98b699e70579a5b71a9b07dec21646a232183b11ae0f76830f8b56d2dc"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttBeforeExpand.xml",
+          "size": 1509,
+          "sha256": "d439129696e294d9b54de54c8d239eb57bac0d454537cb0efd66cc3bdc15a16e"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetGanttSettings",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttSettings/Ext/Form.xml",
+          "size": 12799,
+          "sha256": "6cc742dabb71f4f92626382ed3711fa645a33d6bb520089d8e9ec6660c4a2647"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttSettings.xml",
+          "size": 1505,
+          "sha256": "833645db6bafd64f810b32da2581449df2aa6616a51b2858e4a709b7819a6750"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetGanttLevelFormat",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttLevelFormat/Ext/Form.xml",
+          "size": 12932,
+          "sha256": "cc0f6e454016c2c7bf4b987b0a066f3fb3f177bbada6d3cc17c1f811525cf4b8"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttLevelFormat.xml",
+          "size": 1508,
+          "sha256": "e6c6f8fdf932ec29569da51ca316819940135a58d1d1311e7c5a595ffecb9243"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetGanttMonthDay",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttMonthDay/Ext/Form.xml",
+          "size": 12792,
+          "sha256": "60e9f89f6ca7a04bc882775f95cc7c7b7bf93a2f77f82a2e2a96dbefb4cf361c"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttMonthDay.xml",
+          "size": 1505,
+          "sha256": "18ab63e643ae91cd5412375e300217e44d1a6af02b3b9491b4ff7a67fb76893c"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetGanttColumns",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetGanttColumns/Ext/Form.xml",
+          "size": 13086,
+          "sha256": "abea1014647994e0242f0043d4664c385758acf9573413ea355a9bba2c09a286"
+        },
+        {
+          "path": "CommonForms/CovFacetGanttColumns.xml",
+          "size": 1504,
+          "sha256": "2d757c407bec1e94171a30301a3615606f2e57152e547a6773dad431bc89737f"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetComposerExcludesGroup",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesGroup/Ext/Form.xml",
+          "size": 3106,
+          "sha256": "d91f06612ab53d124dde753c137815a838e082f7e3ba7812edc537c38000df92"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesGroup.xml",
+          "size": 1513,
+          "sha256": "ed3e7f14994ac84a8d826126df2b996d32c6399ed07b0b94d1dc57b9cccc6223"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetComposerExcludesUngroup",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesUngroup/Ext/Form.xml",
+          "size": 3108,
+          "sha256": "b3bfd99a75bc698b2c8ececb7dd19bf6c07f23f44b1434d2a3aa8cfaca70cd4b"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesUngroup.xml",
+          "size": 1515,
+          "sha256": "2c6f05d27d3a47b368594a268e62d56f33325e7cb635bf6f540c455f69e67c70"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetComposerExcludesLoadSettings",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesLoadSettings/Ext/Form.xml",
+          "size": 3113,
+          "sha256": "9a9dea8ded08807d3ee50af4762256fa07e6b6271d29d9021d65936215ead791"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesLoadSettings.xml",
+          "size": 1520,
+          "sha256": "d26b05a79af4b73e947a2dea22a2bfcbaa69705531a8e474b74086437cd2a365"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetComposerExcludesSaveSettings",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesSaveSettings/Ext/Form.xml",
+          "size": 3113,
+          "sha256": "e357d4c7f039ad7da837cd491435d9367f9ea9253c1ba5a7b76e5f1181ac8b7e"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesSaveSettings.xml",
+          "size": 1520,
+          "sha256": "7ed49b995b6a4129b92216de5d3cca8354c487200767fc5d5f15aa91b3702256"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetComposerExcludesTogether",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetComposerExcludesTogether/Ext/Form.xml",
+          "size": 3260,
+          "sha256": "3966340e0411d64ef63e54fbadb17cc3156f431f75b733f00a6addf042576480"
+        },
+        {
+          "path": "CommonForms/CovFacetComposerExcludesTogether.xml",
+          "size": 1516,
+          "sha256": "dd436f2a62d9d331861e9fb5563d0ef7d6f67996f2280bdbf749cb0bd8ab1354"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetSelectionExcludesSetTitle",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetSelectionExcludesSetTitle/Ext/Form.xml",
+          "size": 3119,
+          "sha256": "60868fd72620cf3d0002caa384c6881eed3568d598a1e79fcd0a32fdcd41a6f1"
+        },
+        {
+          "path": "CommonForms/CovFacetSelectionExcludesSetTitle.xml",
+          "size": 1517,
+          "sha256": "af7c31de42e476b3f2b3c7084401e3d326addab32ab652d4e0d1e48ebf770cc7"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetChoiceParameterBooleanArray",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetChoiceParameterBooleanArray/Ext/Form.xml",
+          "size": 1968,
+          "sha256": "400b06792a1c6bb3f7b276816875b81a4178e274ba081e7a1bb4ff729b63dcca"
+        },
+        {
+          "path": "CommonForms/CovFacetChoiceParameterBooleanArray.xml",
+          "size": 1519,
+          "sha256": "b6f11dd030a5aa01e80c1c23da37c1c5b750433033be31c762bda1332bd1ba04"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetChoiceParameterMixedArray",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetChoiceParameterMixedArray/Ext/Form.xml",
+          "size": 2269,
+          "sha256": "d8e96ad2e03c7f21286d6b3ebf27cbc4be92d1f7580c8a343c254a31c6c6b34d"
+        },
+        {
+          "path": "CommonForms/CovFacetChoiceParameterMixedArray.xml",
+          "size": 1517,
+          "sha256": "2dbf400d3fd23edf50fa8a00c84dfe518b756745c3b5f9026c5bdb13e29a83e9"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetTooltipTitleHeight",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetTooltipTitleHeight/Ext/Form.xml",
+          "size": 1781,
+          "sha256": "f53bc7d42f7769175d075743ab25099e710cc967f430de3b3be414135010a869"
+        },
+        {
+          "path": "CommonForms/CovFacetTooltipTitleHeight.xml",
+          "size": 1510,
+          "sha256": "155292383baa6ec7b2832b512f0773b8601db1a805ec1b1e9d8405f88ff1e446"
+        }
+      ]
+    },
+    {
+      "name": "CovFacetCommandTwoActions",
+      "property": [],
+      "kind": "combination",
+      "value": {},
+      "source": "generated:issue-1646",
+      "status": "platform_proven",
+      "files": [
+        {
+          "path": "CommonForms/CovFacetCommandTwoActions/Ext/Form.xml",
+          "size": 1142,
+          "sha256": "4ecd192278a9dba085521ded33068640c98292190c9a5fa25cb8db5bf746258d"
+        },
+        {
+          "path": "CommonForms/CovFacetCommandTwoActions.xml",
+          "size": 1509,
+          "sha256": "323f37d918165dd0689318e770cb4de2596978a512b3c97135d9a387ac5f2493"
+        }
+      ]
     }
   ]
 }

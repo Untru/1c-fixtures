@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "collection": "CommonAttributes",
+  "properties": [],
+  "combinations": [
+    {
+      "name": "CovCommonContentLiveOnly",
+      "set": {
+        "Content": "<xr:Item><xr:Metadata>Catalog.CovSecondCatalog</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovCommonContentLiveFirst",
+      "set": {
+        "Content": "<xr:Item><xr:Metadata>Catalog.CovSecondCatalog</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item><xr:Item><xr:Metadata>Catalog.CovReferencedCatalog</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovCommonContentLiveLast",
+      "set": {
+        "Content": "<xr:Item><xr:Metadata>Catalog.CovReferencedCatalog</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item><xr:Item><xr:Metadata>Catalog.CovSecondCatalog</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovCommonContentAbsentLast",
+      "set": {
+        "Content": "<xr:Item><xr:Metadata>Catalog.CovReferencedCatalog</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item><xr:Item><xr:Metadata>4b7a8ef3-e624-523e-9ca0-bbab1fa5996e</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovCommonContentAbsentFirst",
+      "set": {
+        "Content": "<xr:Item><xr:Metadata>4b7a8ef3-e624-523e-9ca0-bbab1fa5996e</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item><xr:Item><xr:Metadata>Catalog.CovReferencedCatalog</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    },
+    {
+      "name": "CovCommonContentAbsentOnly",
+      "set": {
+        "Content": "<xr:Item><xr:Metadata>4b7a8ef3-e624-523e-9ca0-bbab1fa5996e</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/></xr:Item>"
+      },
+      "kinds": {
+        "Content": "xml"
+      },
+      "source": "generated:issue-1646"
+    }
+  ]
+}

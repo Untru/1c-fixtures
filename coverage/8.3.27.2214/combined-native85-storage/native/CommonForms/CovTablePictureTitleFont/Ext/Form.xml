@@ -3,8 +3,8 @@
 	<AutoCommandBar name="FormCommandBar" id="-1"/>
 	<ChildItems>
 		<Table name="RowsTable" id="1">
-			<HorizontalLines>false</HorizontalLines>
 			<VerticalLines>false</VerticalLines>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
 			<DataPath>Rows</DataPath>
 			<RowFilter xsi:nil="true"/>
 			<ContextMenu name="RowsTableContextMenu" id="3"/>

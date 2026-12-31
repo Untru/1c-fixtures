@@ -246,6 +246,9 @@
 		<ChildObjects>
 			<Language>Русский</Language>
 			<Subsystem>CovSubsystemContentTemplate</Subsystem>
+			<Subsystem>CovSubsystemAbsentLast</Subsystem>
+			<Subsystem>CovSubsystemAbsentFirst</Subsystem>
+			<Subsystem>CovSubsystemAbsentOnly</Subsystem>
 			<Catalog>CovReferencedCatalog</Catalog>
 		</ChildObjects>
 	</Configuration>

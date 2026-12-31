@@ -4,8 +4,8 @@
 	<ChildItems>
 		<Table name="Probe" id="1">
 			<HeightControlVariant>UseContentHeight</HeightControlVariant>
-			<HorizontalLines>false</HorizontalLines>
 			<VerticalLines>false</VerticalLines>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
 			<ContextMenu name="ProbeContextMenu" id="2"/>
 			<AutoCommandBar name="ProbeCommandBar" id="3"/>
 			<ExtendedTooltip name="ProbeExtendedTooltip" id="4"/>
