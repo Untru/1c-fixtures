@@ -14,11 +14,6 @@
   "inputs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "sources": [
     {
-      "set": "8.3.27.2214-xml-2.20-corpus-absent-values",
-      "path": "corpus-absent-values",
-      "manifest_sha256": "11b5fc2ecb96b80769799effa8ab84c59a77c8f918f233fdd78a11080625b2a1"
-    },
-    {
       "set": "8.3.27.2214-xml-2.20-corpus-business-process-flowchart",
       "path": "corpus-business-process-flowchart",
       "manifest_sha256": "19d412318cd03b2c93fa3a3bc636164da630d98253a33101a36ebdb0e4bac3a7"
@@ -167,6 +162,11 @@
       "set": "8.3.27.2214-xml-2.20-corpus-orphan-characteristics",
       "path": "corpus-orphan-characteristics",
       "manifest_sha256": "89714532b3efe166c05eb793964c9f74acbd173caedfd110dcdacb1d7d9e12d8"
+    },
+    {
+      "set": "8.3.27.2214-xml-2.20-corpus-orphan-values",
+      "path": "corpus-orphan-values",
+      "manifest_sha256": "25f67abc4d02c5c196d6e88ea602be9b9dcbe9409946c57aa0a5fbe3b95f66f1"
     },
     {
       "set": "8.3.27.2214-xml-2.20-corpus-owned-catalog-forms",
@@ -530,9 +530,9 @@
   },
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 2577608,
-    "decoded_sha256": "98a9456835c0aa5d0172e26aee83429fb4ce69cec8f4b0af740f509fec15f23a",
-    "encoded_sha256": "291a45ef9b2cd7cdd9f54904ae8643f6b21ce318ba308b05a7f096548551a711"
+    "decoded_size": 2578685,
+    "decoded_sha256": "88ac4a9b2bab01ece6f3daf5865861a1f179966e8bb082aa1ed64ddfb349f7c0",
+    "encoded_sha256": "b44d086280ab4e5beca10549b243ab6e49dc7f50cbc26d71b348cfbb549d53e2"
   },
   "variants": [
     {
@@ -20819,7 +20819,7 @@
         {
           "path": "Configuration.xml",
           "size": 79507,
-          "sha256": "7120826abcf5de4b495683e11b41bd4f4b2a3ebbe8a649ea4267b709a0949886"
+          "sha256": "9848e5a5b9d624e6b118ccbdd4b98562ef8e51e016f8b1e8efa41522826e65fd"
         },
         {
           "path": "Ext/ClientApplicationInterface.xml",
@@ -20834,7 +20834,7 @@
         {
           "path": "Languages/Русский.xml",
           "size": 1251,
-          "sha256": "f4e4c369619839b860cf6ec35016e4b1d61f44fd1e2b24611d2cde2a27b9bab1"
+          "sha256": "6f208844fb8e6c69b2a264b365a76fa8507ad22caedc79ccb6ab65b876251c2c"
         }
       ]
     }

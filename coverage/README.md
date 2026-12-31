@@ -236,7 +236,7 @@ Special source-only/legacy probes are documented in [coverage-records](../covera
 - `corpus-subsystem-references`, варианты `CovSubsystemAbsent*`: в составе
   подсистемы стоит UUID, которого в конфигурации нет. Платформа принимает его
   из XML, хранит и выгружает на том же месте без префикса.
-- `corpus-absent-values`: значение по умолчанию и параметр выбора, у которых
+- `corpus-orphan-values`: значение по умолчанию и параметр выбора, у которых
   нет типа (`CovAbsentType*`), нет самого значения при известном типе
   (`CovAbsentEnum*`, `CovAbsentPredefined`) или значение принадлежит другому
   объекту (`CovForeign*`). Платформа всегда пишет пару `<тип>.<значение>`.
@@ -265,7 +265,7 @@ Special source-only/legacy probes are documented in [coverage-records](../covera
 сохраняет как есть: нулевой, тип вспомогательного объекта, заведомо
 отсутствующую цель. Остальные идентификаторы варианта он выводит из имени.
 
-`combined-native85-storage` на 8.3.27.2214 пересобран производителем 8.5.1.1621
+`combined-native85-storage` на 8.3.27.2214 пересобран производителем 8.5.1.1343
 (раньше 8.5.1.1150): сборка записана в `input/recipe.json` и `manifest.json`.
 
 ## Обновление схемы расширения

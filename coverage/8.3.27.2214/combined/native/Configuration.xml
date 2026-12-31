@@ -1,34 +1,34 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
-	<Configuration uuid="f2546850-10c3-4aab-a467-8723570f554f">
+	<Configuration uuid="9e069e50-2c32-4d4a-93e1-518ff6dc172a">
 		<InternalInfo>
 			<xr:ContainedObject>
 				<xr:ClassId>9cd510cd-abfc-11d4-9434-004095e12fc7</xr:ClassId>
-				<xr:ObjectId>4339a7cf-133d-4656-933f-cf024914529a</xr:ObjectId>
+				<xr:ObjectId>0fc15be7-242c-48ed-a04b-48326a3b1bc9</xr:ObjectId>
 			</xr:ContainedObject>
 			<xr:ContainedObject>
 				<xr:ClassId>9fcd25a0-4822-11d4-9414-008048da11f9</xr:ClassId>
-				<xr:ObjectId>ddff5d48-7742-499e-9e13-d16d0a5b03ed</xr:ObjectId>
+				<xr:ObjectId>da663d59-24b6-4925-82dc-7a751349b118</xr:ObjectId>
 			</xr:ContainedObject>
 			<xr:ContainedObject>
 				<xr:ClassId>e3687481-0a87-462c-a166-9f34594f9bba</xr:ClassId>
-				<xr:ObjectId>e8da6b6b-52a7-4f49-9b1c-e9d6aec97c74</xr:ObjectId>
+				<xr:ObjectId>6bc2aa59-9423-4a66-983e-51a378ccd2a2</xr:ObjectId>
 			</xr:ContainedObject>
 			<xr:ContainedObject>
 				<xr:ClassId>9de14907-ec23-4a07-96f0-85521cb6b53b</xr:ClassId>
-				<xr:ObjectId>10ed59a9-0f18-4eae-b892-1ea9c615fceb</xr:ObjectId>
+				<xr:ObjectId>b225cf9b-035a-458c-9838-9744c128fbd7</xr:ObjectId>
 			</xr:ContainedObject>
 			<xr:ContainedObject>
 				<xr:ClassId>51f2d5d8-ea4d-4064-8892-82951750031e</xr:ClassId>
-				<xr:ObjectId>9026487a-7c55-45a8-9ac9-48d57a38522e</xr:ObjectId>
+				<xr:ObjectId>6430d4ed-3e31-430a-a6e9-4511c6de968d</xr:ObjectId>
 			</xr:ContainedObject>
 			<xr:ContainedObject>
 				<xr:ClassId>e68182ea-4237-4383-967f-90c1e3370bc7</xr:ClassId>
-				<xr:ObjectId>8aed4d8d-ba26-4e18-97da-7a766ce5a061</xr:ObjectId>
+				<xr:ObjectId>496b732a-c406-44b8-a83d-ea6e081a4f1a</xr:ObjectId>
 			</xr:ContainedObject>
 			<xr:ContainedObject>
 				<xr:ClassId>fb282519-d103-4dd3-bc12-cb271d631dfc</xr:ClassId>
-				<xr:ObjectId>4206fa16-3a01-4ed8-9708-87fcae85b479</xr:ObjectId>
+				<xr:ObjectId>00a9d5b6-d040-40f9-9cb4-8797cb9872ca</xr:ObjectId>
 			</xr:ContainedObject>
 		</InternalInfo>
 		<Properties>
@@ -1127,16 +1127,6 @@
 			<Catalog>CovNetworkConsumer</Catalog>
 			<Catalog>CovNetworkGamma</Catalog>
 			<Catalog>CovRightsCatalog</Catalog>
-			<Catalog>CovAbsentValueTemplate</Catalog>
-			<Catalog>CovAbsentTypeEmpty</Catalog>
-			<Catalog>CovAbsentTypeValue</Catalog>
-			<Catalog>CovAbsentTypeStandard</Catalog>
-			<Catalog>CovAbsentTypeParameter</Catalog>
-			<Catalog>CovAbsentEnumValue</Catalog>
-			<Catalog>CovAbsentEnumParameter</Catalog>
-			<Catalog>CovAbsentPredefined</Catalog>
-			<Catalog>CovForeignEnumValue</Catalog>
-			<Catalog>CovForeignValueOfCatalog</Catalog>
 			<Catalog>CovIndexedCatalog</Catalog>
 			<Catalog>CovCatalogPictureTemplate</Catalog>
 			<Catalog>CovErpParityTemplate</Catalog>
@@ -1147,6 +1137,16 @@
 			<Catalog>CovErpParityUseAlways</Catalog>
 			<Catalog>CovOrphanCatalogTemplate</Catalog>
 			<Catalog>CovOrphanCharacteristics</Catalog>
+			<Catalog>CovAbsentValueTemplate</Catalog>
+			<Catalog>CovAbsentTypeEmpty</Catalog>
+			<Catalog>CovAbsentTypeValue</Catalog>
+			<Catalog>CovAbsentTypeStandard</Catalog>
+			<Catalog>CovAbsentTypeParameter</Catalog>
+			<Catalog>CovAbsentEnumValue</Catalog>
+			<Catalog>CovAbsentEnumParameter</Catalog>
+			<Catalog>CovAbsentPredefined</Catalog>
+			<Catalog>CovForeignEnumValue</Catalog>
+			<Catalog>CovForeignValueOfCatalog</Catalog>
 			<Catalog>CovOwnedCatalogTemplate</Catalog>
 			<Catalog>CovOwnedUnits</Catalog>
 			<Catalog>CovOwnedProducts</Catalog>

@@ -11,7 +11,6 @@
 			<RowSelectionMode>Row</RowSelectionMode>
 			<HorizontalLines>false</HorizontalLines>
 			<VerticalLines>false</VerticalLines>
-			<UseAlternationRowColor>true</UseAlternationRowColor>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
 			<VerticalStretch>false</VerticalStretch>
 			<EnableStartDrag>true</EnableStartDrag>

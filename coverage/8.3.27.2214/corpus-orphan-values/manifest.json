@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "set": "8.3.27.2214-xml-2.20-corpus-absent-values",
+  "set": "8.3.27.2214-xml-2.20-corpus-orphan-values",
   "collection": "Catalogs",
   "evidence": {
     "status": "platform_proven",
@@ -14,9 +14,9 @@
   "inputs_sha256": "08905222bf3254b1d65eeb59bd034a9859d05ecb0ee3ef22064d086d7be9bf59",
   "configuration_cf": {
     "path": "configuration.cf.b64",
-    "decoded_size": 87641,
-    "decoded_sha256": "4750a8731cbb900d09ada1f4ae1cc3170fa235277637cbb5664d8c4116e6ac2a",
-    "encoded_sha256": "296b52881e006e4e8049cc620d35a1e7f641722051b0605517cb582b657fbf0a"
+    "decoded_size": 87639,
+    "decoded_sha256": "b279d355d522fa609ac6ab9723da672a0352ebd17ca5712e9f979dd56103e31f",
+    "encoded_sha256": "96c1636be6c8e3d9a8a9d226a09eeaf286250d534bdaf751c261519ffdab72d1"
   },
   "variants": [
     {

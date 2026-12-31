@@ -5,8 +5,8 @@
 	<ChildItems>
 		<Table name="Probe" id="1">
 			<ReadOnly>true</ReadOnly>
+			<HorizontalLines>false</HorizontalLines>
 			<VerticalLines>false</VerticalLines>
-			<UseAlternationRowColor>true</UseAlternationRowColor>
 			<DataPath>Rows</DataPath>
 			<Title>
 				<v8:item>
